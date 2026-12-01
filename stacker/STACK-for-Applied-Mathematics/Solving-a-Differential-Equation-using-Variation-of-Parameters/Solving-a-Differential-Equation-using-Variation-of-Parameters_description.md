@@ -1,0 +1,9 @@
+GOAL: The student solves a constant-coefficient second-order ODE with a double characteristic root by variation of parameters.
+DESCRIPTION: Given q^2 y'' - 2pq y' + p^2 y = e^(mx) sqrt(s - r x^2), with m = p/q, the student enters, all in algebraic boxes: the two homogeneous solutions; the Wronskian W; v_1(x) and v_2(x); the particular integral y_p; and the general solution with constants k_1 and k_2.
+STRUCTURE: Three trees. `prt1` gives 0.3 for each homogeneous solution (any order) and 0.4 for the Wronskian, with W expected to change sign if the solutions are entered in swapped order. `prt3` gives 0.5 for each of v_1 and v_2 (any order). `prt4` gives 0.7 for y_p. If y_p is wrong it stops ("marking ends here"). If y_p is right it gives 0.3 when the general solution minus y_p is a homogeneous combination, with any constant names.
+RANDOMIZATION: `num` and `den` are distinct nonzero integers from -8 to 8, giving m = num/den. `psq` is a shuffle of the squares 1 to 64, and its first two entries give s and r.
+ANSWER TESTS: Homogeneous solutions y = e^(mx) and y = x e^(mx). W = e^(2mx). v_1 = -∫ F x e^(mx)/(a0 W) dx and v_2 = ∫ F e^(mx)/(a0 W) dx. y_p = v_1 y1 + v_2 y2. All are checked by algebraic equivalence, except W, which is checked by exact equality with `is(ans3=W)`.
+FEEDBACK: Ticks and crosses. If the homogeneous solutions are swapped and the Wronskian has the wrong sign for that order, a message says what W should be for the student's choice. The penalty is 0.1. There is no worked solution.
+KEYWORDS: homogeneous solutions for a repeated root; Wronskian; variation of parameters formulas; integrating products with a square root; general solution, variation of parameters, Wronskian, repeated root, double root, second order linear ODE, particular integral, general solution, non-homogeneous
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

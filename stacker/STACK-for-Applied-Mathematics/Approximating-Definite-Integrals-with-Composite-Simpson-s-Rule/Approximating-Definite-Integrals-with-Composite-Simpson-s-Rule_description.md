@@ -1,0 +1,9 @@
+GOAL: The student approximates a definite integral with the composite Simpson rule, filling in the limits, step, node table and the parts of the formula before the final estimate.
+DESCRIPTION: An integral of a randomly chosen function from x0 to xn with n slices is given, answers to dp decimal places. The student types x0, xn and h; a matrix with columns x, f(x) and weight; the factor h/3, f(x0), the sum to multiply by 4, the sum to multiply by 2 and f(xn) in the template h/3(f0 + 4 x _ + 2 x _ + fn); and the final estimate.
+STRUCTURE: Three trees shown together: `prt1` (limits and step, weight 2), `prt2` (table, weight 5), `prt3` (formula pieces and final value, weight 3). The final value earns marks only if every earlier entry is right (variable `sa`).
+RANDOMIZATION: dp from 5 to 8; n is 6, 8 or 10; c1 1 or 2, c2 1 to 5; the integrand from the same ten families as the trapezoidal question; x0 is -1, 0 or 1, xn = x0 + 2, 4 or 6. No check that the integrand is defined on the interval.
+ANSWER TESTS: Each entry by algebraic equivalence with the teacher's value; the table columns compared separately (x exact, f(x) rounded to dp, weights 1, 4, 2, ..., 4, 1); the final value as a float equal to the teacher's rounded value.
+FEEDBACK: Ticks and crosses per entry. `prt1`: 0.3, 0.3, 0.4; `prt2`: 0.25, 0.5, 0.25; `prt3`: 0.1 each for h/3, f(x0) and the times-4 sum, 0.2 each for the times-2 sum and f(xn), 0.3 for the final value with all working right; a right final value with wrong working gets 0 and "Your answer is correct, but not justified". Penalty 0.1. No worked solution.
+KEYWORDS: composite Simpson rule; even number of slices; step size (b-a)/n; weights 1, 4, 2, ..., 4, 1; rounding to decimal places, Simpson's rule, composite Simpson rule, numerical integration, quadrature, definite integral, step size, weights
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

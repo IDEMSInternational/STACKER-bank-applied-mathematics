@@ -1,0 +1,9 @@
+GOAL: The student solves an initial value problem for an ODE with a double characteristic root and exponential forcing by undetermined coefficients, using the modification rule.
+DESCRIPTION: Given y'' - 2 m1 y' + m1^2 y = c1 x e^(m1 x) + c2 e^(bx), with y(0) = yic and y'(0) = yzp, the student enters, all in algebraic boxes: the homogeneous solution with C_1 and C_2; the combined UC set, written as a set; the coefficients, as a set of {function, coefficient} pairs; the general solution; the two equations from the initial conditions; C_1 and C_2; and the unique solution.
+STRUCTURE: `prt1` checks the homogeneous solution (worth 1, SubstEquiv). `prt2` checks the UC set. `prt3` checks the coefficients and the general solution. `prt4` gives 0.3 for each condition equation and 0.1 for each constant (each any order), plus 0.2 for the unique solution only if all four are right. Otherwise a right final answer earns 0 as "not justified".
+RANDOMIZATION: `m1` is drawn from -8 to 8, not 0. `b` is from -8 to 8, not `m1`. `c1` and `c2` are from 1 to 20. `yic` and `yzp` are small signed fractions.
+ANSWER TESTS: UC set {x^2 e^(m1 x), x^3 e^(m1 x), e^(bx)}. Coefficients 0, c1/6 and c2/(b-m1)^2. The UC entries are matched by exact set membership (elementp). The general solution uses SubstEquiv.
+FEEDBACK: Ticks and crosses per element. `prt2` gives 0.5 for each of the first two listed members. `prt3` gives 0.4 for each of the first two pairs and 0.2 for the general solution. The penalty is 0.1. There is no worked solution.
+KEYWORDS: repeated roots of the auxiliary equation; undetermined coefficients; UC sets and the modification rule; general solution; initial conditions, undetermined coefficients, UC set, repeated root, modification rule, initial value problem, second order linear ODE, particular integral
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

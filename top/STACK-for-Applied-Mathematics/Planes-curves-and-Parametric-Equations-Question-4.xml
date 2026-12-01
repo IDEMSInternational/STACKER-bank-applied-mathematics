@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Planes curves and Parametric Equations: Question 4</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Find the equation of the tangent line \((T)\) to the curve \({@eq_curv@}\) at the point \(P({@pt_x@},{@pt_y@})\).</p>
+<p>\((T):\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked solution</b></p>
+<p>Find the equation of the tangent line \((T)\) to the curve \({@eq_curv@}\) at the point \(P({@pt_x@},{@pt_y@})\).</p>
+<p>Since \( \displaystyle \frac{dy}{dx} ={@dif_y@} \) . Then  \( \displaystyle  \frac{dy}{dx} \vert_{({@x=pt_x@})}={@val_dif@} \)<p>
+<p> Using: \( \frac{\Delta y}{ \Delta x} = {@val_dif@} \) we have as follows:
+<p>\(
+\begin{align}
+\frac{\Delta y}{ \Delta x} = {@val_dif@} & \implies & \frac{y - y_{1}}{ x - x_{1}} = {@val_dif@}\\
+& \implies & {@y-pt_y=val_dif*(x-pt_x)@}, \text{because } x_1={@pt_x@},\,  y_1={@pt_y@};    \\
+& \implies & {@y-pt_y@}={@expand(val_dif*(x-pt_x))@} \\
+& \implies & {@ta_1@} \\
+\end{align}
+\)</p>
+ <p>Thus \((T): {@ta_1@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Define the randomisation coefficients*/
+aa: rand_with_prohib(-5,5,[0]);
+bb: rand_with_prohib(-5,5,[0]);
+
+/*Equation of the curve*/
+eq_curv: aa*y=bb*x^2; 
+
+/*Coordinates of the point P*/
+pt_x: rand_with_step(-5,5,1);
+pt_y:  rand_with_step(-5,5,1);
+
+/*Find Equation of the tangent line*/
+expr_y: (bb/aa)*x^2; /*Redefine y=f(x)*/
+dif_y: diff(expr_y,x); /* Find dy/dx*/
+val_dif: at(dif_y, [x=pt_x]);
+
+/*Model answer*/
+ta_1: expand(y=val_dif*(x-pt_x)+pt_y);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Curve: \({@eq_curv@}\) and \((T): {@ta_1@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>You should use the formula \(y - y_{1}= a \cdot (x - x_{1})\), where \(a\) is called the slope and stand for \( \frac{\Delta y}{\Delta x}\) at \(x={@pt_x@}\)</p>
+<p> You should find \((T): {@ta_1@}\). Check the worked solution.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2048644772</deployedseed>
+    <deployedseed>19187118</deployedseed>
+    <deployedseed>778625574</deployedseed>
+    <deployedseed>564353559</deployedseed>
+    <deployedseed>1383423435</deployedseed>
+    <deployedseed>1607833502</deployedseed>
+    <deployedseed>215499597</deployedseed>
+    <deployedseed>524982925</deployedseed>
+    <deployedseed>1951835431</deployedseed>
+    <deployedseed>898856787</deployedseed>
+    <deployedseed>1981568750</deployedseed>
+    <deployedseed>1655686757</deployedseed>
+    <deployedseed>1243766306</deployedseed>
+    <deployedseed>876229308</deployedseed>
+    <deployedseed>481058043</deployedseed>
+    <deployedseed>1450775284</deployedseed>
+    <deployedseed>1300409806</deployedseed>
+    <deployedseed>28854482</deployedseed>
+    <deployedseed>1549302322</deployedseed>
+    <deployedseed>555251712</deployedseed>
+    <deployedseed>828647781</deployedseed>
+    <deployedseed>759423972</deployedseed>
+    <deployedseed>516587959</deployedseed>
+    <deployedseed>1783404830</deployedseed>
+    <deployedseed>1249473333</deployedseed>
+    <deployedseed>610524435</deployedseed>
+    <deployedseed>14798320</deployedseed>
+    <deployedseed>292261391</deployedseed>
+    <deployedseed>313130704</deployedseed>
+    <deployedseed>383197469</deployedseed>
+    <deployedseed>2042995736</deployedseed>
+    <deployedseed>730815760</deployedseed>
+    <deployedseed>1993299848</deployedseed>
+    <deployedseed>1534571864</deployedseed>
+    <deployedseed>38052447</deployedseed>
+    <deployedseed>1785499881</deployedseed>
+    <deployedseed>700273991</deployedseed>
+    <deployedseed>1354769411</deployedseed>
+    <deployedseed>1946124039</deployedseed>
+    <deployedseed>2070871111</deployedseed>
+    <deployedseed>1832013765</deployedseed>
+    <deployedseed>1499267556</deployedseed>
+    <deployedseed>1031515895</deployedseed>
+    <deployedseed>621829329</deployedseed>
+    <deployedseed>259993861</deployedseed>
+    <deployedseed>65558061</deployedseed>
+    <deployedseed>1055913356</deployedseed>
+    <deployedseed>1910357048</deployedseed>
+    <deployedseed>1957419646</deployedseed>
+    <deployedseed>1145594776</deployedseed>
+    <deployedseed>163677917</deployedseed>
+    <deployedseed>597808503</deployedseed>
+    <deployedseed>451305070</deployedseed>
+    <deployedseed>1722425271</deployedseed>
+    <deployedseed>905188151</deployedseed>
+    <deployedseed>1987241533</deployedseed>
+    <deployedseed>2090009098</deployedseed>
+    <deployedseed>897700262</deployedseed>
+    <deployedseed>1075112121</deployedseed>
+    <deployedseed>693307645</deployedseed>
+    <deployedseed>93416256</deployedseed>
+    <deployedseed>1397811321</deployedseed>
+    <deployedseed>2046603164</deployedseed>
+    <deployedseed>1287699708</deployedseed>
+    <deployedseed>780341231</deployedseed>
+    <deployedseed>26329161</deployedseed>
+    <deployedseed>1939484395</deployedseed>
+    <deployedseed>807858062</deployedseed>
+    <deployedseed>956192757</deployedseed>
+    <deployedseed>1658264576</deployedseed>
+    <deployedseed>1754335928</deployedseed>
+    <deployedseed>333007629</deployedseed>
+    <deployedseed>196478411</deployedseed>
+    <deployedseed>107769588</deployedseed>
+    <deployedseed>105120438</deployedseed>
+    <deployedseed>532756188</deployedseed>
+    <deployedseed>230418758</deployedseed>
+    <deployedseed>757487472</deployedseed>
+    <deployedseed>52789241</deployedseed>
+    <deployedseed>1814132730</deployedseed>
+    <deployedseed>287304208</deployedseed>
+    <deployedseed>2038531827</deployedseed>
+    <deployedseed>594217177</deployedseed>
+    <deployedseed>316590787</deployedseed>
+    <deployedseed>909096620</deployedseed>
+    <deployedseed>1115561966</deployedseed>
+    <deployedseed>969456305</deployedseed>
+    <deployedseed>1372018950</deployedseed>
+    <deployedseed>1221496391</deployedseed>
+    <deployedseed>67918280</deployedseed>
+    <deployedseed>263122855</deployedseed>
+    <deployedseed>1352256902</deployedseed>
+    <deployedseed>450446104</deployedseed>
+    <deployedseed>1578385950</deployedseed>
+    <deployedseed>1632690869</deployedseed>
+    <deployedseed>1532965277</deployedseed>
+    <deployedseed>929925738</deployedseed>
+    <deployedseed>293085731</deployedseed>
+    <deployedseed>28311267</deployedseed>
+    <deployedseed>1415282460</deployedseed>
+    <deployedseed>1448735589</deployedseed>
+  </question>
+</quiz>

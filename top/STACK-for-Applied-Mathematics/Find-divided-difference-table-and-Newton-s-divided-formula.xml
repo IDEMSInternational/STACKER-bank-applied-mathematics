@@ -1,0 +1,1149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Find divided difference table and Newton's divided formula</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p><ol class="HELM_parts">
+<li> Fill in the blanks to form the divided difference table for the function \(f(x)={@f(x)@}\) whose arguments are \({@x_0@}, {@x_1@},,{@x_2@},,{@x_3@}\) </li>
+
+<p>Fill in the blanks in the table below to form the forward difference table.</p>
+<br>
+<div>
+ <table cellspacing="1" cellpadding="10" border="1">
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <th>\( x\)</th>
+                <th>\( y \)</th>
+                <th>\( 1^{st}\) div diff</th>
+                <th>\( 2^{nd}\) div diff </th>
+                <th>\( 3^{rd} \) div diff </th>
+                <th>\( 4^{th} \) div diff </th>
+            </tr>
+            <tr>
+                <td>\( {@x_0@} \)</td>
+                <td>\( {@y_0@} \)</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>[[input:ans1]] [[validation:ans1]] <br>[[feedback:prt1]]</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>\( {@x_1@} \)</td>
+                <td>\( {@y_1@} \)</td>
+                <td></td>
+                <td>[[input:ans5]] [[validation:ans5]] <br>[[feedback:prt5]]</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>[[input:ans2]] [[validation:ans2]] <br>[[feedback:prt2]]</td>
+                <td></td>
+                <td>[[input:ans8]] [[validation:ans8]] <br>[[feedback:prt8]]</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>\( {@x_2@} \)</td>
+                <td>\( {@y_2@} \)</td>
+                <td></td>
+                <td>[[input:ans6]] [[validation:ans6]] <br>[[feedback:prt6]]</td>
+                <td></td>
+                <td>[[input:ans10]] [[validation:ans10]] <br>[[feedback:prt10]]</td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>[[input:ans3]] [[validation:ans3]] <br>[[feedback:prt3]]</td>
+                <td></td>
+                <td>[[input:ans9]] [[validation:ans9]] <br>[[feedback:prt9]]</td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>\( {@x_3@} \)</td>
+                <td>\( {@y_3@} \)</td>
+                <td></td>
+                <td>[[input:ans7]] [[validation:ans7]] <br>[[feedback:prt7]]</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td></td>
+                <td>[[input:ans4]] [[validation:ans4]] <br>[[feedback:prt4]]</td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td>\( {@x_4@} \)</td>
+                <td>\( {@y_4@} \)</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<li>Express Newton's divided difference formula in terms of \(x\).</li>
+<p>\(f(x)= \) [[input:ans11]] [[validation:ans11]] [[feedback:prt11]]</td>
+</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p><ol class="HELM_parts">
+<li> Tabulate \(f(x)={@f(x)@}\) whose arguments are \({@x_0@}, {@x_1@},,{@x_2@},,{@x_3@}\) yields to </li>
+
+<div>
+<style>
+     table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="8" border="1">
+ <colgroup>
+            <col>
+            <col>
+             <col>
+            <col>
+             <col>
+               <col>
+           </colgroup>
+        <tbody>
+   <tr>
+    <td> \( x \)</td>
+    <td>\( {@x_0@} \)</td>
+    <td> {@x_1@}</td>
+   <td>\( {@x_2@} \)</td>
+    <td> {@x_3@}</td>
+    <td>\( {@x_4@} \)</td>
+      </tr>
+  <tr>
+          <td> \( y \)</td>
+    <td>\( {@y_0@} \)</td>
+    <td> {@y_1@}</td>
+   <td>\( {@y_2@} \)</td>
+    <td> {@y_3@}</td>
+    <td>\( {@y_4@} \)</td>
+  </tr>
+ </tbody>
+</table>
+</div>
+
+<p>Divided difference table is as shown below</p>
+<div>
+    <table width="400" cellspacing="1" cellpadding="5" border="1">
+ <colgroup>
+            <col>
+            <col>
+             <col>
+            <col>
+             <col>
+            <col>
+    </colgroup>
+        <tbody>
+          <tr>
+                <th>\( x\)</th>
+                <th>\( y \)</th>
+                <th>\( 1^{st}\) div diff</th>
+                <th>\( 2^{nd}\) div diff </th>
+                <th>\( 3^{rd} \) div diff </th>
+                <th>\( 4^{th} \) div diff </th>
+            </tr>
+  <tr>
+    <td>\( {@x_0@} \)</td>
+    <td> \( {@y_0@} \)</td>
+    <td></td>
+    <td></td>
+     <td></td>
+    <td></td>
+  </tr>
+  <tr>
+         <td></td>
+        <td></td>
+        <td>\( {@delta_1_y0@}\)</td>
+        <td></td>
+        <td></td>
+        <td></td>
+  </tr>
+  <tr>
+         <td>\( {@x_1@} \)</td>
+    <td> \( {@y_1@} \)</td>
+    <td></td>
+     <td >\({@delta_2_y0@}\)</td>
+     <td></td>
+    <td></td>
+  </tr>
+<tr>
+         <td></td>
+        <td></td>
+        <td>\( {@delta_1_y1@} \)</td>
+        <td></td>
+     <td>\({@delta_3_y0@}\)</td>
+        <td></td>
+  </tr>
+  <tr>
+   <td>\( {@x_2@} \)</td>
+    <td> \( {@y_2@} \)</td>
+    <td></td>
+     <td>\({@delta_2_y1@}\)</td>
+     <td></td>
+     <td>\({@delta_4_y0@}\)</td>
+  </tr>
+<tr>
+         <td></td>
+        <td></td>
+     <td>\({@delta_1_y2@}\)</td>
+        <td></td>
+     <td>\({@delta_3_y1@}\)</td>
+        <td></td>
+  </tr>
+<tr>
+    <td>\( {@x_3@} \)</td>
+    <td> \( {@y_3@} \)</td>
+    <td></td>
+     <td>\({@delta_2_y2@}\)</td>
+     <td></td>
+    <td></td>
+  </tr>
+<tr>
+         <td></td>
+        <td></td>
+     <td>\({@delta_1_y3@}\)</td>
+        <td></td>
+        <td></td>
+        <td></td>
+  </tr>
+ <tr>
+<td>\( {@x_4@} \)</td>
+<td>\( {@y_4@} \)</td>
+     <td></td>
+    <td></td>
+     <td></td>
+    <td></td>
+  </tr>
+ </tbody>
+</table>
+</div>
+<li>Newton's divided difference formula is given by</li>
+<p>\(\displaystyle f(x)=f(x_{0})+(x-x_{0})[x_{0},x_{1}] + (x-x_{0})(x-x_{1})  [x_{0},x_{1}, x_{2}] +  (x-x_{0})(x-x_{1})(x-x_{2})  [x_{0},x_{1}, x_{2},x_{3}] +   (x-x_{0})(x-x_{1})(x-x_{2})(x-x_{3})  [x_{0},x_{1}, x_{2},x_{3},x_{4}]\)</p>
+<p>Here \(\displaystyle  x_{0} = {@x_0@}, x_{1} = {@x_1@}, x_{2} = {@x_2@}, x_{3} = {@x_3@}, x_{4} = {@x_4@}\)</p>
+<p>Here \(\displaystyle  y_{0} = {@y_0@}, y_{1} = {@y_1@}, y_{2} = {@y_2@}, y_{3} = {@y_3@}, y_{4} = {@x_4@}\)</p>
+
+<p>\( \displaystyle [x_{0},x_{1}]=  [{@x_0@}, {@x_1@}] =\frac{y_1-y_0}{x_1-x_0}={@ta1@}\)</p>
+<p>\(
+\begin{align}
+ \displaystyle [x_{0},x_{1},x_{2}] & =  [{@x_0@}, {@x_1@}, {@x_2@}] \\
+& = \frac{[x_{1},x_{2}]-[x_{0},x_{1}]}{x_2-x_0}\\
+& ={@ta2@}
+\end{align}\)</p>
+<p>\(
+\begin{align}
+ \displaystyle [x_{0},x_{1},x_{2},x_{3}] & =  [{@x_0@}, {@x_1@}, {@x_2@}, {@x_3@}] \\
+& = \frac{[x_{1},x_{2}, x_{3}]-[x_{0},x_{1},x_{2}]}{x_3-x_0}\\
+& ={@ta4@}
+\end{align}\)</p>
+
+<p>\(
+\begin{align}
+ \displaystyle [x_{0},x_{1},x_{2},x_{3},x_{4}] & =  [{@x_0@}, {@x_1@}, {@x_2@}, {@x_3@}, {@x_4@}] \\
+& = \frac{[x_{1},x_{2}, x_{3},x_{4}]-[x_{0},x_{1},x_{2},x_{3}]}{x_4-x_0}\\
+& ={@ta7@}
+\end{align}\)</p>
+<p>Therefore, Newton's divided formula becomes</p>
+<p>\(f(x)={@result@} \) or \(f(x)={@expand(result)@} \)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>x_0: 1;
+x_1: 2;
+x_2: 4;
+x_3: 7;
+x_4: 10;
+
+/*The function is defined as follow*/
+a: rand(4)+1;
+b: rand_with_step(-3,3,1);
+c: rand_with_step(-3,3,1);
+
+f(x):= a*x^2+b*x+c;
+
+/*Defining*/
+g(x,y):=(f(x)-f(y))/(x-y);
+ta1: g(x_0,x_1);
+ta2: (g(x_1,x_2)-ta1)/(x_2-x_0);
+ta3: (g(x_2,x_3)-g(x_1,x_2))/(x_3-x_1);
+ta4: (ta3-ta2)/(x_3-x_0);
+
+/*find [x1,x2,x3,x4]*/
+ta5: ((g(x_3,x_4)-g(x_2,x_3))/(x_4-x_2) - (g(x_2,x_3)-g(x_1,x_2))/(x_3-x_1))/(x_4-x_1);
+
+/*find [x0,x1,x2,x3]*/
+ta6: ((g(x_2,x_3)-g(x_1,x_2))/(x_3-x_1) - (g(x_1,x_2)-g(x_0,x_1))/(x_2-x_0))/(x_3-x_0);
+
+/*[x0,x1,x2,x3,x4]*/
+ta7: (ta5-ta6)/(x4-x0);
+
+
+
+
+
+
+y_0: f(x_0);
+y_1: f(x_1);
+y_2: f(x_2);
+y_3: f(x_3);
+y_4: f(x_4);
+
+/*Compute forward difference of order 1*/
+delta_1_y0: (y_1-y_0)/(x_1-x_0);
+delta_1_y1: (y_2-y_1)/(x_2-x_1);
+delta_1_y2: (y_3-y_2)/(x_3-x_2);
+delta_1_y3: (y_4-y_3)/(x_4-x_3);
+
+/*Compute forward difference of order 2*/
+delta_2_y0: (delta_1_y1-delta_1_y0)/(x_2-x_0);
+delta_2_y1: (delta_1_y2-delta_1_y1)/(x_3-x_1);
+delta_2_y2: (delta_1_y3-delta_1_y2)/(x_4-x_2);
+
+/*Compute forward difference of order 3*/
+delta_3_y0: (delta_2_y1-delta_2_y0)/(x_3-x_0);
+delta_3_y1: (delta_2_y2-delta_2_y1)/(x_4-x_1);
+
+/*Compute forward difference of order 4*/
+delta_4_y0: (delta_3_y1-delta_3_y0)/(x_4-x_0);
+
+result: f(x_0)+(x-x_0)*ta1+ (x-x_0)*(x-x_1)*ta2+(x-x_0)*(x-x_1)*(x-x_2)*(ta4)+(x-x_0)*(x-x_1)*(x-x_2)*(x-x_3)*ta7;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\( f(x) = {@result@} \)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">[Wastalas]</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">The question is to form the divided difference table given a data, and determine Newton's divided difference formula.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>delta_1_y0</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans10</name>
+      <type>algebraic</type>
+      <tans>delta_4_y0</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans11</name>
+      <type>algebraic</type>
+      <tans>result</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>delta_1_y1</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>delta_1_y2</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>delta_1_y3</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>delta_2_y0</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>delta_2_y1</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>delta_2_y2</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>algebraic</type>
+      <tans>delta_3_y0</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans9</name>
+      <type>algebraic</type>
+      <tans>delta_3_y1</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>delta_1_y0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt10</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans10</sans>
+        <tans>delta_4_y0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt10-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt10-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt11</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans11</sans>
+        <tans>result</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt11-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt11-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>delta_1_y1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>delta_1_y2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>delta_1_y3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>delta_2_y0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>delta_2_y1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt7</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>delta_2_y2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt7-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt8</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>delta_3_y0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt8-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt9</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans9</sans>
+        <tans>delta_3_y1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt9-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt9-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>268664374</deployedseed>
+    <deployedseed>976458699</deployedseed>
+    <deployedseed>9568677</deployedseed>
+    <deployedseed>1150958477</deployedseed>
+    <deployedseed>901986398</deployedseed>
+    <deployedseed>780727268</deployedseed>
+    <deployedseed>1682027910</deployedseed>
+    <deployedseed>1615484230</deployedseed>
+    <deployedseed>1947340493</deployedseed>
+    <deployedseed>174534030</deployedseed>
+    <deployedseed>1029800696</deployedseed>
+    <deployedseed>1494726291</deployedseed>
+    <deployedseed>321554532</deployedseed>
+    <deployedseed>773103488</deployedseed>
+    <deployedseed>222418940</deployedseed>
+    <deployedseed>159797345</deployedseed>
+    <deployedseed>1526931350</deployedseed>
+    <deployedseed>2062812587</deployedseed>
+    <deployedseed>1404370130</deployedseed>
+    <deployedseed>659330431</deployedseed>
+    <deployedseed>515028270</deployedseed>
+    <deployedseed>1881335582</deployedseed>
+    <deployedseed>1635202012</deployedseed>
+    <deployedseed>1077803887</deployedseed>
+    <deployedseed>2088632562</deployedseed>
+    <deployedseed>794485031</deployedseed>
+    <deployedseed>274554090</deployedseed>
+    <deployedseed>1575452334</deployedseed>
+    <deployedseed>1021885593</deployedseed>
+    <deployedseed>1578311143</deployedseed>
+    <deployedseed>36541445</deployedseed>
+    <deployedseed>1205027537</deployedseed>
+    <deployedseed>759245225</deployedseed>
+    <deployedseed>503837158</deployedseed>
+    <deployedseed>1236936379</deployedseed>
+    <deployedseed>808963077</deployedseed>
+    <deployedseed>1520350614</deployedseed>
+    <deployedseed>1564313636</deployedseed>
+    <deployedseed>1667560166</deployedseed>
+    <deployedseed>1652023272</deployedseed>
+    <deployedseed>1030816918</deployedseed>
+    <deployedseed>130306687</deployedseed>
+    <deployedseed>775675745</deployedseed>
+    <deployedseed>695397098</deployedseed>
+    <deployedseed>1519362257</deployedseed>
+    <deployedseed>1102086879</deployedseed>
+    <deployedseed>150785917</deployedseed>
+    <deployedseed>1196260484</deployedseed>
+    <deployedseed>681912750</deployedseed>
+    <deployedseed>1477812257</deployedseed>
+    <deployedseed>219990867</deployedseed>
+    <deployedseed>2114469956</deployedseed>
+    <deployedseed>455488090</deployedseed>
+    <deployedseed>1075031060</deployedseed>
+    <deployedseed>1220368312</deployedseed>
+    <deployedseed>1541096803</deployedseed>
+    <deployedseed>1286791756</deployedseed>
+    <deployedseed>1484351123</deployedseed>
+    <deployedseed>1318326304</deployedseed>
+    <deployedseed>768340604</deployedseed>
+    <deployedseed>10439112</deployedseed>
+    <deployedseed>368010593</deployedseed>
+    <deployedseed>1723752895</deployedseed>
+    <deployedseed>1982224171</deployedseed>
+    <deployedseed>2134019595</deployedseed>
+    <deployedseed>94085440</deployedseed>
+    <deployedseed>51086853</deployedseed>
+    <deployedseed>2080147581</deployedseed>
+    <deployedseed>1188298752</deployedseed>
+    <deployedseed>1785951513</deployedseed>
+    <deployedseed>365173989</deployedseed>
+    <deployedseed>2100222713</deployedseed>
+    <deployedseed>1276268208</deployedseed>
+    <deployedseed>292633844</deployedseed>
+    <deployedseed>1752632933</deployedseed>
+    <deployedseed>334429366</deployedseed>
+    <deployedseed>364242722</deployedseed>
+    <deployedseed>1336212142</deployedseed>
+    <deployedseed>449947225</deployedseed>
+    <deployedseed>1337880045</deployedseed>
+    <deployedseed>1799753810</deployedseed>
+    <deployedseed>697262601</deployedseed>
+    <deployedseed>1940827597</deployedseed>
+    <deployedseed>213020329</deployedseed>
+    <deployedseed>770475033</deployedseed>
+    <deployedseed>259524345</deployedseed>
+    <deployedseed>284210751</deployedseed>
+    <deployedseed>750471361</deployedseed>
+    <deployedseed>736683137</deployedseed>
+    <deployedseed>40401842</deployedseed>
+    <deployedseed>2140267917</deployedseed>
+    <deployedseed>473907043</deployedseed>
+    <deployedseed>1843220219</deployedseed>
+    <deployedseed>507798684</deployedseed>
+    <deployedseed>571832504</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>delta_1_y0</value>
+      </testinput>
+      <testinput>
+        <name>ans10</name>
+        <value>delta_4_y0</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>delta_1_y1</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>delta_1_y2</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>delta_1_y3</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>delta_2_y0</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>delta_2_y1</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>delta_2_y2</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>delta_3_y0</value>
+      </testinput>
+      <testinput>
+        <name>ans9</name>
+        <value>delta_3_y1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt10</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt10-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt7-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt8-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt9</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt9-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

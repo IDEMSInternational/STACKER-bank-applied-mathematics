@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Conversion of Polar Points to Rectangular Coordinates</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Find the rectangular coordinates for the polar points: </p>
+<p> (a) \(\left ({@xa@}, \displaystyle {@ya@}\right )\).</p>
+
+<p> Therefore, the rectangular point is then \((\)[[input:ans1s]], [[input:ans2s]]\( )\) [[feedback:prt1s]] [[feedback:prt2s]]</p>
+<p>  [[validation:ans1s]][[validation:ans2s]]</p>
+<p> (b) \(({@xb@},{@yb@})\).</p>
+<p> <b>Hint:</b> Express your results at \(2\) decimal places.</p>
+
+<p> Therefore, the rectangular point is then \((\)[[input:ans3s]], [[input:ans4s]]\()\) [[feedback:prt3s]] [[feedback:prt4s]]</p>
+<p>  [[validation:ans3s]][[validation:ans4s]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p> <h3>Worked solution</h3></p>
+
+<p>We start by converting from polar points to rectangular coordinates.</p>
+<p>In this case we have,</p>
+ <p>\( \displaystyle (a)({@xa@}, {@ya@})\)</p>
+<p> \(\displaystyle x= r \cdot \cos(\theta) = {@xa@} \cdot \cos \left ({@ya@}\right )=  {@ta_1@}\)</p>
+<p> \(\displaystyle y= r \cdot \sin(\theta) = {@xa@} \cdot \sin\left ({@ya@}\right )= {@ta_2@}\)</p>
+<p> Therefore, the rectangular coordinates is \( \displaystyle \left ({@ta_1@}, {@ta_2@}\right )\)</p>
+<p>\( \displaystyle (b)  ({@xb@},{@yb@})\).</p>
+<p> \( \displaystyle x= r \cdot \cos(\theta) = {@xb@} \cdot \cos ({@yb@}) \approx {@ta_3p@}\)
+<p> \(  \displaystyle y= r \cdot \sin(\theta) = {@xb@} \cdot \sin({@yb@})\approx {@ta_4p@}\)
+<p> Therefore, the rectangular coordinates is \( \left (  {@ta_3@}, {@ta_4@}\right ) \), which is located at approximately \( \displaystyle \left (  {@ta_3p@}, {@ta_4p@}\right ) \).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining the coordinates of the points*/
+xa: rand_with_step(1,5,1);
+aa: rand([0,%pi/6, %pi/3, %pi/4,%pi/2]);
+ya: rand([aa, %pi-aa,%pi+aa]);
+xb: rand_with_prohib(-5,5,[0]);
+yb: rand_with_prohib(-5,5,[0]);
+
+/*Model answers*/
+ta_1: xa*cos(ya);
+ta_2: xa*sin(ya);
+ta_3: xb*cos(yb);
+ta_4: xb*sin(yb);
+ta_3p: decimalplaces(float(ta_3),2);
+ta_4p: decimalplaces(float(ta_4),2);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br>Find the rectangular coordinates for the polar points: 
+<br> \( (a) \displaystyle ({@xa@},{@ya@}),\)  the rectangular point is \(\displaystyle \left (  {@ta_1@}, {@ta_2@} \right )\)
+<br>  \( (b) \displaystyle ({@xb@},{@yb@}), \) the rectangular point is  \( \displaystyle \left (  {@ta_3p@}, {@ta_4p@}\right ) \)]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo<p>
+<p id="concept"></p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer"></p>
+<p id="description">This question asks students to convert polar points into rectangular coordinates. The students are provided with the polar coordinates and are required to determine the corresponding values for the rectangular coordinates. The question provides guidance and hints to help students with the conversion process.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1s</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2s</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3s</name>
+      <type>algebraic</type>
+      <tans>ta_3p</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4s</name>
+      <type>algebraic</type>
+      <tans>ta_4p</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1s</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1s</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1s-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1s-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2s</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2s</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2s-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2s-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3s</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3s</sans>
+        <tans>ta_3p</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3s-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3s-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4s</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4s</sans>
+        <tans>ta_4p</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4s-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4s-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1770894168</deployedseed>
+    <deployedseed>587533764</deployedseed>
+    <deployedseed>1611567379</deployedseed>
+    <deployedseed>519011509</deployedseed>
+    <deployedseed>2094943347</deployedseed>
+    <deployedseed>94694497</deployedseed>
+    <deployedseed>596785028</deployedseed>
+    <deployedseed>930911948</deployedseed>
+    <deployedseed>820703693</deployedseed>
+    <deployedseed>228772942</deployedseed>
+    <deployedseed>192648594</deployedseed>
+    <deployedseed>146528484</deployedseed>
+    <deployedseed>1323722774</deployedseed>
+    <deployedseed>1655918087</deployedseed>
+    <deployedseed>1075424829</deployedseed>
+    <deployedseed>835049137</deployedseed>
+    <deployedseed>1019552835</deployedseed>
+    <deployedseed>364320366</deployedseed>
+    <deployedseed>1026380005</deployedseed>
+    <deployedseed>1677844988</deployedseed>
+    <deployedseed>1735612844</deployedseed>
+    <deployedseed>1472226687</deployedseed>
+    <deployedseed>1564731400</deployedseed>
+    <deployedseed>1837674543</deployedseed>
+    <deployedseed>1743249341</deployedseed>
+    <deployedseed>1394243177</deployedseed>
+    <deployedseed>1993921047</deployedseed>
+    <deployedseed>1366927603</deployedseed>
+    <deployedseed>2008319418</deployedseed>
+    <deployedseed>671695102</deployedseed>
+    <deployedseed>1466504896</deployedseed>
+    <deployedseed>244136287</deployedseed>
+    <deployedseed>767069981</deployedseed>
+    <deployedseed>1218429955</deployedseed>
+    <deployedseed>499416795</deployedseed>
+    <deployedseed>1110271922</deployedseed>
+    <deployedseed>1535936936</deployedseed>
+    <deployedseed>251846521</deployedseed>
+    <deployedseed>1164018906</deployedseed>
+    <deployedseed>294999145</deployedseed>
+    <deployedseed>1214224921</deployedseed>
+    <deployedseed>2104201615</deployedseed>
+    <deployedseed>1947856134</deployedseed>
+    <deployedseed>1573463163</deployedseed>
+    <deployedseed>1672326662</deployedseed>
+    <deployedseed>847112104</deployedseed>
+    <deployedseed>1140535278</deployedseed>
+    <deployedseed>324635253</deployedseed>
+    <deployedseed>667248708</deployedseed>
+    <deployedseed>586942167</deployedseed>
+    <deployedseed>104339491</deployedseed>
+    <deployedseed>2130597843</deployedseed>
+    <deployedseed>2109210228</deployedseed>
+    <deployedseed>571390117</deployedseed>
+    <deployedseed>1877416209</deployedseed>
+    <deployedseed>567014343</deployedseed>
+    <deployedseed>34256957</deployedseed>
+    <deployedseed>65515785</deployedseed>
+    <deployedseed>122419106</deployedseed>
+    <deployedseed>592986156</deployedseed>
+    <deployedseed>1808127593</deployedseed>
+    <deployedseed>1207132992</deployedseed>
+    <deployedseed>913313755</deployedseed>
+    <deployedseed>2099189749</deployedseed>
+    <deployedseed>378863847</deployedseed>
+    <deployedseed>1474864749</deployedseed>
+    <deployedseed>962219354</deployedseed>
+    <deployedseed>310527007</deployedseed>
+    <deployedseed>371291422</deployedseed>
+    <deployedseed>2025826530</deployedseed>
+    <deployedseed>662075935</deployedseed>
+    <deployedseed>1480870678</deployedseed>
+    <deployedseed>507237606</deployedseed>
+    <deployedseed>694331031</deployedseed>
+    <deployedseed>710071394</deployedseed>
+    <deployedseed>501323694</deployedseed>
+    <deployedseed>94538470</deployedseed>
+    <deployedseed>2025622930</deployedseed>
+    <deployedseed>1124744351</deployedseed>
+    <deployedseed>1911087311</deployedseed>
+    <deployedseed>1998261331</deployedseed>
+    <deployedseed>2059901977</deployedseed>
+    <deployedseed>1401578727</deployedseed>
+    <deployedseed>483679494</deployedseed>
+    <deployedseed>1921966289</deployedseed>
+    <deployedseed>1492030930</deployedseed>
+    <deployedseed>307341037</deployedseed>
+    <deployedseed>1900662662</deployedseed>
+    <deployedseed>656980964</deployedseed>
+    <deployedseed>367940921</deployedseed>
+    <deployedseed>40706939</deployedseed>
+    <deployedseed>248378497</deployedseed>
+    <deployedseed>418901881</deployedseed>
+    <deployedseed>1499041916</deployedseed>
+    <deployedseed>585856027</deployedseed>
+    <deployedseed>936412354</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1s</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2s</name>
+        <value>ta_2</value>
+      </testinput>
+      <testinput>
+        <name>ans3s</name>
+        <value>ta_3p</value>
+      </testinput>
+      <testinput>
+        <name>ans4s</name>
+        <value>ta_4p</value>
+      </testinput>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1s</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2s</name>
+        <value>ta_2</value>
+      </testinput>
+      <testinput>
+        <name>ans3s</name>
+        <value>ta_3p</value>
+      </testinput>
+      <testinput>
+        <name>ans4s</name>
+        <value>ta_4p</value>
+      </testinput>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1s</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2s</name>
+        <value>ta_2</value>
+      </testinput>
+      <testinput>
+        <name>ans3s</name>
+        <value>ta_3p</value>
+      </testinput>
+      <testinput>
+        <name>ans4s</name>
+        <value>ta_4p</value>
+      </testinput>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Kinematics Problem with Given Acceleration Vector</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>The acceleration of a particle at any time \(t \geq 0\) is given by \(\vec{a}={@a_vector@} \).</p>
+<p>If the velocity \(\vec{v}\) and displacement \(\vec{r}\) are zero at \( t=0 \), find \(\vec{v}\) and \(\vec{r}\) at any time. 
+</p><p>\(\vec{v}=\)[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>\(\vec{r}=\)[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>We have: \(\vec{a}=\frac{d\vec{v}}{dt}\)</p>
+<p>Integrating,</p>
+<p>\[ \int \vec{a}\,dt= \int d\vec{v} \iff \vec{v}= \int \vec{a}\,dt \qquad \qquad (1) \].</p>
+<p>Since \(\vec{a} ={@ax@}\cdot i +{@ay@}\cdot j +{@az@}\cdot k\), then the expression \((1)\) becomes:</p>
+<p>\[ \vec{v}= i \cdot \int {@ax@} \,dt + j \cdot \int {@ay@} \,dt + k \cdot \int {@az@} \,dt \]</p>
+<p><span style="font-size: 0.9375rem;">\[ \vec{v}= {@int_ax@} \cdot i + {@int_ay@} \cdot j + ({@int_az@}) \cdot k+ c_{1} \qquad \qquad (2) \]</span></p>
+<p><span style="font-size: 0.9375rem;">Since \(\vec{v}=\vec{0}\) when \(t=0\), the equation (\(2\)) yields,</span></p>
+<p>\[ {@eval_t0@}\cdot j =0 \implies {@c_1@}= {@val_c1@} \cdot j \]</p>
+<p>Then&nbsp;</p>
+<p>\[\vec{v}=\left({@int_ax@}\right) \cdot i +\left( {@sum@} \right)\cdot j + ({@int_az@}) \cdot k\]</p>
+<p>We recall that \( \frac{d\vec{r}}{dt}=\vec{v}\), so \(\vec{r}= \int \vec{v}\,dt\). Thus</p>
+<p>\[ \vec{r} = i \cdot \int {@int_ax@} dt + j \cdot \int \left({@sum@}\right)\,dt + k \cdot \int ({@int_az@})\,dt \]</p>
+<p>\[ \iff \vec{r} = {@rx@} \cdot i + \left({@ry@}\right)\cdot j + \left({@rz@}\right) \cdot k +&nbsp;c_{2} \]</p>
+<p>Taking \(\vec{r}=\vec{0}\) when \(t=0\), we obtain:</p>
+<p>\[{@expr_r0@}=0 \implies c_{2}={@val_c2@}\cdot i\]</p>
+<p>Therefore,</p>
+<p>\[\vec{r}= \left({@sum1@}\right) \cdot i +\left({@ry@}\right)\cdot j&nbsp; + &nbsp;\left({@rz@}\right) \cdot k&nbsp;\]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa:rand_with_prohib(-12,12,[0]);
+bb:rand_with_prohib(-12,12,[0]);
+cc:rand_with_prohib(-16,16,[0]);
+dd:rand(5)+2;
+ax: aa*cos(dd*t);
+ay: bb*sin(dd*t);
+az: cc*t;
+a_vector:ax*i+ay*j+az*k, simp:false;
+/*Components matrix of acceleration*/
+orderless(jki);
+a_mat:matrix([ax],[ay],[az]);
+ijk:matrix([i],[j],[k]);
+
+
+/*Question expressions*/
+expr_a:ev(ax*i+ay*j+az*k,simp);
+
+/*integrate each component of the acceleration */
+int_ax:int(ax,t);
+int_ay:int(ay,t);
+int_az:int(az,t);
+eval_t0:ev(ev(c1+int_ay, t=0),simp);
+c_1:c1;
+val_c1:ev(-ev(int_ay,t=0),simp);
+ta_v:ev(int_ax*i+int_ay*j+int_az*k+c1,c1=val_c1)
+ta_2:ev(ta_v,simp);
+sum:ev(int_ay+val_c1,simp);
+ta_1: int_ax*i+sum*j+int_az*k; 
+rx: int(int_ax,t);
+ry: int(sum,t);
+rz: int(int_az,t);
+expr_r: rx*i+ry*j+rz*k+c2; 
+expr_r0:ev(ev(expr_r,t=0),simp);
+val_c2:ev(-ev(rx,t=0),simp);
+sum1:ev(rx+val_c2,simp);
+ta_2: sum1*i+ry*j+rz*k;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(\vec{v}=\left({@int_ax@}\right) \cdot i +\left( {@sum@} \right)\cdot j + ({@int_az@}) \cdot k\)</p>
+<p>\(\vec{r}= \left({@sum1@}\right) \cdot i +\left({@ry@}\right)\cdot j  +  \left({@rz@}\right) \cdot k \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">[Mary Sayuni]</p>
+<p id="reviewer">[Juma Zevick]</p>
+<p id="description">This question requires the student to determine the velocity (\( \vec{v} \)) and displacement (\( \vec{r} \)) of a particle at any time \( t \geq 0 \) when the acceleration vector is provided.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>750195805</deployedseed>
+    <deployedseed>482434827</deployedseed>
+    <deployedseed>1214414192</deployedseed>
+    <deployedseed>1558126737</deployedseed>
+    <deployedseed>1319815793</deployedseed>
+    <deployedseed>904170254</deployedseed>
+    <deployedseed>242357036</deployedseed>
+    <deployedseed>200423661</deployedseed>
+    <deployedseed>2117198484</deployedseed>
+    <deployedseed>1090840874</deployedseed>
+    <deployedseed>941000343</deployedseed>
+    <deployedseed>1480480850</deployedseed>
+    <deployedseed>1631196591</deployedseed>
+    <deployedseed>1621571877</deployedseed>
+    <deployedseed>1142669162</deployedseed>
+    <deployedseed>735082165</deployedseed>
+    <deployedseed>1808932629</deployedseed>
+    <deployedseed>1846794733</deployedseed>
+    <deployedseed>1726505383</deployedseed>
+    <deployedseed>768194685</deployedseed>
+    <deployedseed>1038707806</deployedseed>
+    <deployedseed>980563507</deployedseed>
+    <deployedseed>1732843115</deployedseed>
+    <deployedseed>1790123122</deployedseed>
+    <deployedseed>958390010</deployedseed>
+    <deployedseed>964088813</deployedseed>
+    <deployedseed>563113905</deployedseed>
+    <deployedseed>734215690</deployedseed>
+    <deployedseed>2047085404</deployedseed>
+    <deployedseed>417118747</deployedseed>
+    <deployedseed>1906705913</deployedseed>
+    <deployedseed>1443649775</deployedseed>
+    <deployedseed>387603285</deployedseed>
+    <deployedseed>1044085180</deployedseed>
+    <deployedseed>703210225</deployedseed>
+    <deployedseed>1453748524</deployedseed>
+    <deployedseed>1746405206</deployedseed>
+    <deployedseed>911929254</deployedseed>
+    <deployedseed>607489001</deployedseed>
+    <deployedseed>304532933</deployedseed>
+    <deployedseed>418797968</deployedseed>
+    <deployedseed>1433200576</deployedseed>
+    <deployedseed>205493024</deployedseed>
+    <deployedseed>1958843017</deployedseed>
+    <deployedseed>1612226434</deployedseed>
+    <deployedseed>1340617353</deployedseed>
+    <deployedseed>700171311</deployedseed>
+    <deployedseed>108256974</deployedseed>
+    <deployedseed>2143683235</deployedseed>
+    <deployedseed>1211006462</deployedseed>
+    <deployedseed>672968484</deployedseed>
+    <deployedseed>1922663932</deployedseed>
+    <deployedseed>1839509350</deployedseed>
+    <deployedseed>1842048458</deployedseed>
+    <deployedseed>2135847603</deployedseed>
+    <deployedseed>1596850152</deployedseed>
+    <deployedseed>1944320208</deployedseed>
+    <deployedseed>551087108</deployedseed>
+    <deployedseed>121733045</deployedseed>
+    <deployedseed>70894012</deployedseed>
+    <deployedseed>480499234</deployedseed>
+    <deployedseed>1708803784</deployedseed>
+    <deployedseed>190887912</deployedseed>
+    <deployedseed>366286832</deployedseed>
+    <deployedseed>1937334323</deployedseed>
+    <deployedseed>1402751362</deployedseed>
+    <deployedseed>778933448</deployedseed>
+    <deployedseed>106610292</deployedseed>
+    <deployedseed>1161598464</deployedseed>
+    <deployedseed>1952285672</deployedseed>
+    <deployedseed>1499231926</deployedseed>
+    <deployedseed>197615561</deployedseed>
+    <deployedseed>1254762696</deployedseed>
+    <deployedseed>1902383079</deployedseed>
+    <deployedseed>1024845238</deployedseed>
+    <deployedseed>1213469794</deployedseed>
+    <deployedseed>2105121374</deployedseed>
+    <deployedseed>7805940</deployedseed>
+    <deployedseed>1675597247</deployedseed>
+    <deployedseed>1772837816</deployedseed>
+    <deployedseed>1100504676</deployedseed>
+    <deployedseed>1440907582</deployedseed>
+    <deployedseed>1815197114</deployedseed>
+    <deployedseed>751119636</deployedseed>
+    <deployedseed>1401401753</deployedseed>
+    <deployedseed>148404367</deployedseed>
+    <deployedseed>570360649</deployedseed>
+    <deployedseed>708633395</deployedseed>
+    <deployedseed>29116514</deployedseed>
+    <deployedseed>536259492</deployedseed>
+    <deployedseed>1752690951</deployedseed>
+    <deployedseed>1152278544</deployedseed>
+    <deployedseed>1907429045</deployedseed>
+    <deployedseed>1719626877</deployedseed>
+    <deployedseed>2100945002</deployedseed>
+    <deployedseed>1306876678</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

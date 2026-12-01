@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Graphs of type a*sin(kx)_BDU</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[Which of the graphs below corresponds to \({@f_c@}\)?
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<br>
+<hr>
+[[ foreach fx="funcs" c="choices"]]
+<strong> Graph  {#c[1]#} </strong>
+[[jsxgraph]]
+  // boundingbox:[left, top, right, bottom]
+  var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-8, 3.5, 8, -3.5], axis: true, showCopyright: false});
+  var f = board.jc.snippet('{#fx#}', true, 'x', true);
+  board.create('functiongraph', [f,-10,10]);
+[[/jsxgraph]]
+<hr>
+[[/ foreach ]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked solution</b></p>
+<p>Graph {@mcq_correct(choices)[1]@} corresponds to \({@f_c@}\) </p>.
+[[jsxgraph]]
+  // boundingbox:[left, top, right, bottom]
+  var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-8, 3.5, 8, -3.5], axis: true, showCopyright: false});
+  var f = board.jc.snippet('{#f_c#}', true, 'x', true);
+  board.create('functiongraph', [f,-10,10]);
+[[/jsxgraph]]]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>a:rand([-3,-2,2,3]);
+b: rand([-3,2,-2,2,1,-1,2/3]);
+f1: b*sin(x/a);
+f2: b*sin(a*x);
+f3:a*sin(x);
+f4: b*sin(-a*x);
+funcs: [f1,f2,f3,f4];
+correct_choice: rand(4)+1;
+f_c: funcs[correct_choice];
+choices: makelist([i, is(i=correct_choice)], i, [1,2,3,4]);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>The figure {@mcq_correct(choices)[1]@} is the one that corresponds to \({@f_c@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>radio</type>
+      <tans>choices</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(choices)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

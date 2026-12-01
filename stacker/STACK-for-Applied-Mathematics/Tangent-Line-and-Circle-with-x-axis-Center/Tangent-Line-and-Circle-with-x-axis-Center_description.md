@@ -1,0 +1,9 @@
+GOAL: The student finds the circle whose centre lies on the x-axis and which touches a given line through the origin at a given point, using the fact that the radius is perpendicular to the tangent.
+DESCRIPTION: The student is told that the line y = m x is tangent to a circle at P(p, m p) and that the centre is on the x-axis. Three boxes, all algebraic: (a) the centre, typed as a list [h,0] (the syntax hint shows [?,?]), (b) the radius, exact, (c) the equation of the circle, typed as an equation in x and y. For example, with y = 2x and P(1,2) the centre is [5,0], the radius 2*sqrt(5) and the equation (x-5)^2 + y^2 = 20.
+STRUCTURE: Three parts shown together, each with its own tree (`prt1`, `prt2`, `prt3`). Each part is marked against its own model answer. Nothing is marked from an earlier answer, although the radius and the equation build on the centre.
+RANDOMIZATION: The slope `slope` and the x-coordinate `p_x` are each integers from -2 to 2, never 0. `p_y` = `slope`*`p_x`. The centre is h = `p_x` + `slope`*`p_y` = `p_x`(1 + `slope`^2).
+ANSWER TESTS: Each part is one algebraic-equivalence test. (a) `ans1` against the list [h, 0]. (b) `ans2` against sqrt((p_x - h)^2 + p_y^2), in any equivalent exact form (decimals are refused). (c) `ans3` against (x - h)^2 + y^2 = r^2. Rearranged forms of the equation appear to be accepted. Each part scores 1 or 0.
+FEEDBACK: No mistake is recognised and no hints are given. Penalty 0.1 per wrong try. The worked solution sets the centre as (h,0), uses the slope of CP as the negative reciprocal to solve for h, gets the radius from the distance formula and writes the equation.
+KEYWORDS: tangent line perpendicular to radius; slopes of perpendicular lines; distance formula; equation of a circle, tangent line, circle, centre on x-axis, perpendicular slope, radius, equation of a circle, coordinate geometry
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

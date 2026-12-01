@@ -1,0 +1,959 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Using Trapezoidal to verify the actual integration</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Evaluate the integral \( \displaystyle I=\int_{{@a@}}^{{@b@}} {@f(x)@}\) using the following methods: (Trapezoidal rule, Simpson's rule and Verify by direct integration) and hence obtain an approximate value of \(\pi\)</p>
+<p style="color: blue; font-weight: bold; font-size: 16px;">Note: Give your answers in exact form or correct to \(4\) decimal places where necessary in all your calculations.</p>
+<p>Take the number of intervals as  \(n={@decimalplaces(n,1)@} \) and \(h={@float(h)@}\)</p>
+    <p>\(  \displaystyle \Delta x = \frac{b-a}{n} = \) [[input:ansDelta]](Give your answer to \(1\) decimal place) [[validation:ansDelta]] [[feedback:prtDelta]] </p>
+
+<p>Fill the blanks in the table below and answer the questions that follow.</p>
+<div>
+<style>
+    table {
+        width: 600px;
+        border-collapse: collapse;
+        margin: 0 auto;
+    }
+
+    table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="20" border="1">
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>\(x\) </td>
+                <td>\( {@float(x_0)@} \)</td>
+                <td>{@float(x_1)@}</td>
+                <td>\( {@float(x_2)@} \)</td>
+                <td>{@float(x_3)@}</td>
+                <td>\( {@float(x_4)@} \)</td>
+                <td>\( {@float(x_5)@} \)</td>
+              <!---  <td>\( {@float(x_6)@} \)</td>---!>
+            </tr>
+            <tr>
+                <td>\(\displaystyle f(x) ={@f(x)@}\)</td>
+                <td>\( {@decimalplaces(y_0,4)@} \)</td>
+                <td>[[input:ansf]] [[validation:ansf]] [[feedback:prtf]]</td>
+                <td>\( {@decimalplaces(y_2,4)@} \)</td>
+                <td>[[input:ansg]] [[validation:ansg]] [[feedback:prtg]] </td>
+               <td>\( {@decimalplaces(y_4,4)@} \)</td>
+                <td>[[input:ansh]] [[validation:ansh]] [[feedback:prth]] </td>
+                <!---<td>\( {@float(y_6)@} \)</td>---!>
+            </tr>
+        </tbody>
+    </table>
+</div></p>
+
+<ol class="HELM_parts">
+        <li>
+             <p>Trapezoidal rule</p>
+                <p> \(I_{\text{Trapezoidal}} =\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]] </p>
+         </li>
+       
+        <li>
+             <p>By actual integration</p>
+                <p> \(I_{\text{Direct}}=\) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]] </p>
+         </li>
+ <li>
+             <p>Approximate value of \(\pi\)</p>
+                <p> \(\pi =\) [[input:ans4]] [[validation:ans4]] [[feedback:prt4]] </p>
+         </li>
+    
+    </ol>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Take the number of intervals as  \(n={@n@}\)</p>
+    <p>\(  \displaystyle \Delta x = \frac{b-a}{n} =\frac{{@b@}-{@a@}}{{@n@}} ={@delta_x@} \)  </p>
+<div>
+<style>
+    table {
+        width: 600px;
+        border-collapse: collapse;
+        margin: 0 auto;
+    }
+
+    table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="20" border="1">
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>\(x\) </td>
+                <td>\( {@float(x_0)@} \)</td>
+                <td>{@float(x_1)@}</td>
+                <td>\( {@float(x_2)@} \)</td>
+                <td>{@float(x_3)@}</td>
+                <td>\( {@float(x_4)@} \)</td>
+                <td>\( {@float(x_5)@} \)</td>
+              <!---  <td>\( {@float(x_6)@} \)</td>---!>
+            </tr>
+            <tr>
+                <td>\(\displaystyle f(x) ={@f(x)@}\)</td>
+                <td>\( {@decimalplaces(y_0,4)@} \)</td>
+                <td>{@decimalplaces(y_1,4)@}</td>
+                <td>\( {@decimalplaces(y_2,4)@} \)</td>
+                <td>{@decimalplaces(y_3,4)@}</td>
+                <td>\( {@decimalplaces(y_4,4)@} \)</td>
+                <td>\( {@decimalplaces(y_5,4)@} \)</td>
+               <!--- <td>\( {@y_6@} \)</td>---!>
+            </tr>
+        </tbody>
+    </table>
+</div></p>
+    
+  <ol class="HELM_parts">
+        <li>
+             <p>Trapezoidal rule</p>
+    <p>The Trapezoidal rule for numerical integration can be applied as follows:</p>
+    <p>
+    \[\displaystyle
+    I_{\text{Trapezoidal}} = \frac{\Delta x}{2} \left[f(a) + 2\sum_{i=1}^{n-1} f(x_i) + f(b)\right]
+    \]
+    </p>
+    <p>Where:</p><p> \(n\) is the number of intervals (subdivisions), </p>
+   <p>\(\Delta x\) is the width of each interval, </p>
+ <p>\(a\) is the lower limit of integration ({@a@} in this case), and</p>
+ <p> \(b\) is the upper limit of integration ({@b@} in this case).</p>
+    <p>Let's choose \(n = {@n@}\) to match the number of intervals and calculate:</p>
+    <p>\(  \displaystyle \Delta x = \frac{b-a}{n} =\frac{{@b@}-{@a@}}{{@n@}} ={@delta_x@} \)  </p>
+    <p>
+    \[\displaystyle
+    I_{\text{Trapezoidal}} = \frac{{@delta_x@}}{2}\left[f({@a@}) + 2\sum_{i=1}^{{@n-1@}} f(x_i) + f({@b@})\right]\]
+    </p>
+    <p>Now, plug in the values for \(f(x)\) and calculate:</p>
+    <p>
+    \[\displaystyle
+    I_{\text{Trapezoidal}} = \frac{1}{2} \left[{@decimalplaces(y_0,4)@} + 2({@decimalplaces(y_1,4)@}+{@decimalplaces(y_2,4)@} + {@decimalplaces(y_3,4)@} + {@decimalplaces(y_4,4)@}) + {@decimalplaces(y_5,4)@} \right]  \]
+    </p>
+    <p>Simplify the sum with the help of the table above:</p>
+    <p>\[\displaystyle I_{\text{Trapezoidal}} = {@I_trapezoidal@} \approx {@decimalplaces(I_trapezoidal,4)@}\]</p>
+  </li>
+       
+             <p>Verify by direct integration</p>
+    <p>To verify the result by direct integration, calculate the definite integral of \(\displaystyle {@f(x)@}\) from {@a@} to {@b@}:</p>
+    <p>
+    \[\displaystyle
+    I_{\text{Direct}} = \int_{{@a@}}^{{@b@}} {@f(x)@}\, dx = {@I_d@}\Big|_{@a@}^{@b@} = {@I_direct@} \approx {@decimalplaces(I_direct,4)@}\]
+    </p>
+         </li>
+<li>
+<p>To find the approximate value of \(\pi\), we proceed as follows:</p>
+<p>\({@ta3@}={@ta1@}\)</p>
+<p>\(\pi ={@ta4@}\)</p>
+</li>
+ 
+    </ol>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Define the function */
+n1:rand(8)+1;
+power:rand([2,4,6,8]);
+f(x) := n1/(n1+n1*x^2);
+
+/* Define the limits of integration */
+a: rand([0,1,3,5,7,9]);
+b: a+1;
+
+h:power/10;
+
+/* Define the number of intervals (n) for Trapezoidal and Simpson's rules */
+n: (b-a)/h;
+delta_x: float((b - a) / n);
+
+/* Trapezoidal Rule */
+I_trapezoidal: delta_x / 2 * (f(a) + 2 * sum(f(a + i * delta_x), i, 1, n - 1) + f(b));
+
+
+
+/* Verification by Direct Integration */
+I_d:int(f(x),x);
+I_direct:int(f(x),x,a,b);
+
+/*Model answers*/
+ta1:decimalplaces(I_trapezoidal,4);
+
+ta3: I_direct;
+I_direct;
+num1:num(I_direct);
+den1:denom(I_direct);
+sol_pi:den1*I_trapezoidal;
+sol_pi:float(%pi);
+ta4: decimalplaces(sol_pi,4);
+
+/*Defining variables of the table*/  
+x_0:a; 
+x_1: x_0+h; 
+x_2: x_1+h;
+x_3: x_2+h;
+x_4: x_3+h; 
+x_5: x_4+h;
+x_6:x_5+h;
+y_0: at(f(x),[x=x_0]);
+y_1: decimalplaces(at(f(x),[x=x_1]),4);
+y_2: at(f(x),[x=x_2]); 
+y_3: decimalplaces(at(f(x),[x=x_3]),4);
+y_4: at(f(x),[x=x_4]); 
+y_5: decimalplaces(at(f(x),[x=x_5]),4);
+y_6: at(f(x),[x=x_6]);
+
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[ <p> \( \displaystyle I=\int_{{@a@}}^{{@b@}} {@f(x)@}\)</p>
+    <ol>
+        <li>
+             <p>Trapezoidal rule</p>
+                <p> \(I_{\text{Trapezoidal}} ={@ta1@}\) </p>
+         </li>
+        
+        <li>
+             <p>Verify by direct integration</p>
+                <p> \(I_{\text{Direct}}={@ta3@}\)  </p>
+         </li>
+<p>Approximate value of \(\pi\)</p>
+                <p> \(\pi ={@ta4@}\) </p>
+    </ol>
+  <p>\( \displaystyle I=\int_{{@a@}}^{{@b@}} {@f(x)@}\)</p>
+<div>
+<style>
+    table {
+        width: 600px;
+        border-collapse: collapse;
+        margin: 0 auto;
+    }
+
+    table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="20" border="1">
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>\(x\) </td>
+                <td>\( {@float(x_0)@} \)</td>
+                <td>{@float(x_1)@}</td>
+                <td>\( {@float(x_2)@} \)</td>
+                <td>{@float(x_3)@}</td>
+                <td>\( {@float(x_4)@} \)</td>
+                <td>\( {@float(x_5)@} \)</td>
+              <!---  <td>\( {@float(x_6)@} \)</td>---!>
+            </tr>
+            <tr>
+                <td>\(\displaystyle f(x) ={@f(x)@}\)</td>
+                <td>\( {@y_0@} \)</td>
+                <td>{@y_1@}</td>
+                <td>\( {@y_2@} \)</td>
+                <td>{@y_3@}</td>
+                <td>\( {@y_4@} \)</td>
+                <td>\( {@y_5@} \)</td>
+               <!--- <td>\( {@y_6@} \)</td>---!>
+            </tr>
+        </tbody>
+    </table>
+</div></p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="reviewer">Godfrey </p>
+<p id="reviewer">Wastalas</p>
+<p id="description">Using Trapezoidal, Simpson’s rules  with given number of intervals to verify the actual integration</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ansDelta</name>
+      <type>algebraic</type>
+      <tans>delta_x</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ansf</name>
+      <type>algebraic</type>
+      <tans>y_1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ansg</name>
+      <type>algebraic</type>
+      <tans>y_3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ansh</name>
+      <type>algebraic</type>
+      <tans>y_5</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for answer correct 2dp</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions>4</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style="color: blue; font-weight: bold; font-size: 16px;">Well done for giving your answer correct to \(4\) decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>checks for the error margin</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Well done, your answer is correct to an error margin of \(\pm 0.01\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for answer correct 2dp</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions>4</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style="color: blue; font-weight: bold; font-size: 16px;">Well done for giving your answer correct to \(4\) decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>checks for the error margin</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Well done, your answer is correct to an error margin of \(\pm 0.01\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for an error deviation </description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions>0.001</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtDelta</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansDelta</sans>
+        <tans>delta_x</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtDelta-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtDelta-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtf</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansf</sans>
+        <tans>y_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtf-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtf-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for answer correct 2dp</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ansf</sans>
+        <tans>y_1</tans>
+        <testoptions>4</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtf-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style="color: blue; font-weight: bold; font-size: 16px;">Well done for giving your answer correct to \(4\) decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtf-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtg</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansg</sans>
+        <tans>y_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtg-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtg-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for answer correct 2dp</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ansg</sans>
+        <tans>y_3</tans>
+        <testoptions>4</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtg-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style="color: blue; font-weight: bold; font-size: 16px;">Well done for giving your answer correct to \(4\) decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtg-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prth</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansh</sans>
+        <tans>y_5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prth-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prth-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for answer correct 2dp</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ansh</sans>
+        <tans>y_5</tans>
+        <testoptions>4</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prth-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style="color: blue; font-weight: bold; font-size: 16px;">Well done for giving your answer correct to \(4\) decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prth-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>863602188</deployedseed>
+    <deployedseed>718119760</deployedseed>
+    <deployedseed>450706579</deployedseed>
+    <deployedseed>1995845632</deployedseed>
+    <deployedseed>1042983711</deployedseed>
+    <deployedseed>2040448430</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ansDelta</name>
+        <value>delta_x</value>
+      </testinput>
+      <testinput>
+        <name>ansf</name>
+        <value>y_1</value>
+      </testinput>
+      <testinput>
+        <name>ansg</name>
+        <value>y_3</value>
+      </testinput>
+      <testinput>
+        <name>ansh</name>
+        <value>y_5</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtDelta</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtDelta-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtf</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtf-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtg</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtg-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prth</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prth-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Continuity of the measure [2] []</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following statement and its proof.</p>
+<p>Let \((X,\mathcal{M},\mu)\) be a measure space and \(E,\;F,\,E_{1},\;E_{2},\;E_{3},\,\ldots\in \mathcal{M}\). Then;</p><p> 1) (Continuity from below). If \(E_{1}\subseteq E_{2}\subseteq E_{3}\ldots\) then \[\mu\left(\cup_{n=1}^{\infty}E_{n}\right)=\lim_{n\to\infty}\mu(E_{n})\] and <p> 2) (Continuity from above). If \(E_{1}\supseteq E_{2}\supseteq E_{3}\ldots\), and \(\mu(E_{1})&lt;\infty\) then \[\mu\left(\cap_{n=1}^{\infty}E_{n}\right)=\lim_{n\to\infty}\mu(E_{n})\]</p>
+<p>Proof:</p>
+<ol>
+<li>Continuity from below: Define \(F_{1}=E_{1}\) and \(F_{n}=E_{n}\cap E_{n-1}^{c}\).</li>
+<li>Then \[\cup_{n=1}^{\infty}F_{n}=\cup_{n=1}^{\infty}E_{n}\]</li>
+<li>and all the \(F_{n}\)'s are disjoint</li>
+<li>Therefore \[ \mu\left(\bigcup_{n=1}^{\infty}E_{n}\right) = \mu\left(\bigcup_{n=1}^{\infty}F_{n}\right) = \sum_{j=1}^{\infty}\mu(F_{j})\]</li>
+<li>This can also be written as \[\sum_{j=1}^{\infty}\mu(F_{j}) = \lim_{n\to\infty}\left(\sum_{j=1}^{n}\mu(F_{j})\right) = \lim_{n\to\infty}\left(\mu(\bigcup_{j=1}^n F_{j})\right) = \lim_{n\to\infty}\left(\mu(\bigcup_{j=1}^n E_{j})\right) \]</li>
+<li>Finally we make the substitution \[\mu\left(\bigcup_{n=1}^{\infty}E_{n}\right)=\lim_{n\to\infty}\left(\mu(\bigcup_{j=1}^n E_{j})\right)=\lim_{n\to\infty}\mu(E_{n})\]</li>
+<li>Continuity from above: Set, for \(n \in \mathbb{N}\), \(F_{n}=E_{1}\setminus E_{n}\).</li>
+<li>Then \(F_{1}\subseteq F_{2}\subseteq F_{3}\subseteq\ldots \)</li>
+<li>by continuity from below, we have \[\mu\left(\cup_{n=1}^{\infty}F_{n}\right)=\lim_{n\to\infty}\mu(F_{n})=\lim_{n\to\infty}\mu(E_{1}\setminus E_{n})\]</li>
+<li>Subtracting \(\mu(E_{n})\) from both sides of \(\mu(E_{1})=\mu(E_{n})+\mu(E_{1}\setminus E_{n})\), (which we are allowed to do \emph{only} because we know that \(\mu(E_{n})\) is finite), we have \(\mu(E_{1}\setminus E_{n})=\mu(E_{1})-\mu(E_{n})\)</li>
+<li>We now obtain \begin{equation}\label{eq1} \mu\left(\cup_{n=1}^{\infty}F_{n}\right)=\lim_{n\to\infty}\left(\mu(E_{1})-\mu(E_{n})\right)=\mu(E_{1})-\lim_{n\to\infty}\mu(E_{n}). \end{equation}</li>
+<li>Recall that \(F_{n}=E_{1}\setminus E_{n}=E_{1}\cap E_{n}^{c}\) from which we obtain \[\cup_{n=1}^{\infty}F_{n}=E_{1}\cap\left(\cup_{n=1}^{\infty} E_{n}^{c}\right)=E_{1}\cap\left(\cap_{n=1}^{\infty} E_{n}\right)^{c}=E_{1}\setminus\left(\cap_{n=1}^{\infty} E_{n}\right).\]</li>
+<li>Now substituting gives becomes \[ \mu\left(\cup_{n=1}^{\infty}F_{n}\right)=\mu\left(E_{1}\setminus\left(\cap_{n=1}^{\infty} E_{n}\right)\right)=\mu(E_{1})-\mu\left(\cap_{n=1}^{\infty} E_{n}\right)\] and the claim follows.</li>
+</ol>
+<p>Is this proof correct? If yes, enter 0 below. If not, enter the number of the first step containing a flawed argument.</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>Please add a short note explaining your answer:</p>
+<p>[[input:ans2]] [[validation:ans2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Substitutions: [2], Mistakes: []</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni<p>
+<p id="concept"></p>
+<p id="reviewer"></p>
+<p id="reviewer"></p>
+<p id="description">A proof based question on Continuity on given Measure spaces</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<p>Correct answer, well done.</p>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<p>Your answer is partially correct.</p>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<p>Incorrect answer.</p>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>string</type>
+      <tans><![CDATA["0"]]></tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>notes</type>
+      <tans>asdasdasds</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>1</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans><![CDATA["0"]]></tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Yes, this proof is correct.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT1_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>FEEDBACK_ALT1</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ALT2_ANS1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>FEEDBACK_ALT2</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>No, this proof in fact is correct.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value><![CDATA["0"]]></value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>asdasdasds</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

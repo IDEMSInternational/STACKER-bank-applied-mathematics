@@ -1,0 +1,1264 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Transform vector into spherical coordinates and evaluate it at the indicated point</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Transform the following vector into spherical coordinates and evaluate it at the indicated points:</p>
+<p>\(\mathbf{A} = \hat{x}{@Ax@}+ \hat{y}{@Ay@} + {@Az@}\hat{z} \quad \text{at} \quad P_1 = ({@p_x@}, {@p_y@}, {@p_z@})\)</p>
+<p style ="color: teal"><strong>Note: Give your answers correct to \(4\) decimal places</strong><br>
+<strong> \(\qquad {@rho@}, {@phi@}, {@theta@}\) can be typed as <code> rho</code> , <code> phi</code> , and <code> theta</code> respectively.</strong>
+</p>
+
+<ol><li><p>
+  <p>Recall the spherical definitions</p>
+
+  <p><strong>Coordinates</strong>
+    \(
+    \begin{cases}
+    r = \sqrt{x^2 + y^2 + z^2},\\
+    \theta = \cos^{-1}\! \bigl( \displaystyle \frac{z}{r}\bigr) \quad\bigl(0 \le \theta \le \pi  \bigr),\\
+    \phi = \tan^{-1} ( \displaystyle \frac{y}{x})\quad\bigl(-\pi<\phi\le\pi\bigr).
+    \end{cases}
+    \)
+  </p><br>
+
+  <p><strong>Unit‐vector relations</strong>
+    \(
+    \begin{aligned}
+    \hat{\mathbf x}&=\sin\theta\cos\phi\,\hat{\mathbf r}
+      +\cos\theta\cos\phi\,\hat{\boldsymbol\theta}
+      -\sin\phi\,\hat{\boldsymbol\phi},\\
+    \hat{\mathbf y}&=\sin\theta\sin\phi\,\hat{\mathbf r}
+      +\cos\theta\sin\phi\,\hat{\boldsymbol\theta}
+      +\cos\phi\,\hat{\boldsymbol\phi},\\
+    \hat{\mathbf z}&=\cos\theta\,\hat{\mathbf r}
+      -\sin\theta\,\hat{\boldsymbol\theta}.
+    \end{aligned}
+    \)  </p>
+</p>
+</li><li>
+  <p> Write \(\mathbf A\) in Cartesian form</p>
+  <p>  \(
+    \mathbf A = A_x\,\hat{\mathbf x} + A_y\,\hat{\mathbf y} + A_z\,\hat{\mathbf z},
+    \)  where
+    \( A_x =\) [[input:ans1]] [[validation:ans1]] \(, A_y =\) [[input:ans2]] [[validation:ans2]]  \(, A_z =\) [[input:ans3]] [[validation:ans3]] 
+ <p>[[feedback:prt1]] [[feedback:prt2]] [[feedback:prt3]]</p></li>
+<li>
+  <p>Project onto the spherical basis</p>
+
+  <p>We use:</p>
+  <p>
+    \(
+    \begin{aligned}
+    A_r &= \mathbf A\!\cdot\!\hat{\mathbf r}
+         = A_x\,(\hat{\mathbf x}\!\cdot\!\hat{\mathbf r})
+         + A_y\,(\hat{\mathbf y}\!\cdot\!\hat{\mathbf r})
+         + A_z\,(\hat{\mathbf z}\!\cdot\!\hat{\mathbf r})\\
+        &=  {@A_x@}\sin\theta\cos\phi
+         +  {@A_y@}\,\sin\theta\sin\phi
+         + {@A_z@}\cos\theta \end{aligned}\) </p> <p>\(\qquad\) [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]</p>
+<p>\(
+    \begin{aligned}
+    A_\theta &= \mathbf A\!\cdot\!\hat{\boldsymbol\theta}
+         =  {@A_x@}\cos\theta\cos\phi
+         +  {@A_y@}\,\cos\theta\sin\phi
+         - {@A_z@}\sin\theta,
+    \end{aligned}\)</p> <p>\(\qquad\) [[input:ans5]] [[validation:ans5]] [[feedback:prt5]]</p>
+<p>  \(
+    \begin{aligned}
+    A_\phi &= \mathbf A\!\cdot\!\hat{\boldsymbol\phi}
+         = -\, {@A_x@}\sin\phi
+         +  {@A_y@}\,\cos\phi.
+    \end{aligned}\)  </p> <p>\(\qquad\) [[input:ans6]] [[validation:ans6]] [[feedback:prt6]]</p></li>
+
+<li>  <p>Given the general spherical form: \(  \boxed{ \mathbf{A}   = A_r\,\hat{\mathbf r} + A_\theta\,\hat{\boldsymbol\theta} + A_\phi\,\hat{\boldsymbol\phi}.}\)  Convert the point \(P_1=( {@p_x@},  {@p_x@}, {@p_z@})\) into spherical coordinates \((r,\theta,\phi)\). </p>
+  <p><strong>Compute</strong></p>
+  <p>
+    \( r=\) [[input:ans7]] [[validation:ans7]] [[feedback:prt7]]<br>
+    \(\phi= \) [[input:ans8]] [[validation:ans8]] [[feedback:prt8]] <br>
+    \(\theta= \)  [[input:ans9]] [[validation:ans9]]  \(\;\text{rad}\) </p><p>[[feedback:prt9]]</p></li>
+
+<li>  <p> Plug in and simplify numerically</p>
+  <p>  \(  A_r(P_1) \approx  \)   [[input:ans10]] [[validation:ans10]] [[feedback:prt10]] </p>
+  <p>  \(   A_\theta(P_1)  \approx \)   [[input:ans11]] [[validation:ans11]] [[feedback:prt11]] </p>
+   <p>  \(  A_\phi(P_1)  \approx \)   [[input:ans12]] [[validation:ans12]] [[feedback:prt12]] </p>
+</li>
+
+ <li> <p>Final answer
+    \( \mathbf {A(r,\theta,\phi)}
+    = A_r\,\hat{\mathbf r}
+    + A_\theta\,\hat{\boldsymbol\theta}
+    + A_\phi\,\hat{\boldsymbol\phi}
+    \quad\longrightarrow
+    \mathbf A({@p_x@},{@p_y@},{@p_z@})
+    \approx\)  [[input:ans13]] [[validation:ans13]] [[feedback:prt13]] </p></li></ol>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<ol><li><p>
+  <p>Recall the spherical definitions</p>
+
+  <p><strong>Coordinates</strong>
+    \(
+    \begin{cases}
+    r = \sqrt{x^2 + y^2 + z^2},\\
+    \theta = \cos^{-1}\! \bigl( \displaystyle \frac{z}{r}\bigr) \quad\bigl(0 \le \theta \le \pi  \bigr),\\
+    \phi = \tan^{-1} ( \displaystyle \frac{y}{x})\quad\bigl(-\pi<\phi\le\pi\bigr).
+    \end{cases}
+    \)
+  </p><br>
+
+  <p><strong>Unit‐vector relations</strong>
+    \(
+    \begin{aligned}
+    \hat{\mathbf x}&=\sin\theta\cos\phi\,\hat{\mathbf r}
+      +\cos\theta\cos\phi\,\hat{\boldsymbol\theta}
+      -\sin\phi\,\hat{\boldsymbol\phi},\\
+    \hat{\mathbf y}&=\sin\theta\sin\phi\,\hat{\mathbf r}
+      +\cos\theta\sin\phi\,\hat{\boldsymbol\theta}
+      +\cos\phi\,\hat{\boldsymbol\phi},\\
+    \hat{\mathbf z}&=\cos\theta\,\hat{\mathbf r}
+      -\sin\theta\,\hat{\boldsymbol\theta}.
+    \end{aligned}
+    \)  </p>
+</p>
+</li><li>
+  <p> Write \(\mathbf A\) in Cartesian form</p>
+  <p>  \(
+    \mathbf A = A_x\,\hat{\mathbf x} + A_y\,\hat{\mathbf y} + A_z\,\hat{\mathbf z},
+    \)  where
+    \(
+    A_x =  {@Ax@},\quad
+    A_y =  {@Ay@}, \quad
+    A_z =  {@Az@}
+    \)
+  </p></li>
+<li>
+  <p>Project onto the spherical basis</p>
+
+  <p>We use:</p>
+  <p>
+    \(
+    \begin{aligned}
+    A_r &= \mathbf A\!\cdot\!\hat{\mathbf r}
+         = A_x\,(\hat{\mathbf x}\!\cdot\!\hat{\mathbf r})
+         + A_y\,(\hat{\mathbf y}\!\cdot\!\hat{\mathbf r})
+         + A_z\,(\hat{\mathbf z}\!\cdot\!\hat{\mathbf r})\\
+        &=  {@A_x@}\sin\theta\cos\phi
+         +  {@A_y@}\,\sin\theta\sin\phi
+         + {@A_z@}\cos\theta,
+    \\[6pt]
+    A_\theta &= \mathbf A\!\cdot\!\hat{\boldsymbol\theta}
+         =  {@A_x@}\cos\theta\cos\phi
+         +  {@A_y@}\,\cos\theta\sin\phi
+         - {@A_z@}\sin\theta,
+    \\[6pt]
+    A_\phi &= \mathbf A\!\cdot\!\hat{\boldsymbol\phi}
+         = -\, {@A_x@}\sin\phi
+         +  {@A_y@}\,\cos\phi.
+    \end{aligned}
+    \)
+  </p>
+
+    <p>Thus in spherical form: \(  \boxed{ \mathbf{A}   = A_r\,\hat{\mathbf r} + A_\theta\,\hat{\boldsymbol\theta} + A_\phi\,\hat{\boldsymbol\phi}.}\) </p></li>
+
+<li>  <p>Convert the point \(P_1=( {@p_x@},  {@p_x@}, {@p_z@})\)</p>
+<ol type="a">
+  <li>
+  <p><strong>Compute</strong></p>
+  <p>
+    \( \displaystyle 
+    r=\sqrt{({@p_x@})^2+({@p_y@})^2+({@p_z@})^2}= {@radius@},\quad
+    \phi= \tan^{-1} ({@p_y@},{@p_x@})= {@phi1@},\quad
+    \theta= \cos^{-1} \bigl(\tfrac{{@p_z@}}{{@radius@}}\bigr) \approx {@decimalplaces(theta0,4)@}\;\text{rad}.
+    \)
+  </p></li>
+
+  <li><p><strong>Evaluate the Cartesian coefficients there:</strong></p>
+  <p>
+    \(
+    A_x = ({@p_y@})^{@power@}={@p_y^2@},\quad A_y={@p_x@}\cdot {@p_z@}={@p_x*p_z@},\quad A_z={@Az@}.
+    \)
+  </p></li></ol>
+
+<li>  <p> Plug in and simplify numerically</p>
+  <p>
+    \(
+    \begin{aligned}
+    A_r(P_1)
+    &={@p_x@}\cdot\sin({@theta4@})\cos\bigl({@phi1@}\bigr)
+     \;+\;{@p_z@}\cdot\sin({@theta4@})\sin\bigl({@phi1@}\bigr)
+     \;+\;{@Az@}\cos({@theta4@})
+    \;\approx\;{@Ar_val@},\\
+    A_\theta(P_1)
+    &={@p_x@}\cdot\cos({@theta4@})\cos\bigl({@phi1@}\bigr)
+     \;+\;{@p_z@}\cdot\cos({@theta4@})\sin\bigl({@phi1@}\bigr)
+     \;-\;{@Az@}\sin({@theta4@})
+    \;\approx\;{@Atheta_val@},\\
+    A_\phi(P_1)
+    &={@p_y@}\cdot\sin\bigl( {@phi1@} \bigr)
+     \;+\;{@p_z@}\cdot\cos\bigl(  {@phi1@} \bigr)
+    \;\approx\; {@Aphi_val@}
+    \end{aligned}
+    \)
+  </p></li>
+
+ <li> <p>Final answer
+    \( \boxed{ \mathbf {A(r,\theta,\phi)}
+    = A_r\,\hat{\mathbf r}
+    + A_\theta\,\hat{\boldsymbol\theta}
+    + A_\phi\,\hat{\boldsymbol\phi}
+    \quad\longrightarrow\quad
+    \mathbf A({@p_x@},{@p_y@},{@p_z@})
+    \approx
+    {@Ar_val@}\,\hat{\mathbf r}
+    \;  {@sign_s@} \;{@abs(Atheta_val)@}\,\hat{\boldsymbol\theta}
+    \;+\;{@Aphi_val@}\,\hat{\boldsymbol\phi}}\) </p></li></ol>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2025012100</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* 1. --- Define the Cartesian vector field components --- */
+power:rand(3)+2;
+Ax: y^power;        /* A_x = y^2 */
+Ay: x*z;        /* A_y = x*z */
+Az: rand(10)+4;          /* A_z = 4 */
+
+/* 2. --- Set up the spherical coordinates (r, theta, phi) in terms of x,y,z --- */
+/*     r >= 0, theta in [0,pi], phi in (-pi,pi] */
+r_expr    : sqrt(x^2 + y^2 + z^2);
+theta_expr: acos(z / r_expr);
+phi_expr  : atan2(y, x);
+
+/* 3. --- Express the spherical unit vectors in Cartesian components --- */
+/*    ex  = hat{r},   eth = hat{theta},   eph = hat{phi}  */
+ex  : [ sin(theta_expr)*cos(phi_expr),
+        sin(theta_expr)*sin(phi_expr),
+        cos(theta_expr) ];
+eth : [ cos(theta_expr)*cos(phi_expr),
+        cos(theta_expr)*sin(phi_expr),
+       -sin(theta_expr) ];
+eph : [ -sin(phi_expr),
+         cos(phi_expr),
+         0 ];
+
+/* 4. --- Form the Cartesian-component list and project onto (ex,eth,eph) --- */
+A_cart : [ Ax, Ay, Az ];
+
+/* Dot-products give the spherical components symbolically */
+Ar_sym     : ratsimp( A_cart . ex );
+Ar_sym_ans: Ax*sin(theta)*cos(phi)+Ay*sin(theta)*sin(phi)+Az*cos(theta);
+Atheta_sym : ratsimp( A_cart . eth );
+Atheta_sym_ans: Ax*cos(theta)*cos(phi)+Ay*cos(theta)*sin(phi)-Az*sin(theta);
+Aphi_sym   : ratsimp( A_cart . eph );
+Aphi_sym_ans:-Ax*sin(phi)+Ay*cos(phi);
+
+
+/* 5. --- Now evaluate numerically at P1 = (x=1, y=-1, z=2) --- */
+p_x:rand(10)+1;
+p_y:-1*p_x;
+p_z:p_x+2;
+point_subs : [ x=p_x, y=p_y, z=p_z ];
+
+/*   a) compute the corresponding (r0,θ0,φ0) */
+radius :( subst(point_subs, r_expr)    );
+r0     : float( subst(point_subs, r_expr)    );
+theta1 : ( subst(point_subs, theta_expr) );
+theta4 : decimalplaces(( subst(point_subs, theta_expr) ),4)
+
+theta0 : ( subst(point_subs, theta_expr) );
+phi1   : ( subst(point_subs, phi_expr)   );
+phi0   : float( subst(point_subs, phi_expr)   );
+
+/*   b) plug into the spherical components */
+Ar_val     : decimalplaces( subst(point_subs, Ar_sym),4     );
+Atheta_val : decimalplaces( subst(point_subs, Atheta_sym),4 );
+sign_s: if Atheta_val > 0 then "+" else "-";
+Aphi_val   : decimalplaces( subst(point_subs, Aphi_sym),4   );
+
+
+/*Final result: vector A at P in spherical coordinates:*/
+A_p: Ar_val*r + Atheta_val*theta + Aphi_val*phi;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="html">
+      <text><![CDATA[<p>\(\mathbf{A} = \hat{x}{@Ax@}+ \hat{y}{@Ay@} + {@Az@}\hat{z} \quad \text{at} \quad P_1 = ({@p_x@}, {@p_y@}, {@p_z@})\)</p>
+<p>    \(
+    A_x =  {@Ax@},\quad
+    A_y =  {@Ay@}, \quad
+    A_z =  {@Az@}
+    \)</p><p><strong>Compute</strong></p>
+  <p>
+    \( \displaystyle 
+    r=\sqrt{({@p_x@})^2+({@p_y@})^2+({@p_z@})^2}= {@radius@},\quad
+    \phi= \tan^{-1} ({@p_y@},{@p_x@})= {@phi1@},\quad
+    \theta= \cos^{-1} \bigl(\tfrac{{@p_z@}}{{@radius@}}\bigr) \approx {@decimalplaces(theta0,4)@}\;\text{rad}.
+    \)
+  </p>
+<p>Final answer {@A_p@}</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="Question Developer">Godfrey</p>
+<p id="concept">NA</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer"></p>
+<p id="description"> </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>Ax</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans10</name>
+      <type>algebraic</type>
+      <tans>Ar_val</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans11</name>
+      <type>algebraic</type>
+      <tans>Atheta_val</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans12</name>
+      <type>algebraic</type>
+      <tans>Aphi_val</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans13</name>
+      <type>algebraic</type>
+      <tans>A_p</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>Ay</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>Az</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>Ar_sym_ans</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>Atheta_sym_ans</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>Aphi_sym_ans</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>radius</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>algebraic</type>
+      <tans>phi1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans9</name>
+      <type>algebraic</type>
+      <tans>theta0</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>Ax</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt10</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans10</sans>
+        <tans>Ar_val</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt10-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt10-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt11</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans11</sans>
+        <tans>Atheta_val</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt11-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt11-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt12</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans12</sans>
+        <tans>Aphi_val</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt12-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt12-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt13</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans13</sans>
+        <tans>A_p</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt13-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt13-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>Ay</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>Az</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>Ar_sym_ans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>Atheta_sym_ans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct A_phi value</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>Aphi_sym_ans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt7</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>radius</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style ="color:teal">Well done for giving your answer in exact form</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt7-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct answer in 4dp</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans7</sans>
+        <tans>radius</tans>
+        <testoptions>4</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style ="color:teal">Well done for giving your answer in \(4\) decimal places</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt7-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt8</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct phi value</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>phi1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style ="color:teal">Well done for giving your answer in exact form</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt8-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct 4dp</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>phi1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style ="color:teal">Well done for giving your answer in \(4\) decimal places</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt8-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt9</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans9</sans>
+        <tans>theta0</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt9-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style ="color:teal">Well done for giving your answer in exact form</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt9-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct 4dp</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans9</sans>
+        <tans>theta0</tans>
+        <testoptions>4</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt9-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style ="color:teal">Well done for giving your answer in \(4\) decimal places</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt9-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>100727313</deployedseed>
+    <deployedseed>1442927512</deployedseed>
+    <deployedseed>1261746208</deployedseed>
+    <deployedseed>179501436</deployedseed>
+    <deployedseed>2050553138</deployedseed>
+    <deployedseed>780391720</deployedseed>
+    <deployedseed>383933408</deployedseed>
+    <deployedseed>1814374404</deployedseed>
+    <deployedseed>595729777</deployedseed>
+    <deployedseed>582649629</deployedseed>
+    <deployedseed>30471472</deployedseed>
+    <deployedseed>1969237849</deployedseed>
+    <deployedseed>737897906</deployedseed>
+    <deployedseed>1070389043</deployedseed>
+    <deployedseed>2092627973</deployedseed>
+    <deployedseed>1334405391</deployedseed>
+    <deployedseed>945581786</deployedseed>
+    <deployedseed>2103771177</deployedseed>
+    <deployedseed>1700953131</deployedseed>
+    <deployedseed>769912427</deployedseed>
+    <deployedseed>774179541</deployedseed>
+    <deployedseed>414022967</deployedseed>
+    <deployedseed>1595195283</deployedseed>
+    <deployedseed>584580779</deployedseed>
+    <deployedseed>1253758808</deployedseed>
+    <deployedseed>1096729509</deployedseed>
+    <deployedseed>718834225</deployedseed>
+    <deployedseed>1931510975</deployedseed>
+    <deployedseed>1656234961</deployedseed>
+    <deployedseed>1737042231</deployedseed>
+    <deployedseed>204788788</deployedseed>
+    <deployedseed>1651227494</deployedseed>
+    <deployedseed>1312765439</deployedseed>
+    <deployedseed>1088095700</deployedseed>
+    <deployedseed>1112090895</deployedseed>
+    <deployedseed>223311589</deployedseed>
+    <deployedseed>1298952974</deployedseed>
+    <deployedseed>618664492</deployedseed>
+    <deployedseed>33976653</deployedseed>
+    <deployedseed>1733413216</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>Ax</value>
+      </testinput>
+      <testinput>
+        <name>ans10</name>
+        <value>Ar_val</value>
+      </testinput>
+      <testinput>
+        <name>ans11</name>
+        <value>Atheta_val</value>
+      </testinput>
+      <testinput>
+        <name>ans12</name>
+        <value>Aphi_val</value>
+      </testinput>
+      <testinput>
+        <name>ans13</name>
+        <value>A_p</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>Ay</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>Az</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>Ar_sym_ans</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>Atheta_sym_ans</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>Aphi_sym_ans</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>radius</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>phi1</value>
+      </testinput>
+      <testinput>
+        <name>ans9</name>
+        <value>theta0</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt10</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt10-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt11</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt11-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt12</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt12-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt13</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt13-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt7-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt8-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt9</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt9-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

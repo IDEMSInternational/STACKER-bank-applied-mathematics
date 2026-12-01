@@ -1,0 +1,9 @@
+GOAL: The student finds the area of a triangle from its three vertices by writing the equations of its sides and integrating the gap between them over two x-intervals split at the middle vertex.
+DESCRIPTION: Three vertices are given, and the text says "(30 marks)". The student types the equations of the three side lines (y = ...); the two integrands and the four limits of A = |int_l1^mu1 (...) dx| + |int_l2^mu2 (...) dx|; the two antiderivatives; the two integral values; and the area. Fourteen boxes.
+STRUCTURE: Three trees shown together. `prt1` checks the lines, `prt2` the integrands and limits, `prt3` the antiderivatives, values and area. All are marked against the teacher's values.
+RANDOMIZATION: x1 and y1 are integers -5..4. x2 = x1 + 10..19, and y2 = y1 ± 5..14. x3 lies between x1 + 5 and x2 - 5, and y3 = round((y1 + y2)/2) ± 5..14, so x3 is always the middle x.
+ANSWER TESTS: Line equations by algebraic equivalence with the teacher's y = mx + c. Integrands Y13 - Y12 on [x1, x3] and Y23 - Y12 on [x3, x2]. Antiderivatives compared with Maxima's `integrate` result (either sign accepted). Integral values accepted up to sign. The area is |integral 1| + |integral 2|.
+FEEDBACK: Lines: 0.4, 0.3, 0.3. Integrands: 0.3 each, and the limits 0.1 each. Antiderivatives and values: 0.2 each up to sign. Area: 0.2, or 0.1 for the negative area. Penalty 0.1. The general feedback is only a plot of the three lines, with no working.
+KEYWORDS: equation of a line through two points; area between lines as a definite integral; splitting at a vertex; antiderivatives of linear functions; absolute value, triangle area, integration, line through two points, area between curves, definite integral, vertices
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

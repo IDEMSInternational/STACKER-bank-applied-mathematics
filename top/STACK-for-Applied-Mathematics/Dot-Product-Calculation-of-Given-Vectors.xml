@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Dot Product Calculation of Given Vectors</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Calculate the dot product \( \mathbf{u} \cdot \mathbf{v}\) where \(\mathbf{u} = {@vector1@}\) and \(\mathbf{v} = {@vector2@}.\)</p>
+<p>\(\mathbf{u}\cdot\mathbf{v} =\) [[input:ans1]]</p>
+<p>[[validation:ans1]]<p>[[feedback:prt1]]</p></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To calculate the dot product we multiply corresponding entries of \[\mathbf{u} = {@vector1@} \mbox{ and } \mathbf{v} = {@vector2@}\] and add up the result as follows: \[ ({@avar@} \times 1) + (1 \times 0)+({@bvar@} \times {@cvar@}) = {@ws2@} = {@ta@}\]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.5000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[avar:ev(rand_with_step(2,6,1),simp); 
+bvar:ev(-rand_with_step(1,5,2),simp);
+cvar:ev(rand_with_step(1,7,1),simp);
+vector1:[avar,1,bvar];
+vector2:[1,0, cvar];
+ws1:apply("+", zip_with("*",vector1, vector2));
+ws2:apply("+", ev(zip_with("*",vector1, vector2),simp));
+ta:ev(ws1,simp);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Dot prod of \({@vector1@}\) and \( {@vector2@} = {@ta@} \) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer"></p>
+<p id="reviewer"></p>
+<p id="description">This question requires the student to compute the dot product of vectors u and v, given their components, fostering understanding of vector operations and scalar products.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>0</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<p>Correct answer, well done.</p>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<p>Your answer is partially correct.</p>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<p>Incorrect answer.</p>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>cross</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>ta</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>+, *</forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1886591579</deployedseed>
+    <deployedseed>2095186306</deployedseed>
+    <deployedseed>1979654333</deployedseed>
+    <deployedseed>1210491352</deployedseed>
+    <deployedseed>1305118219</deployedseed>
+    <deployedseed>1974528463</deployedseed>
+    <deployedseed>1322661744</deployedseed>
+    <deployedseed>74702127</deployedseed>
+    <deployedseed>1034820918</deployedseed>
+    <deployedseed>80648128</deployedseed>
+    <deployedseed>363601120</deployedseed>
+    <deployedseed>474424457</deployedseed>
+    <deployedseed>20085218</deployedseed>
+    <deployedseed>1537718397</deployedseed>
+    <deployedseed>337500669</deployedseed>
+    <deployedseed>880851567</deployedseed>
+    <deployedseed>2099681113</deployedseed>
+    <deployedseed>1585048574</deployedseed>
+    <deployedseed>499216513</deployedseed>
+    <deployedseed>1218760456</deployedseed>
+    <deployedseed>2139691421</deployedseed>
+    <deployedseed>1378328649</deployedseed>
+    <deployedseed>1921776566</deployedseed>
+    <deployedseed>160921114</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

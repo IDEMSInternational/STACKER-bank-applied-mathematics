@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Use of Stirling interpolation formula</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Use Stirling formula to find \( y({@x_val@})\) for the following data.</p>
+<div>
+
+<style>
+     table, th, td {
+        text-align: center;
+    }
+</style>
+
+ <table cellspacing="1" cellpadding="8" border="1">
+
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>\( x \)</td>
+                <td>\( {@x_0@} \)</td>
+                <td>{@x_1@}</td>
+                <td>\( {@x_2@} \)</td>
+                <td>{@x_3@}</td>
+            </tr>
+            <tr>
+                <td>\( y \)</td>
+                <td>\( {@y_0@} \)</td>
+                <td>{@y_1@}</td>
+                <td>\( {@y_2@} \)</td>
+                <td>{@y_3@}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<br>
+<p><em><b>Note:</b> Round your answer if possible to the nearest integer. </em><p>
+ <br> \( y({@x_val@})=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+Use Stirling formula to find \( y({@x_val@})\)
+<div>
+<style>
+     table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="8" border="1">
+ <colgroup>
+            <col>
+            <col>
+             <col>
+            <col>
+             <col>
+               <col>
+           </colgroup>
+        <tbody>
+   <tr>
+    <td> \( x \)</td>
+    <td>\( {@x_0@} \)</td>
+    <td> {@x_1@}</td>
+   <td>\( {@x_2@} \)</td>
+    <td> {@x_3@}</td>
+      </tr>
+  <tr>
+          <td> \( y \)</td>
+    <td>\( {@y_0@} \)</td>
+    <td> {@y_1@}</td>
+   <td>\( {@y_2@} \)</td>
+    <td> {@y_3@}</td>
+  </tr>
+ </tbody>
+</table>
+</div>
+<br>
+<p> Here \(h=4\). To find \( y({@x_val@}) \) take the origin \(x_{0}={@x_val0@}\).</p>
+<p> At \( \displaystyle x={@x_val@}, p=\frac{x-x_{0}}{h}={@float(p)@}\)</p>
+<p>We recall Stirling formula,</p>
+<p>\(\displaystyle y_{p} = y_{0} + p \left[ \frac{\Delta y_{0} + \Delta y_{-1}}{2} \right] + \frac{p^{2}}{2} \Delta^{2} y_{-1} + \frac{p(p^{2}-1)}{3} \left[ \frac{\Delta^{3} y_{-1} + \Delta y_{-2}}{2} \right]+ \cdots\)</p>
+<p>Central difference table</p>
+<div>
+    <table width="500" cellspacing="1" cellpadding="5" border="1">
+ <colgroup>
+            <col>
+            <col>
+             <col>
+            <col>
+             <col>
+            <col>
+    </colgroup>
+        <tbody>
+  <tr>
+    <th>\( x\)</th>
+    <th>\(\displaystyle p= \frac{x-{@x_val0@}}{4} \)</th>
+    <th>\( y \)</th>
+    <th>\( \Delta y\)</th>
+    <th>\( \Delta y^2 \)</th>
+    <th>\( \Delta y^3\)</th>
+  </tr>
+  <tr>
+    <td>\( {@x_0@} \)</td>
+    <td>\( {@p_0@} \)</td>
+    <td> \( {@y_0@} \)</td>
+    <td></td>
+    <td></td>
+     <td></td>
+  </tr>
+  <tr>
+         <td></td>
+        <td></td>
+        <td></td>
+        <td>\( {@delta_1_y0@}\)</td>
+        <td></td>
+        <td></td>
+  </tr>
+  <tr>
+         <td>\( {@x_1@} \)</td>
+    <td> \( {@p_1@} \)</td>
+    <td> \( {@y_1@} \)</td>
+    <td></td>
+     <td >\({@delta_2_y0@}\)</td>
+     <td></td>
+  </tr>
+<tr>
+         <td></td>
+        <td></td>
+        <td></td>
+        <td>\( {@delta_1_y1@} \)</td>
+        <td></td>
+     <td>\({@delta_3_y0@}\)</td>
+  </tr>
+  <tr>
+   <td>\( {@x_2@} \)</td>
+    <td> \( {@p_2@} \)</td>
+    <td> \( {@y_2@} \)</td>
+    <td></td>
+     <td>\({@delta_2_y1@}\)</td>
+     <td></td>
+  </tr>
+<tr>
+         <td></td>
+        <td></td>
+        <td></td>
+     <td>\({@delta_1_y2@}\)</td>
+        <td></td>
+     <td></td>
+  </tr>
+<tr>
+    <td>\( {@x_3@} \)</td>
+    <td>\( {@p_3@} \)</td>
+    <td> \( {@y_3@} \)</td>
+    <td></td>
+    <td> </td>
+     <td></td>
+  </tr>
+ </tbody>
+</table>
+</div>
+<p>\(
+\begin{align}
+\displaystyle  y_{p} & = y_{0} + p \left[ \frac{\Delta y_{0} + \Delta y_{-1}}{2} \right] + \frac{p^{2}}{2} \Delta^{2} y_{-1}  \\ 
+\displaystyle  y_{@float(p)@} & =  {@y_1@} + {@float(p)@} \left( \frac{ {@delta_1_y0@} + {@delta_1_y1@} }{2} \right) + \frac{{@float(p)@}^{2}}{2} ({@delta_2_y0@} )\\ 
+& = {@float(ta)@}\\
+\end{align}\)</p>
+Therefore, \( y({@x_val@}) \approx {@round_ta@} \).]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>xx: rand_with_step(0,10,1);
+x_0: 20+xx;
+x_1: 24+xx;
+x_2: 28+xx;
+x_3: 32+xx;
+
+
+yy: rand_with_step(0,357,3);
+y_0: 2854+yy;
+y_1: 3162+yy;
+y_2: 3544+yy;
+y_3: 3992+yy;
+
+/*Value to be determine y(x_val)*/
+x_val: 25+xx;
+x_val0: x_1;
+p: (x_val-x_val0)/4;
+p_0: (x_0-x_val0)/4;
+p_1: (x_1-x_val0)/4;
+p_2: (x_2-x_val0)/4;
+p_3: (x_3-x_val0)/4;
+
+/*Define binomial coefficients*/
+coef_p_1: p;
+coef_p_2: p^2/2;
+coef_p_3: (p^2-1)*p/6;
+
+/*Compute forward difference of order 1*/
+delta_1_y0: y_1-y_0;
+delta_1_y1: y_2-y_1;
+delta_1_y2: y_3-y_2;
+delta_1_y3: y_4-y_3;
+
+/*Compute forward difference of order 2*/
+delta_2_y0: delta_1_y1-delta_1_y0;
+delta_2_y1: delta_1_y2-delta_1_y1;
+delta_2_y2: delta_1_y3-delta_1_y2;
+
+/*Compute forward difference of order 3*/
+delta_3_y0: delta_2_y1-delta_2_y0;
+delta_3_y1: delta_2_y2-delta_2_y1;
+
+ta: y_1+p*(delta_1_y0+delta_1_y1)/(2)+(p^2/2)*delta_2_y0;
+round_ta: round(ta);
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\( y({@x_val@})={@round_ta@} \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Wastalas Motognon</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">[Godfrey]</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">The question is to use Stirling interpolation to find the value y(x), given the value of x  by using a data.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>(</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>round_ta</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>round_ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Student gives the answer in term of float correctly</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1070555077</deployedseed>
+    <deployedseed>607345790</deployedseed>
+    <deployedseed>1923336397</deployedseed>
+    <deployedseed>260125234</deployedseed>
+    <deployedseed>1672598662</deployedseed>
+    <deployedseed>417951716</deployedseed>
+    <deployedseed>786160488</deployedseed>
+    <deployedseed>2019972739</deployedseed>
+    <deployedseed>2142596066</deployedseed>
+    <deployedseed>385813158</deployedseed>
+    <deployedseed>208974077</deployedseed>
+    <deployedseed>349878292</deployedseed>
+    <deployedseed>1526591086</deployedseed>
+    <deployedseed>490339990</deployedseed>
+    <deployedseed>1002021013</deployedseed>
+    <deployedseed>775734221</deployedseed>
+    <deployedseed>1611485892</deployedseed>
+    <deployedseed>1694912126</deployedseed>
+    <deployedseed>1739103417</deployedseed>
+    <deployedseed>535887547</deployedseed>
+    <deployedseed>1363004625</deployedseed>
+    <deployedseed>2084839765</deployedseed>
+    <deployedseed>1083468136</deployedseed>
+    <deployedseed>1069893720</deployedseed>
+    <deployedseed>912409089</deployedseed>
+    <deployedseed>271106308</deployedseed>
+    <deployedseed>601469208</deployedseed>
+    <deployedseed>467009982</deployedseed>
+    <deployedseed>1608021607</deployedseed>
+    <deployedseed>774473577</deployedseed>
+    <deployedseed>879634330</deployedseed>
+    <deployedseed>434648716</deployedseed>
+    <deployedseed>984342722</deployedseed>
+    <deployedseed>1792297009</deployedseed>
+    <deployedseed>1364603050</deployedseed>
+    <deployedseed>1806597886</deployedseed>
+    <deployedseed>167795577</deployedseed>
+    <deployedseed>1761653772</deployedseed>
+    <deployedseed>103527555</deployedseed>
+    <deployedseed>872444977</deployedseed>
+    <deployedseed>1644771239</deployedseed>
+    <deployedseed>965471237</deployedseed>
+    <deployedseed>526690812</deployedseed>
+    <deployedseed>1984264028</deployedseed>
+    <deployedseed>587245146</deployedseed>
+    <deployedseed>1477660921</deployedseed>
+    <deployedseed>1527410719</deployedseed>
+    <deployedseed>1619832453</deployedseed>
+    <deployedseed>1121047510</deployedseed>
+    <deployedseed>1599677622</deployedseed>
+    <deployedseed>1395170490</deployedseed>
+    <deployedseed>890577090</deployedseed>
+    <deployedseed>2101894142</deployedseed>
+    <deployedseed>1397022855</deployedseed>
+    <deployedseed>1714883151</deployedseed>
+    <deployedseed>99035705</deployedseed>
+    <deployedseed>2062300251</deployedseed>
+    <deployedseed>1380643352</deployedseed>
+    <deployedseed>1594903768</deployedseed>
+    <deployedseed>1874436417</deployedseed>
+    <deployedseed>1390362480</deployedseed>
+    <deployedseed>242191545</deployedseed>
+    <deployedseed>1459574982</deployedseed>
+    <deployedseed>1632437537</deployedseed>
+    <deployedseed>864299196</deployedseed>
+    <deployedseed>1204422107</deployedseed>
+    <deployedseed>1977177707</deployedseed>
+    <deployedseed>2112818049</deployedseed>
+    <deployedseed>830354455</deployedseed>
+    <deployedseed>751411512</deployedseed>
+    <deployedseed>797194743</deployedseed>
+    <deployedseed>202069809</deployedseed>
+    <deployedseed>1991001855</deployedseed>
+    <deployedseed>418693057</deployedseed>
+    <deployedseed>25257510</deployedseed>
+    <deployedseed>810873644</deployedseed>
+    <deployedseed>1717025164</deployedseed>
+    <deployedseed>959218917</deployedseed>
+    <deployedseed>441785187</deployedseed>
+    <deployedseed>1856853917</deployedseed>
+    <deployedseed>104626958</deployedseed>
+    <deployedseed>1533627124</deployedseed>
+    <deployedseed>1074787480</deployedseed>
+    <deployedseed>667854892</deployedseed>
+    <deployedseed>2057710989</deployedseed>
+    <deployedseed>459673486</deployedseed>
+    <deployedseed>1523997906</deployedseed>
+    <deployedseed>1510479544</deployedseed>
+    <deployedseed>958375675</deployedseed>
+    <deployedseed>1575230779</deployedseed>
+    <deployedseed>966432212</deployedseed>
+    <deployedseed>1709501193</deployedseed>
+    <deployedseed>1990236515</deployedseed>
+    <deployedseed>469435336</deployedseed>
+    <deployedseed>177627932</deployedseed>
+    <deployedseed>1904264128</deployedseed>
+    <deployedseed>418092622</deployedseed>
+    <deployedseed>1759307046</deployedseed>
+    <deployedseed>1748191467</deployedseed>
+    <deployedseed>1465134975</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>round_ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

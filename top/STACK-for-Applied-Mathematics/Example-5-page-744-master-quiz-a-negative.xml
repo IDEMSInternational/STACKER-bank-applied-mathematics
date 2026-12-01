@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Example 5 page 744 (master quiz) (a negative)</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br>Find the area of the surface formed by revolving the circle \( r = {@r@} \) about the line \( \theta = {@teta@} \)
+<br> \( A =\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<br><b>Worked solution</b>
+<br>Find the area of the surface formed by revolving the circle \( r = {@r@} \) about the line \( \theta = {@teta@} \)
+<br> <b>Theorem: Area of a surface of Revolution</b>
+<br> Let \(f\) be a function whose derivative is continuous on an interval \(\alpha \leq \theta \leq \beta \).
+<br> The area of the surface formed by revolving the graph of \( r = f(\theta) \) from \( \theta= \alpha\) to \( \theta = \beta\) about the indicated line is as follows.
+<br> 1. \( S = \displaystyle 2 \cdot \pi \int_{@alpha@}^{@beta@} f(\theta) sin (\theta) \sqrt{[f(\theta)]^2+[f'(\theta)]^2} d \theta\). About the polar axis.
+<br> 2. \( S = \displaystyle 2 \cdot \pi \int_{@alpha@}^{@beta@} f(\theta) cos(\theta) \sqrt{[f(\theta)]^2+[f'(\theta)]^2} d \theta \). About the line \( \theta = \frac{\pi}{2} \)
+<br>Find the area of the surface formed by revolving the circle \( r = {@r@} \) about the line \( \theta = {@teta@} \)
+<br> You can use the second formula given by the theorem with \(f'(\theta)={@dif_r@}\).
+[[jsxgraph]]
+const board = JXG.JSXGraph.initBoard(divid, {
+            boundingbox: [-8, 8, 8, -8], axis: true
+        });
+
+        // Plot functions only up to the mutual intersections
+        var function1 = board.create('curve', [function(phi){ return {#a#}*Math.{#cs#};},[0,0], 0, function(){return 2*Math.PI;} ], {curveType:'polar', strokeWidth:2});
+       
+       [[/jsxgraph]]
+<br>  Because the circle is traced once as \( \theta \) {@incr_decr@} from \({@alpha1@}\) to \({@beta1@}\), then \(r\) becomes \(r={@abs(a)*cos_sin@}\) you have
+<br> \(S= \displaystyle 2 \pi \int_{\alpha}^{\beta} f(\theta) cos (\theta) \sqrt{[f(\theta)]^{2}+[f'(\theta)]^2} d \theta \)
+<br> \(S= \displaystyle 2 \pi \int_{@alpha1@}^{@beta1@} {@if a> 0 then r else abs(a)*cos_sin@} cos (\theta) \sqrt{{@r^2@}+{@dif_r^2@}} d \theta \)
+<br> \(S= \displaystyle 2 \pi \int_{@alpha1@}^{@beta1@} {@integrand@} d \theta \)
+<br> \(S= \displaystyle 2 \pi \int_{@alpha1@}^{@beta1@} {@integrand2@} d \theta \)
+<br> \( S = {@ta@}\)]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Defining randomized curves*/
+a: -rand_with_step(1,5,1);
+cos_r: cos(theta);
+sin_r: sin(theta);
+cos_sin: rand([cos_r,sin_r]);
+r: a*cos_sin;
+/*Define line*/
+teta: %pi/2;
+
+dif_r: diff(r,theta);
+alpha1: 0; /*the value of alpha*/
+beta1:  if a < 0 then -a*%pi else a*%pi; /*the value of beta*/
+integrand1: abs(a)*cos_sin*cos(theta)*sqrt(r^2+dif_r^2);
+integrand: subst(1,sqrt(cos(theta)^2+sin(theta)^2),integrand1);
+integrand2: abs(a)*cos_sin*cos(theta)*abs(a);
+ta: 2*%pi*integrate(integrand2,theta,alpha1,beta1);
+
+/*Worked solution*/
+incr_decr: if a>0 then "increases" else "decreases";
+
+/*Jsxgraph*/
+cs: if cos_sin=cos_r then cos(phi) else sin(phi);
+radius: abs(a)/2;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br><b>Worked solution</b>
+<br>Find the area of the surface formed by revolving the circle \( r = {@r@} \) about the line \( \theta = {@teta@} \)
+<br> \(S= \displaystyle 2 \pi \int_{\alpha}^{\beta} f(\theta) cos (\theta) \sqrt{[f(\theta)]^{2}+[f'(\theta)]^2} d \theta \)
+<br> \(S= \displaystyle 2 \pi \int_{@alpha1@}^{@beta1@} {@integrand2@} d \theta \)
+<br> \( S = {@ta@}\)]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: check correct answer*/
+/*Node 2: Interchanges the bounded limits*/
+ta1: 2*%pi*integrate(integrand2,theta,beta1,alpha1);
+mistake1: is(ans1=ta1);
+/*Note3: You forgot to use 2pi during your computation*/
+mistake2: integrate(integrand2,theta,alpha1,beta1);
+/*node4: You use the minus of r*/
+mistake3: -integrate(integrand2,theta,alpha1,beta1);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>mistake1</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You interchanged the limits \({@alpha1@}\) and \({@beta1@}\) and considered \( r= {@abs(a)*cos_sin@} \), which is not the case.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You should get the correct answer, but you forgot to multiply by \( {@2*%pi@}\)</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You used the polar expression with the sign minus, which is not the case.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1661688995</deployedseed>
+    <deployedseed>960417007</deployedseed>
+    <deployedseed>21746456</deployedseed>
+    <deployedseed>1093023117</deployedseed>
+    <deployedseed>1340356779</deployedseed>
+    <deployedseed>1724187097</deployedseed>
+    <deployedseed>1918951727</deployedseed>
+    <deployedseed>1949671264</deployedseed>
+    <deployedseed>1333368098</deployedseed>
+  </question>
+</quiz>

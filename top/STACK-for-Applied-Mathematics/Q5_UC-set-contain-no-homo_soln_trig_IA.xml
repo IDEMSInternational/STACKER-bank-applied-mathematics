@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Q5_UC set contain no homo_soln_trig_IA</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[Use  the method of Undetermined Coefficients to find the UC set for the Differential Equation  \[{@de@}\]
+
+<table>
+
+<tr>
+<td>The combined UC set for the DE is \(S=~\) </td><td>[[input:ans1]]</td>
+</tr>
+<tr>
+<td> [[validation:ans1]]</td><td>[[feedback:prt1]]</td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2021120900</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* roots of auxilliary equation */
+m1:rand_with_prohib(-4,4,[0]);
+
+/* Non homogeneous term */
+a:rand_with_prohib(-8,8,[m1]);
+b:rand_with_prohib(-8,8,[m1,a]);
+c1:1+rand(20);
+c2:1+rand(20);
+n:2+rand(3);
+f1:sin(x)
+f2:cos(x)
+f:rand([f1,f2])
+F:c1*x^n*ev(f,x=a*x)+c2*ev(f,x=b*x);
+
+/* The Differential Equation */
+de:'diff(y,x,2)+m1^2*y=F;
+
+/* UC set members as a list */
+k:0;
+yplist:[];
+while is(k<=n) do (yplist:append(yplist,[x^k*ev(f1,x=abs(a)*x),x^k*ev(f2,x=abs(a)*x)]),k:k+1);
+if is(not b=0) then yplist:append(yplist,[ev(f1,x=abs(b)*x),ev(f2,x=abs(b)*x)]) elseif is(b=0) and is(f=cos(x)) then yplist:append(yplist,[ev(f2,x=abs(b)*x)])
+
+/* make UC set from the list */
+ypset:setify(yplist)]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\({@de@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> <b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> <b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> <b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ypset</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>{u1, u2, u3,...}</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ypset</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1.0000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <tags>
+      <tag><text>nohomo</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

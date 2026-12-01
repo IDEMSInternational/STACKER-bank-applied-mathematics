@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Use of trapezoidal rule to a table</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>From the following table, find the area bounded by the curve and the \(x\)-axis from \(x={@x_0@}\) to \(x={@x_5@}\)</p>
+<div>
+<style>
+    table {
+        width: 600px;
+        border-collapse: collapse;
+        margin: 0 auto;
+    }
+
+    table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="20" border="1">
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>\(x\) </td>
+                <td>\( {@x_0@} \)</td>
+                <td>{@x_1@}</td>
+                <td>\( {@x_2@} \)</td>
+                <td>{@x_3@}</td>
+                <td>\( {@x_4@} \)</td>
+                <td>\( {@x_5@} \)</td>
+            </tr>
+            <tr>
+                <td>\(f(x)\)</td>
+                <td>\( {@y_0@} \)</td>
+                <td>{@y_1@}</td>
+                <td>\( {@y_2@} \)</td>
+                <td>{@y_3@}</td>
+                <td>\( {@y_4@} \)</td>
+                <td>\( {@y_5@} \)</td>
+            </tr>
+        </tbody>
+    </table>
+</div></p>
+<p><em>Note: Give your answer at 5 decimal places</em></p>
+<p>\( \textbf{Area} = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>From the following table, find the area bounded by the curve and the \(x\)-axis from \(x={@x_0@}\) to \(x={@x_5@}\)</p>
+<div>
+<style>
+    table {
+        width: 600px;
+        border-collapse: collapse;
+        margin: 0 auto;
+    }
+
+    table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="20" border="1">
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>\(x\) </td>
+                <td>\( {@x_0@} \)</td>
+                <td>{@x_1@}</td>
+                <td>\( {@x_2@} \)</td>
+                <td>{@x_3@}</td>
+                <td>\( {@x_4@} \)</td>
+                <td>\( {@x_5@} \)</td>
+            </tr>
+            <tr>
+                <td>\(f(x)\)</td>
+                <td>\( {@y_0@} \)</td>
+                <td>{@y_1@}</td>
+                <td>\( {@y_2@} \)</td>
+                <td>{@y_3@}</td>
+                <td>\( {@y_4@} \)</td>
+                <td>\( {@y_5@} \)</td>
+            </tr>
+        </tbody>
+    </table>
+</div></p>
+
+<p>Since only \(6\) ordinates \( (n=5)\) are given, we cannot use Simpson's rule or Weddle'rule. So , we will use Trapezoidal rule.</p>
+<p>\(\begin{align} 
+\displaystyle \textbf{Area} & = \int_{@x_0@}^{@x_5@} f(x) dx \\
+& = \frac{@float(h)@}{2} \left[({@y_0@}+{@y_5@}) + 2({@y_1@}+{@y_2@}+{@y_3@}+{@y_4@}) \right]\\
+& = {@ta@}
+\end{align}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining variables of the table*/
+h: (rand(4)+1)/100; 
+x_0: float(747/100);
+x_1: float((747/100)+h);
+x_2: float((747/100)+2*h);
+x_3: float((747/100)+3*h);
+x_4: float((747/100)+4*h);
+x_5: float((747/100)+5*h);
+
+y_0: float(193/100);
+y_1: float((193/100)+2*h);
+y_2: float((193/100)+5*h);
+y_3: float((193/100)+8*h);
+y_4: float((193/100)+10*h);
+y_5: float((193/100)+13*h);
+
+
+ta: decimalplaces((h/2)*((y_0+y_5)+2*(y_1+y_2+y_3+y_4)),5); 
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> Area \(= {@ta@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Wastalas</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey</p>
+<p id="reviewer">[Juma Zevick]</p>
+<p id="description">From table, find the area bounded by a curve and the x-axis.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>99785440</deployedseed>
+    <deployedseed>1398407080</deployedseed>
+    <deployedseed>1789715</deployedseed>
+    <deployedseed>456033207</deployedseed>
+    <deployedseed>650784460</deployedseed>
+    <deployedseed>846170268</deployedseed>
+    <deployedseed>648845422</deployedseed>
+    <deployedseed>1829947872</deployedseed>
+    <deployedseed>1224804921</deployedseed>
+    <deployedseed>277261764</deployedseed>
+    <deployedseed>1718670015</deployedseed>
+    <deployedseed>1692648935</deployedseed>
+    <deployedseed>52276749</deployedseed>
+    <deployedseed>882367756</deployedseed>
+    <deployedseed>230258953</deployedseed>
+    <deployedseed>997241469</deployedseed>
+    <deployedseed>2075367300</deployedseed>
+    <deployedseed>2143711548</deployedseed>
+    <deployedseed>155058250</deployedseed>
+    <deployedseed>1132996639</deployedseed>
+    <deployedseed>1309916709</deployedseed>
+    <deployedseed>1498832792</deployedseed>
+    <deployedseed>1110223713</deployedseed>
+    <deployedseed>2080726855</deployedseed>
+    <deployedseed>1439888133</deployedseed>
+    <deployedseed>1953235620</deployedseed>
+    <deployedseed>1954246824</deployedseed>
+    <deployedseed>750176138</deployedseed>
+    <deployedseed>185183715</deployedseed>
+    <deployedseed>1857058600</deployedseed>
+    <deployedseed>775081684</deployedseed>
+    <deployedseed>1406386852</deployedseed>
+    <deployedseed>920662526</deployedseed>
+    <deployedseed>1269453005</deployedseed>
+    <deployedseed>1762341714</deployedseed>
+    <deployedseed>1262044339</deployedseed>
+    <deployedseed>76718390</deployedseed>
+    <deployedseed>85139154</deployedseed>
+    <deployedseed>1398303426</deployedseed>
+    <deployedseed>1174449818</deployedseed>
+    <deployedseed>585834158</deployedseed>
+    <deployedseed>1726850371</deployedseed>
+    <deployedseed>1724314830</deployedseed>
+    <deployedseed>994511304</deployedseed>
+    <deployedseed>1695179494</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

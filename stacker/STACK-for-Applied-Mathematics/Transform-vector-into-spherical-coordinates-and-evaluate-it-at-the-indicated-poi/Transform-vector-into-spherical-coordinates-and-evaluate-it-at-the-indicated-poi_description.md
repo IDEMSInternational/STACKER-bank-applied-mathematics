@@ -1,0 +1,9 @@
+GOAL: The student rewrites a Cartesian vector field in the spherical basis by projecting it onto r-hat, theta-hat and phi-hat, then evaluates the components at a given point.
+DESCRIPTION: The student is given A = y^p x-hat + x z y-hat + K z-hat and a point P1 = (q, -q, q+2), along with the spherical coordinate definitions and the unit-vector relations. There are 13 algebraic boxes: A_x, A_y, A_z; the symbolic A_r, A_theta, A_phi (substituting into the projection formulas shown); r, phi and theta at the point; the numerical A_r, A_theta, A_phi at P1 to 4 decimal places; and the final vector typed as a combination such as 12.3*r - 4.5*theta + 6.7*phi.
+STRUCTURE: Five numbered steps shown together, with one tree for each box. Nothing is marked from an earlier answer.
+RANDOMIZATION: `power` is 2 to 4. `Az` is 4 to 13. `p_x` is 1 to 10, with `p_y` = -`p_x` and `p_z` = `p_x` + 2. So phi is always -pi/4.
+ANSWER TESTS: Every box is tested for algebraic equivalence. The components and symbolic projections are exact. r and theta also accept a 4-decimal value through a decimal-places node. phi has a second node, but it repeats the same exact test. The numerical components and the final vector are tested for equivalence with values rounded to 4 places, with no tolerance.
+FEEDBACK: r and theta get "well done" messages for an exact answer or a 4-decimal answer. No mistakes are recognised. Penalty 0.1. The worked solution goes through the definitions, projections, point conversion, evaluation and final vector.
+KEYWORDS: spherical coordinates r, theta, phi, spherical unit vectors in Cartesian form, dot product projection, inverse cosine and atan2, substitution at a point, rounding to 4 decimal places, spherical coordinates, vector field, coordinate transformation, unit vectors, A_r, A_theta, A_phi, projection, evaluate at a point, electromagnetics
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

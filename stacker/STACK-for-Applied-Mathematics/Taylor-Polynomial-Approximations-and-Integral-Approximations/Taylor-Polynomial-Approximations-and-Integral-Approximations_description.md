@@ -1,0 +1,9 @@
+GOAL: The student builds two Maclaurin polynomials of different degrees for a function and uses each one to estimate the function at a point and its integral over [0, 1].
+DESCRIPTION: For f(x), one of cos x, sin x, e^(x^2), e^(-x^2), 1/(1+x), 1/(e^x+1) or 1/(e^-x+1), the student fills a two-row table. For each of two degrees (for example the "second" and "fourth" Taylor polynomials about 0) there are three algebraic boxes: the polynomial P_n(x) (exact, decimals refused), the estimate of f(x0), and the estimate of the integral from 0 to 1 of f, both to a stated number of decimal places (5 to 8).
+STRUCTURE: Two rows, with one tree for each row (`prt1`, `prt2`). Within a row the polynomial is worth 0.5, the point estimate 0.25 and the integral estimate 0.25, and each box is checked only if the one before it in the row is right.
+RANDOMIZATION: `fun` is one of the seven functions above. `deg1` is 2 or 3, and `deg2` is `deg1` + 1 to `deg1` + 3. `x0` is a two-decimal number from about 0.05 to 0.5. `dp` is 5, 6, 7 or 8.
+ANSWER TESTS: The polynomials are tested for algebraic equivalence with the Taylor polynomial built in the code, in any equivalent form. The estimates are tested for algebraic equivalence with the value rounded to `dp` places. There is no tolerance or decimal-places test, so the answer appears to need exactly that rounded value.
+FEEDBACK: Each box shows its own typed answer with a tick or a cross. No specific mistake is recognised. Penalty 0.1. The worked solution gives the table of answers and the general Maclaurin formula.
+KEYWORDS: Taylor and Maclaurin polynomials, higher derivatives at 0, factorials, evaluating a polynomial, integrating a polynomial, rounding to decimal places, Taylor polynomial, Maclaurin series, polynomial approximation, approximate integral, numerical estimate, degree, decimal places, series expansion
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

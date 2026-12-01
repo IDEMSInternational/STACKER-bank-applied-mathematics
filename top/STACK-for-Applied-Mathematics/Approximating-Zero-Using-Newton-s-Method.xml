@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Approximating Zero Using Newton's Method</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Approximate the zero of the function \(f(x)={@f@}\) to within \({@tol@}\) using the Newton Method with an initial guess of \(x_0={@ta21@}\). Keep your your iterate values in {@dp@} decimal places. </p><br>
+
+The approximate solution and iterations are:
+
+<table>
+<tr> 
+<td> \(x\approx \) [[input:ans22]]</td> <td> and iterations \(=\) [[input:ans23]]</td>
+</tr>
+<td>[[validation:ans22]]</td><td> [[validation:ans23]]</td>
+</tr>
+<tr>
+<td>[[feedback:prt2]]</td><td></td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[M:50;
+/* The function */
+/* Random choice of Function to be solved */
+f:rand([x^2+2*x-1, x^3-2*x-5, e^x-x^2+3*x-2, e^x+2^(x)+2*cos(x)-6, 4*x^2-e^x-e^(-x), e^(-x)-tan(x), x^3-cos(x), x-e^(-x/5), x^6-x-1, x-1*1/2*e^(-x), x^2+3*x-5])
+
+/* Decimal places to keep */
+dp:rand([4,5,6])
+
+/* Tolerance */
+td:rand([4,5])
+tol:10^(-td)
+
+/* NR Initial guess  */
+xn:decimalplaces(1+4*rand(1.0),2)
+
+/* Teachers' answers for the intial guess  */
+ta21:xn
+
+/* Initializex1 for the loop start  */
+x0:xn+1
+
+/* Derivative of the function f */
+fp:diff(f,x)
+
+/* Newton Raphson update rule  */
+nf:x-f/fp;
+
+/* iteration counts  */
+n:0
+
+/* NR main loop */
+
+while abs(xn-x0) > tol do (x0:xn, xn:decimalplaces(ev(nf,x=x0),dp),n:n+1)
+
+/* Teachers' answers for the root  and the iteration counts */
+ta22:xn
+ta23:n]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\({@[dp,tol,ta21,f]@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans22</name>
+      <type>algebraic</type>
+      <tans>ta22</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans23</name>
+      <type>algebraic</type>
+      <tans>ta23</tans>
+      <boxsize>3</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/* Check if students answers are correct as Computed by Newton Method */
+sa21: if abs(ta22-ans22) < tol  then 1 else 0]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sa21</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.8</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> \({@ans22@}\)</i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\({@ans22@}\)</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans23</sans>
+        <tans>ta23</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> \({@ans23@}\)</i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p style="color:blue">The answer is acceptable only if it was obtained from the NR method iterations using appropriate initial guess. Number of iterations depends on the initial guess. For your case of \(x_0={@ta21@}\). NR will converge after {@n@} iterations. With approximate value of {@ta22@} </p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>547757549</deployedseed>
+    <deployedseed>2015562435</deployedseed>
+    <deployedseed>1280533051</deployedseed>
+    <deployedseed>1240650389</deployedseed>
+    <deployedseed>175201529</deployedseed>
+    <deployedseed>655881871</deployedseed>
+    <deployedseed>1271794358</deployedseed>
+    <deployedseed>1334451593</deployedseed>
+    <deployedseed>740219052</deployedseed>
+    <deployedseed>1894538993</deployedseed>
+    <deployedseed>1107597524</deployedseed>
+    <deployedseed>197799143</deployedseed>
+    <deployedseed>1707143548</deployedseed>
+    <deployedseed>1080854907</deployedseed>
+    <deployedseed>1579186592</deployedseed>
+    <deployedseed>1365060115</deployedseed>
+    <deployedseed>201247786</deployedseed>
+    <deployedseed>456645962</deployedseed>
+    <deployedseed>1112340391</deployedseed>
+    <deployedseed>682408521</deployedseed>
+    <deployedseed>190679649</deployedseed>
+    <deployedseed>1678798847</deployedseed>
+    <deployedseed>1170253526</deployedseed>
+    <deployedseed>712079882</deployedseed>
+    <deployedseed>935920179</deployedseed>
+    <deployedseed>248843127</deployedseed>
+    <deployedseed>1419838046</deployedseed>
+    <deployedseed>1879589563</deployedseed>
+    <deployedseed>910218723</deployedseed>
+    <deployedseed>484792696</deployedseed>
+    <deployedseed>1008906299</deployedseed>
+    <deployedseed>1672191192</deployedseed>
+    <deployedseed>1174957227</deployedseed>
+    <deployedseed>1898199911</deployedseed>
+    <deployedseed>372717764</deployedseed>
+    <deployedseed>1533500115</deployedseed>
+    <deployedseed>816714529</deployedseed>
+    <deployedseed>985241784</deployedseed>
+    <deployedseed>1586747587</deployedseed>
+    <deployedseed>1356935266</deployedseed>
+    <deployedseed>1613963767</deployedseed>
+    <deployedseed>347864346</deployedseed>
+    <deployedseed>673575269</deployedseed>
+    <deployedseed>1749479643</deployedseed>
+    <deployedseed>39798088</deployedseed>
+    <deployedseed>609209071</deployedseed>
+    <deployedseed>584711555</deployedseed>
+    <deployedseed>907845464</deployedseed>
+    <deployedseed>864707641</deployedseed>
+    <deployedseed>2105513883</deployedseed>
+    <deployedseed>1332067841</deployedseed>
+    <deployedseed>525831135</deployedseed>
+    <deployedseed>1596147690</deployedseed>
+    <deployedseed>2115692087</deployedseed>
+    <deployedseed>832911810</deployedseed>
+    <deployedseed>173940470</deployedseed>
+    <deployedseed>1098347514</deployedseed>
+    <deployedseed>94516170</deployedseed>
+    <deployedseed>671197997</deployedseed>
+    <deployedseed>53440767</deployedseed>
+    <deployedseed>147961938</deployedseed>
+    <deployedseed>1900772658</deployedseed>
+    <deployedseed>202939439</deployedseed>
+    <deployedseed>2010672642</deployedseed>
+    <deployedseed>1647440019</deployedseed>
+    <deployedseed>1603791637</deployedseed>
+    <deployedseed>1617711390</deployedseed>
+    <deployedseed>1942537275</deployedseed>
+    <deployedseed>2050131371</deployedseed>
+    <deployedseed>1010579927</deployedseed>
+    <deployedseed>1615012644</deployedseed>
+    <deployedseed>320086426</deployedseed>
+    <deployedseed>343484170</deployedseed>
+    <deployedseed>288398582</deployedseed>
+    <deployedseed>1332710077</deployedseed>
+    <deployedseed>1476325074</deployedseed>
+    <deployedseed>137978134</deployedseed>
+    <deployedseed>160805986</deployedseed>
+    <deployedseed>1927173338</deployedseed>
+    <deployedseed>1989852066</deployedseed>
+    <deployedseed>566442743</deployedseed>
+    <deployedseed>706297997</deployedseed>
+    <deployedseed>452200310</deployedseed>
+    <deployedseed>1674806989</deployedseed>
+    <deployedseed>1376428779</deployedseed>
+    <deployedseed>1829765726</deployedseed>
+    <deployedseed>1411953660</deployedseed>
+    <deployedseed>685776019</deployedseed>
+    <deployedseed>335941923</deployedseed>
+    <deployedseed>224487929</deployedseed>
+    <deployedseed>1302558177</deployedseed>
+    <deployedseed>1012828123</deployedseed>
+    <deployedseed>1589286789</deployedseed>
+    <deployedseed>116045364</deployedseed>
+    <deployedseed>1309849281</deployedseed>
+    <deployedseed>434374178</deployedseed>
+    <deployedseed>531801714</deployedseed>
+    <deployedseed>986919357</deployedseed>
+    <deployedseed>1833844741</deployedseed>
+    <deployedseed>1928518940</deployedseed>
+    <deployedseed>1289268206</deployedseed>
+    <deployedseed>1289029835</deployedseed>
+    <deployedseed>193373725</deployedseed>
+    <deployedseed>2118349635</deployedseed>
+    <deployedseed>296464352</deployedseed>
+    <deployedseed>749675959</deployedseed>
+    <deployedseed>701542430</deployedseed>
+    <deployedseed>661218987</deployedseed>
+    <deployedseed>147681030</deployedseed>
+    <deployedseed>433699578</deployedseed>
+    <deployedseed>1643111674</deployedseed>
+    <deployedseed>1240669758</deployedseed>
+    <deployedseed>1320225033</deployedseed>
+    <deployedseed>410117016</deployedseed>
+    <deployedseed>1594209460</deployedseed>
+    <deployedseed>1743771390</deployedseed>
+    <deployedseed>296224079</deployedseed>
+    <deployedseed>922159812</deployedseed>
+    <deployedseed>1177824151</deployedseed>
+    <deployedseed>1567402805</deployedseed>
+    <deployedseed>1984578601</deployedseed>
+    <deployedseed>745074519</deployedseed>
+    <deployedseed>1742781424</deployedseed>
+    <deployedseed>1226774195</deployedseed>
+    <deployedseed>358008982</deployedseed>
+    <deployedseed>1203464856</deployedseed>
+    <deployedseed>1014251966</deployedseed>
+    <deployedseed>191037440</deployedseed>
+    <deployedseed>626002437</deployedseed>
+    <deployedseed>137356782</deployedseed>
+    <deployedseed>1812739143</deployedseed>
+    <deployedseed>2068456672</deployedseed>
+    <deployedseed>1138914579</deployedseed>
+    <deployedseed>820663389</deployedseed>
+    <deployedseed>1409088362</deployedseed>
+    <deployedseed>1670852515</deployedseed>
+    <deployedseed>969351632</deployedseed>
+    <deployedseed>958072675</deployedseed>
+    <deployedseed>2034105444</deployedseed>
+    <deployedseed>2087926361</deployedseed>
+    <deployedseed>1049975232</deployedseed>
+    <deployedseed>1982776898</deployedseed>
+    <deployedseed>513337330</deployedseed>
+    <deployedseed>934924926</deployedseed>
+    <deployedseed>1616607759</deployedseed>
+    <deployedseed>1024820837</deployedseed>
+    <deployedseed>1022714867</deployedseed>
+    <deployedseed>982811530</deployedseed>
+    <deployedseed>950497214</deployedseed>
+    <deployedseed>923344544</deployedseed>
+    <deployedseed>776345140</deployedseed>
+    <deployedseed>1540844411</deployedseed>
+    <deployedseed>91262953</deployedseed>
+    <deployedseed>1366197292</deployedseed>
+    <deployedseed>60184258</deployedseed>
+    <deployedseed>227202059</deployedseed>
+    <deployedseed>346928026</deployedseed>
+    <deployedseed>182939033</deployedseed>
+    <deployedseed>1808988637</deployedseed>
+    <deployedseed>1267898049</deployedseed>
+    <deployedseed>434317253</deployedseed>
+    <deployedseed>722523643</deployedseed>
+    <deployedseed>537025919</deployedseed>
+    <deployedseed>622087275</deployedseed>
+    <deployedseed>614111532</deployedseed>
+    <deployedseed>682564127</deployedseed>
+    <deployedseed>644844873</deployedseed>
+    <deployedseed>1102918538</deployedseed>
+    <deployedseed>1985669984</deployedseed>
+    <deployedseed>1400714771</deployedseed>
+    <deployedseed>197443039</deployedseed>
+    <deployedseed>1930633080</deployedseed>
+    <deployedseed>1652413316</deployedseed>
+    <deployedseed>895233810</deployedseed>
+    <deployedseed>119712718</deployedseed>
+    <deployedseed>60562890</deployedseed>
+    <deployedseed>1638809414</deployedseed>
+    <deployedseed>525630395</deployedseed>
+    <deployedseed>1020508221</deployedseed>
+    <deployedseed>1385425668</deployedseed>
+    <deployedseed>2013980782</deployedseed>
+    <deployedseed>1660559598</deployedseed>
+    <deployedseed>162592373</deployedseed>
+    <deployedseed>1361747246</deployedseed>
+    <deployedseed>72408021</deployedseed>
+    <deployedseed>1278613807</deployedseed>
+    <deployedseed>1675578066</deployedseed>
+    <deployedseed>659068137</deployedseed>
+    <deployedseed>196599986</deployedseed>
+    <deployedseed>1782362569</deployedseed>
+    <deployedseed>672652276</deployedseed>
+    <deployedseed>240657778</deployedseed>
+    <deployedseed>1467003462</deployedseed>
+    <deployedseed>1438204797</deployedseed>
+    <deployedseed>1524121175</deployedseed>
+    <deployedseed>734168623</deployedseed>
+    <deployedseed>1698779078</deployedseed>
+    <deployedseed>2036418612</deployedseed>
+    <deployedseed>49862907</deployedseed>
+    <deployedseed>1708386345</deployedseed>
+    <tags>
+      <tag><text>nonlineq_noivp</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

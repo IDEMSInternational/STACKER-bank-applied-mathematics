@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculating Perpendicular Vector using Cross Product in 3D Space</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p> Let the vectors \(a\) and \(b\) such that \(a={@a_vector@}\) and \(b={@b_vector@}\).</p>
+<p> Use the cross product to find a vector \(u\) that is perpendicular to both \(a\) and \(b\).</p>
+
+<p> \(u=\) [[input:ans1]] \( \textbf{i}\) + [[input:ans2]]\( \textbf{j}\) + [[input:ans3]] \( \textbf{k}\)  [[validation:ans1]] [[validation:ans2]] [[validation:ans3]] [[feedback:ans1]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p> Let the vectors \(a\) and \(b\) such that \(a={@a_vector@}\) and \(b={@b_vector@}\). </p>
+<p>Let \(u={@u@}\), where \(x. y, z\) are coordinates of the vector \(u\) in \( \mathbb{R}^3 \).</p>
+<p>We recall by definition that the vector \( u\) defined by \( a \times b\) is perpendicular to both \(a\) and \(b\). So</p>
+<p>\( \begin{align}
+ u & = a \times b \\
+& = \left( {@a_vector@} \right) \times \left( {@b_vector@} \right) \\
+& = {@ta1@}  \textbf{i} {@if ta2<0 then "-" else "+"@}  {@simplify(abs(ta2))@}  \textbf{j} {@if ta3<0 then "-" else "+"@} {@simplify(abs(ta3))@}  \textbf{k}
+\end{align}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>a_x: rand_with_prohib(-15,15,[0,1]);
+a_y: rand_with_prohib(-15,15,[0,1]);
+a_z: rand_with_prohib(-15,15,[0,1]);
+
+b_x: rand_with_prohib(-15,15,[0,1]);
+b_y: rand_with_prohib(-15,15,[0,1]);
+b_z: rand_with_prohib(-15,15,[0,1]);
+
+/*Precise the vectors a and b*/
+simp:false;
+a_vector: a_x*i+a_y*j+a_z*k;
+b_vector: b_x*i+b_y*j+b_z*k;
+u: x*i+y*j+z*k;
+
+/*Definition of function to compute cross_product*/
+cross(u, v) := [u[2] * v[3] - v[2] * u[3], v[1] * u[3] - u[1] * v[3], u[1] * v[2] - v[1] * u[2]];
+a_matrix: [a_x,a_y,a_z];
+b_matrix: [b_x,b_y,b_z];
+u_matrix: ev(cross(a_matrix,b_matrix),simp);
+ta1:u_matrix[1];
+ta2:u_matrix[2];
+ta3:u_matrix[3];</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> \(a={@a_vector@}\) and \(b={@b_vector@}\).</p>
+<p> \(u={@ta1@}  \textbf{i} {@if ta2<0 then "-" else "+"@}  {@simplify(abs(ta2))@}  \textbf{j} {@if ta3<0 then "-" else "+"@} {@simplify(abs(ta3))@}  \textbf{k}
+\)</p> ]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer"></p>
+<p id="description">This question requires the student to determine a vector u  perpendicular to both a and b given their respective coordinates.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>ans1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+ta1: ratsimp((a_x*ans1)+(a_y*ans2)+(a_z*ans3));
+ta2: ratsimp((b_x*ans1)+(b_y*ans2)+(b_z*ans3));
+ta1a:is(ta1=0 and ta2=0);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ta1a</sans>
+        <tans>true</tans>
+        <testoptions>t</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>ans1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>ans1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>721766802</deployedseed>
+    <deployedseed>660383449</deployedseed>
+    <deployedseed>414829656</deployedseed>
+    <deployedseed>1697780873</deployedseed>
+    <deployedseed>500619669</deployedseed>
+    <deployedseed>2061875389</deployedseed>
+    <deployedseed>2021532183</deployedseed>
+    <deployedseed>1518960118</deployedseed>
+    <deployedseed>1738875434</deployedseed>
+    <deployedseed>424510874</deployedseed>
+    <deployedseed>1009568357</deployedseed>
+    <deployedseed>453472366</deployedseed>
+    <deployedseed>547064671</deployedseed>
+    <deployedseed>825280702</deployedseed>
+    <deployedseed>1711703553</deployedseed>
+    <deployedseed>235774022</deployedseed>
+    <deployedseed>2136051508</deployedseed>
+    <deployedseed>737675527</deployedseed>
+    <deployedseed>671734177</deployedseed>
+    <deployedseed>1108928718</deployedseed>
+    <deployedseed>824292269</deployedseed>
+    <deployedseed>651407846</deployedseed>
+    <deployedseed>2138525378</deployedseed>
+    <deployedseed>992202841</deployedseed>
+    <deployedseed>1025304381</deployedseed>
+    <deployedseed>414870010</deployedseed>
+    <deployedseed>1654062270</deployedseed>
+    <deployedseed>679243439</deployedseed>
+    <deployedseed>1034491998</deployedseed>
+    <deployedseed>838935692</deployedseed>
+    <deployedseed>1488379457</deployedseed>
+    <deployedseed>1765555258</deployedseed>
+    <deployedseed>66593384</deployedseed>
+    <deployedseed>980559865</deployedseed>
+    <deployedseed>1037759106</deployedseed>
+    <deployedseed>1690374145</deployedseed>
+    <deployedseed>1934809376</deployedseed>
+    <deployedseed>650754438</deployedseed>
+    <deployedseed>1124545858</deployedseed>
+    <deployedseed>1433144560</deployedseed>
+    <deployedseed>1019234148</deployedseed>
+    <deployedseed>1496782494</deployedseed>
+    <deployedseed>408044764</deployedseed>
+    <deployedseed>1847439942</deployedseed>
+    <deployedseed>1623995698</deployedseed>
+    <deployedseed>525164395</deployedseed>
+    <deployedseed>515386223</deployedseed>
+    <deployedseed>500797699</deployedseed>
+    <deployedseed>960251834</deployedseed>
+    <deployedseed>1273304497</deployedseed>
+    <deployedseed>1600113279</deployedseed>
+    <deployedseed>624167411</deployedseed>
+    <deployedseed>1814328389</deployedseed>
+    <deployedseed>363903732</deployedseed>
+    <deployedseed>1753966257</deployedseed>
+    <deployedseed>2117609028</deployedseed>
+    <deployedseed>1117527890</deployedseed>
+    <deployedseed>922173543</deployedseed>
+    <deployedseed>1348832859</deployedseed>
+    <deployedseed>1445452051</deployedseed>
+    <deployedseed>1750359701</deployedseed>
+    <deployedseed>697056665</deployedseed>
+    <deployedseed>476839651</deployedseed>
+    <deployedseed>1987165801</deployedseed>
+    <deployedseed>1570653315</deployedseed>
+    <deployedseed>1669780539</deployedseed>
+    <deployedseed>977894900</deployedseed>
+    <deployedseed>766118593</deployedseed>
+    <deployedseed>1009664670</deployedseed>
+    <deployedseed>631034655</deployedseed>
+    <deployedseed>997048639</deployedseed>
+    <deployedseed>1352205378</deployedseed>
+    <deployedseed>453701215</deployedseed>
+    <deployedseed>523353483</deployedseed>
+    <deployedseed>885974838</deployedseed>
+    <deployedseed>1929421362</deployedseed>
+    <deployedseed>436483516</deployedseed>
+    <deployedseed>1717358593</deployedseed>
+    <deployedseed>1988406120</deployedseed>
+    <deployedseed>1918829716</deployedseed>
+    <deployedseed>351238857</deployedseed>
+    <deployedseed>494261368</deployedseed>
+    <deployedseed>127429647</deployedseed>
+    <deployedseed>832875444</deployedseed>
+    <deployedseed>1980672616</deployedseed>
+    <deployedseed>1151754375</deployedseed>
+    <deployedseed>1031293665</deployedseed>
+    <deployedseed>1154299620</deployedseed>
+    <deployedseed>142477435</deployedseed>
+    <deployedseed>651642784</deployedseed>
+    <deployedseed>2050154813</deployedseed>
+    <deployedseed>1848249866</deployedseed>
+    <deployedseed>1268205679</deployedseed>
+    <deployedseed>630782733</deployedseed>
+    <deployedseed>823342408</deployedseed>
+    <deployedseed>429786734</deployedseed>
+    <deployedseed>266627622</deployedseed>
+    <deployedseed>1614780245</deployedseed>
+    <deployedseed>602611255</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <expected>
+        <name>ans1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>ans1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

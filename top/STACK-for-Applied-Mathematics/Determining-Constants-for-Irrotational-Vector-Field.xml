@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determining Constants for Irrotational Vector Field</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Find the constants \(a, b\) and \(c\) so that \( \vec{v} =\left( {@vx@} \right) \cdot \textbf{i} + \left( {@vy@} \right) \cdot \textbf{j}+ \left({@vz@}\right) \cdot \textbf{k}\) is irrotational.</p>
+<ol>
+<li>\(a=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</li>
+<li>\(b=\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</li>
+<li>\(c=\) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</li>
+</ol>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p> We recall that a vector \( \vec{v} \) is called irrotational if \(curl \,\vec{v} = \nabla \times \vec{v}=0\)</p>
+<p>We have,</p>
+<p> \[curl \,\vec{v}=({@x1@})\textbf{i}+({@y1@})\textbf{j}+({@z1@}) \textbf{k} \]</p>
+<p>By hypothesis \( \vec{v} \) is irrotational, that is \(curl \,\vec{v}=0\).</p>
+\[
+curl\,\vec{v}=0 \iff \left\{ \begin{array}{rcl}
+{@x1@} & = & 0\\
+{@y1@} & = & 0 \\
+{@z1@} & = & 0
+\end{array}\right.
+\]
+<br><br>
+<p><span style="font-size: 0.9375rem;">\[ curl\,\vec{v}=0 \iff \left\{ \begin{array}{rcl} c & = & {@aa@}\\ a & = &  {@bb@} \\ b & = &  {@cc@} \end{array}\right. \]</span><br></p>
+<p><span style="font-size: 0.9375rem;">Therefore:</span></p>
+<p><span style="font-size: 0.9375rem;">\[ a={@bb@}, \qquad b={@cc@} \qquad c={@aa@} \]</span></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(k,j,i);
+aa:rand_with_prohib(-5,5,[0]);
+bb:rand_with_prohib(-5,5,[0]);
+cc:rand_with_prohib(-5,5,[0]);
+/*Componantes of the function phi*/
+vx:x+cc*y+a*z;
+vy:b*x-3*y+aa*z;
+vz:bb*x+c*y+2*z;
+
+/*Composantes of curlv*/
+x1: ev(diff(vz,y)-diff(vy,z),simp);
+y1: ev(diff(vx,z)-diff(vz,x),simp);
+z1: ev(diff(vy,x)-diff(vx,y),simp);
+
+/*matrix of curlv*/
+curl_v:matrix([x1], [y1], [z1]);
+ijk:matrix([i], [j], [k]);
+ta_1: ev(dotproduct(curl_v,ijk),simp);
+val_c:aa;
+val_a:bb;
+val_b:cc;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p></p><span id="docs-internal-guid-294c917d-7fff-d01d-46ef-7bb6e2b3d483"><span id="docs-internal-guid-294c917d-7fff-d01d-46ef-7bb6e2b3d483" style="">Find the constants \(a, b\) and \(c\) so that \( \vec{v} =\left( {@vx@} \right) \cdot \textbf{i} +&nbsp; \left( {@vy@} \right) \cdot \textbf{j}+ \left({@vz@}\right)&nbsp; \cdot \textbf{k}\)&nbsp; &nbsp;is irrotational.</span></span>
+<p>\(a={@val_a@}\)</p>
+<p>\(b={@val_b@}\) </p>
+<p>\(c={@val_c@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">[Juma Zevick]</p>
+<p id="description">This question asks you to find the derivative of the given function \(f(x)\) at a specific value \(x\). You can use limits or any other appropriate method to calculate the derivative. </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>val_a</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>val_b</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>val_c</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>val_a</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>val_b</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>val_c</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>324246306</deployedseed>
+    <deployedseed>1491578221</deployedseed>
+    <deployedseed>343030794</deployedseed>
+    <deployedseed>177485187</deployedseed>
+    <deployedseed>345349242</deployedseed>
+    <deployedseed>188842179</deployedseed>
+    <deployedseed>1982709256</deployedseed>
+    <deployedseed>1591099707</deployedseed>
+    <deployedseed>1485895599</deployedseed>
+    <deployedseed>140832536</deployedseed>
+    <deployedseed>78388831</deployedseed>
+    <deployedseed>987171189</deployedseed>
+    <deployedseed>552076614</deployedseed>
+    <deployedseed>963517655</deployedseed>
+    <deployedseed>1616619769</deployedseed>
+    <deployedseed>514343341</deployedseed>
+    <deployedseed>1832878489</deployedseed>
+    <deployedseed>1547528932</deployedseed>
+    <deployedseed>87624708</deployedseed>
+    <deployedseed>835987556</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>val_a</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>val_b</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>val_c</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

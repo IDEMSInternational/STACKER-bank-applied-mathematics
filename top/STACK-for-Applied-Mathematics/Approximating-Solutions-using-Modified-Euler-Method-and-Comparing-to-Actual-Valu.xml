@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Approximating Solutions using Modified Euler Method and Comparing to Actual Values</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Use the Modified Euler method to approximate the solution to the initial valuer problems and compare the results to the actual values.
+\[y'={@fty@},~~~ {@t0@}\leq t\leq {@tn@},~~y\left({@t0@}\right)={@y0@}, h={@h@}\]
+
+<p style="color:blue">(Note: Keep {@dp@} places of decimal in your answers)</p>
+
+<p>The results are given per iteration as follows, the columns are for the:</p><p>iteration \(i\), variable \(t_i\), approximation \(w_i\) and \(f(t_i,w_i)\), \(\tilde w_i\) and \(f(t_{i+1},\tilde w_i)\), where \(\tilde w_i = w_i+hf(t_i,w_i)\) in that order (\(i=0,1,2,\ldots,n\)):</p>
+
+<table>
+<tr>
+<td>[[input:ans1]]</td><td> [[validation:ans1]]</td>
+</tr>
+</table><br>
+[[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Number of decimal places */
+dp:rand([5,6,7,8]);
+
+/* Number of evaluation points */
+n:rand([5,6,7,8,9,10]);
+
+/* integration steps */
+h:rand([0.1,0.15,0.2,0.25,0.3,0.4,0.45,0.5,0.6,0.8,0.75]);
+
+/* Limits of integration */
+t0:rand([3/2,2,6/5,7/5,8/5,5/4,5/2]);
+tn:decimalplaces(t0+(n-1)*h,dp);
+
+/* derivative function */
+fty:1+(t-y)^2;
+
+/* initial value */
+y0:rand([1,1/2,3/2,1/4,1/3,3/4,2,3/5,6/5,7/5,8/5,4/5,5/2]);
+
+/* Improved Euler method loop */
+ieusol:makelist([i,decimalplaces(t0+i*h,dp),false,false,false,false],i,0,n-1);
+ieusol[1][3]:y0;
+for i:1 thru n-1 do (ieusol[i][4]:decimalplaces(ev(fty,t=ieusol[i][2],y=ieusol[i][3]),dp), ieusol[i][5]:decimalplaces(ieusol[i][3]+h*ieusol[i][4],dp), ieusol[i][6]:decimalplaces(ev(fty,t=ieusol[i+1][2],y=ieusol[i][5]),dp), ieusol[i+1][3]:decimalplaces(ieusol[i][3]+h/2*(ieusol[i][4]+ieusol[i][6]),dp));
+
+/* Improved Euler matrix data */
+ieumatrix:apply('matrix,ieusol);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@[t0,y0,h,n,dp]@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>ieumatrix</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>3.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Check the last iterations */
+salast:makelist(ans1[n][i],i,1,3);
+talast:makelist(ieumatrix[n][i],i,1,3);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1[1]</sans>
+        <tans>ieumatrix[1]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.15</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[{@ans1[1]@}\] </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[{@ans1[1]@}\]</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1[2]</sans>
+        <tans>ieumatrix[2]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.15</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> \[{@ans1[2]@}\]</i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[{@ans1[2]@}\]</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1[3]</sans>
+        <tans>ieumatrix[3]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.15</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> \[{@ans1[3]@}\] </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[{@ans1[3]@}\]</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1[4]</sans>
+        <tans>ieumatrix[4]</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.15</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> \[{@ans1[4]@}\] </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[{@ans1[4]@}\]</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>salast</sans>
+        <tans>talast</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> Last iteration: \[{@salast@}\] </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> Last iteration: \[{@salast@}\]</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1718462216</deployedseed>
+    <deployedseed>1886509175</deployedseed>
+    <deployedseed>760236445</deployedseed>
+    <deployedseed>1609357977</deployedseed>
+    <deployedseed>871570989</deployedseed>
+    <deployedseed>911413837</deployedseed>
+    <deployedseed>783221206</deployedseed>
+    <deployedseed>1729699903</deployedseed>
+    <deployedseed>1791075388</deployedseed>
+    <deployedseed>1762413609</deployedseed>
+    <deployedseed>683504136</deployedseed>
+    <deployedseed>768907623</deployedseed>
+    <deployedseed>1041658106</deployedseed>
+    <deployedseed>1729595027</deployedseed>
+    <deployedseed>196910890</deployedseed>
+    <deployedseed>774235345</deployedseed>
+    <deployedseed>1352504814</deployedseed>
+    <deployedseed>1472135793</deployedseed>
+    <deployedseed>385732050</deployedseed>
+    <deployedseed>522326803</deployedseed>
+    <deployedseed>1439242058</deployedseed>
+    <deployedseed>1764793571</deployedseed>
+    <deployedseed>1339223418</deployedseed>
+    <deployedseed>1134813215</deployedseed>
+    <deployedseed>2060027774</deployedseed>
+    <deployedseed>168155175</deployedseed>
+    <deployedseed>542248296</deployedseed>
+    <deployedseed>1456158424</deployedseed>
+    <deployedseed>1152949542</deployedseed>
+    <deployedseed>1099372866</deployedseed>
+    <deployedseed>341722455</deployedseed>
+    <deployedseed>1369250312</deployedseed>
+    <deployedseed>1801371460</deployedseed>
+    <deployedseed>1015240342</deployedseed>
+    <deployedseed>1618871127</deployedseed>
+    <deployedseed>829410482</deployedseed>
+    <deployedseed>1689726267</deployedseed>
+    <deployedseed>1253470021</deployedseed>
+    <deployedseed>1190772690</deployedseed>
+    <deployedseed>1196796271</deployedseed>
+    <deployedseed>1241788137</deployedseed>
+    <deployedseed>952265174</deployedseed>
+    <deployedseed>1085707016</deployedseed>
+    <deployedseed>1389384172</deployedseed>
+    <deployedseed>241155595</deployedseed>
+    <deployedseed>196933628</deployedseed>
+    <deployedseed>801578254</deployedseed>
+    <deployedseed>1053996031</deployedseed>
+    <deployedseed>131144341</deployedseed>
+    <deployedseed>568214501</deployedseed>
+    <deployedseed>289416701</deployedseed>
+    <deployedseed>1734798062</deployedseed>
+    <deployedseed>1831230961</deployedseed>
+    <deployedseed>1996247744</deployedseed>
+    <deployedseed>670303234</deployedseed>
+    <deployedseed>1817502157</deployedseed>
+    <deployedseed>772394335</deployedseed>
+    <deployedseed>129536931</deployedseed>
+    <deployedseed>766744036</deployedseed>
+    <deployedseed>1889786973</deployedseed>
+    <deployedseed>2069844236</deployedseed>
+    <deployedseed>954945860</deployedseed>
+    <deployedseed>2116064812</deployedseed>
+    <deployedseed>259020922</deployedseed>
+    <deployedseed>31165569</deployedseed>
+    <deployedseed>315546598</deployedseed>
+    <deployedseed>46753317</deployedseed>
+    <deployedseed>149363111</deployedseed>
+    <deployedseed>1958854596</deployedseed>
+    <deployedseed>1043249618</deployedseed>
+    <deployedseed>870797625</deployedseed>
+    <deployedseed>886697251</deployedseed>
+    <deployedseed>1103160033</deployedseed>
+    <deployedseed>1704073515</deployedseed>
+    <deployedseed>479127685</deployedseed>
+    <deployedseed>1697428724</deployedseed>
+    <deployedseed>1958403816</deployedseed>
+    <deployedseed>2047018091</deployedseed>
+    <deployedseed>1672210844</deployedseed>
+    <deployedseed>1625732795</deployedseed>
+    <deployedseed>2025498228</deployedseed>
+    <deployedseed>1273229576</deployedseed>
+    <deployedseed>472213921</deployedseed>
+    <deployedseed>1991958222</deployedseed>
+    <deployedseed>83915916</deployedseed>
+    <deployedseed>888411308</deployedseed>
+    <deployedseed>1090362893</deployedseed>
+    <deployedseed>1219003070</deployedseed>
+    <deployedseed>1052371544</deployedseed>
+    <deployedseed>1392566928</deployedseed>
+    <deployedseed>2015753257</deployedseed>
+    <deployedseed>523744624</deployedseed>
+    <deployedseed>1775236687</deployedseed>
+    <deployedseed>848054331</deployedseed>
+    <deployedseed>444595730</deployedseed>
+    <deployedseed>1469172538</deployedseed>
+    <deployedseed>1971544082</deployedseed>
+    <deployedseed>1468804624</deployedseed>
+    <deployedseed>420426118</deployedseed>
+    <deployedseed>1019483944</deployedseed>
+    <tags>
+      <tag><text>q11_opt</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

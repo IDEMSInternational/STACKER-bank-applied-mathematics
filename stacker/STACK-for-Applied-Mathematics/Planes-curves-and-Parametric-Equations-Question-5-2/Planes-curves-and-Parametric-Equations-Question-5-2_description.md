@@ -1,0 +1,9 @@
+GOAL: The student finds the tangent lines of a parametric curve at a point on the y-axis reached at several parameter values, entering points as row matrices.
+DESCRIPTION: Same task as Question 5: x = t^n1·(t - aa)(t - bb), y = t^2, point (0, pt_y). The student gives dy/dx, the roots of x = 0 as a list, a true/false judgement on a claimed number of tangents, then (after Continue) the correct count, the point at t = 0, and for t = aa and t = bb the slope, the tangent line and the point. Here the three points are entered in 1x2 matrix boxes instead of oo(x,y).
+STRUCTURE: Seven trees on one page, the later ones hidden until Continue: `prt_test`, `prt1`, `prt2`, `prt3`, `prt4`, `prtA` (tangent, slope, point at t = aa), `prtB` (slope, tangent, point at t = bb). The hidden input `ans_yn1` records the button press and has no tree.
+RANDOMIZATION: `aa` from -4 to -1, `bb` from 1 to 4, `n1` from 1 to 3; `pt_y` one of 1, 4, 9, 16; claimed count one of 0, 1, 2.
+ANSWER TESTS: Algebraic equivalence throughout: dy/dx = 2t/x'(t); the roots as the list solve returns; the count of roots with t^2 = pt_y; points as matrix([x, y]); slopes at aa and bb; tangent lines y = m(x - x0) + y0; the boolean must match whether the claim is right.
+FEEDBACK: Only `prt1` has a hint (dy/dx = (dy/dt)/(dx/dt)). In `prtA` only the tangent at t = aa scores, in `prtB` only the slope at t = bb; the other nodes add 0. The worked solution gives every intermediate result. Penalty 0.1.
+KEYWORDS: parametric curves; dy/dx as (dy/dt)/(dx/dt); roots of a polynomial; evaluating at a parameter value; point-slope form of a tangent line; entering a point as a matrix, parametric curve, tangent line, dy/dx, derivative, roots, multiple tangents, point of tangency, matrix input
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

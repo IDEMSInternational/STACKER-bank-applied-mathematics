@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Particle Motion and Velocity/Acceleration Analysis</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>A particle moves along a curve whose parametric equations are  \(\displaystyle x={@x@}\), \(\displaystyle y={@y@}\) and \(\displaystyle z={@z@}\) where \(t\) is the time.</p>
+<p>a) Determine its velocity and acceleration at any time \(t\).</p>
+
+<p>\(\textbf{v}(t) = \) [[input:ans1]] \(\mathbf{i} + \) [[input:ans2]] \(\mathbf{j} + \) [[input:ans3]]\(\mathbf{k}\).</p>
+<p>[[validation:ans1]] [[validation:ans2]] [[validation:ans3]]</p>
+<p>[[feedback:prt1]]</p>
+
+<p>\(\textbf{a}(t) = \) [[input:ans4]] \(\mathbf{i} + \) [[input:ans5]] \(\mathbf{j} + \) [[input:ans6]]\(\mathbf{k}\).</p>
+<p>[[validation:ans4]] [[validation:ans5]] [[validation:ans6]]</p>
+<p>[[feedback:prt2]]</p>
+<p>b) Find the magnitude of the velocity and acceleration at time \(t=0\).</p>
+
+<p>\(||\textbf{v}(0)|| = \) [[input:ans7]] </p>
+<p>[[validation:ans7]]</p>
+
+<p>[[feedback:prt3]]</p>
+
+<p>\(||\textbf{a}(0)|| = \) [[input:ans8]] </p>
+<p>[[validation:ans8]]</p>
+
+<p>[[feedback:prt4]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>a) First we need to get the position vector \(\displaystyle \textbf{r}=x\textbf{i}+y\textbf{j}+z\textbf{k}\) where \(\displaystyle x={@x@}\), \(\displaystyle y={@y@}\) and \(\displaystyle z={@z@}\) . </p>
+<p>Substituting the values of \( x, y\) and \(z\) in \(r\) we get;</p> </p>
+<p>\(\displaystyle r= {@x@}\textbf{i} +{@y@}\textbf{j}+{@z@}\textbf{k}\)</p>
+<p>The velocity is then calculated by taking the derivative of \(r\) where 
+\(\displaystyle \textbf{v}(t)=\frac{d\textbf{r}}{dt}=({@dR[1]@})\mathbf{i}+({@dR[2]@})\mathbf{j}+({@dR[3]@})\mathbf{k}\).</p>
+<p>Acceleration is the derivative of the velocity with respect to \(t\).</p>
+<p>\(\displaystyle \textbf{a}(t)=\frac{d\textbf{v}}{dt}=({@dR2[1]@})\mathbf{i}+({@dR2[2]@})\mathbf{j}+({@dR2[3]@})\mathbf{k}\).</p>
+
+<p>b) Calculating the velocity at \(t=0\) we get:</p>
+<p>\(\displaystyle \textbf{v}(0) =({@dR_at0[1]@})\mathbf{i}+({@dR_at0[2]@})\mathbf{j}+({@dR_at0[3]@})\mathbf{k}\).</p>
+<p>Hence \(\displaystyle ||\textbf{v}(0)||= \sqrt{({@(dR_at0[1])@})^{2}+({@(dR_at0[2])@})^{2}+({@(dR_at0[3])@}^{2})}= {@ta3@}\)</p>
+<p>Calculating the acceleration at \(t=0\) we get:</p>
+<p>\(\displaystyle \textbf{a}(0) =({@dR2_at0[1]@})\mathbf{i}+({@dR2_at0[2]@})\mathbf{j}+({@dR2_at0[3]@})\mathbf{k}\).</p>
+<p>Hence \(\displaystyle ||\textbf{a}(0)||=\sqrt{({@(dR2_at0[1])@})^{2}+({@(dR2_at0[2])@})^{2}+({@(dR2_at0[3])@})^{2}}={@ta4@}\).]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa: -1-rand(5);
+bb: 1+rand(3);
+x: exp(aa*t);
+y: (1+rand(3))*sin(bb*t);
+z: (1+rand(3))*cos(bb*t);
+R:[x,y,z];
+dR: diff(R,t);
+dR2: diff(dR,t);
+ta1:dR;
+ta2:dR2;
+dR_at0: ev(dR,t=0);
+dR2_at0: ev(dR2,t=0);
+ta3: sqrt(dR_at0.dR_at0);
+ta4: sqrt(dR2_at0.dR2_at0);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Curve: \(x={@x@}\), \(y={@y@}\) and \(z={@z@}\)</p>
+<p>Velocity \(= {@ta1@}\), Acceleration \(= {@ta2@}\)</p>
+<p>Velocity at \(t=0 : {@ta3@}\), Acceleration at \(t=0 : {@ta4@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">NA</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">This question requires the student to determine the velocity and acceleration of a particle moving along a parametric curve at any given time \(t\), and find the magnitude of these vectors at \(t=0\).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>1</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1[1]</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta1[2]</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta1[3]</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta2[1]</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta2[2]</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>ta2[3]</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sans1: [ans1,ans2,ans3];</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sans1: [ans1,ans2,ans3];
+d_sans1: diff(sans1,t);
+sans2: [ans4,ans5,ans6];</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sans2</sans>
+        <tans>d_sans1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sans1: [ans1,ans2,ans3];
+sans_at01: ev(sans1, t=0);
+len_at01: sqrt(sans_at01.sans_at01);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>len_at01</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sans2: [ans4,ans5,ans6];
+d_sans_at02: ev(sans2, t=0);
+len_d_at02: sqrt(d_sans_at02.d_sans_at02);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>len_d_at02</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1390665223</deployedseed>
+    <deployedseed>1689837036</deployedseed>
+    <deployedseed>1328890863</deployedseed>
+    <deployedseed>1565571196</deployedseed>
+    <deployedseed>942702309</deployedseed>
+    <deployedseed>103601865</deployedseed>
+    <deployedseed>1784847474</deployedseed>
+    <deployedseed>96137332</deployedseed>
+    <deployedseed>71907091</deployedseed>
+    <deployedseed>776961708</deployedseed>
+    <deployedseed>1649944565</deployedseed>
+    <deployedseed>524216732</deployedseed>
+    <deployedseed>160176614</deployedseed>
+    <deployedseed>1261601052</deployedseed>
+    <deployedseed>2020994227</deployedseed>
+    <deployedseed>718386609</deployedseed>
+    <deployedseed>455165745</deployedseed>
+    <deployedseed>521569547</deployedseed>
+    <deployedseed>1234657212</deployedseed>
+    <deployedseed>223434635</deployedseed>
+    <deployedseed>1882005794</deployedseed>
+    <deployedseed>1518437892</deployedseed>
+    <deployedseed>2136786757</deployedseed>
+    <deployedseed>545752037</deployedseed>
+    <deployedseed>369322336</deployedseed>
+    <deployedseed>1142306067</deployedseed>
+    <deployedseed>2123978338</deployedseed>
+    <deployedseed>580884887</deployedseed>
+    <deployedseed>1365244763</deployedseed>
+    <deployedseed>143324593</deployedseed>
+    <deployedseed>1434484727</deployedseed>
+    <deployedseed>1279758514</deployedseed>
+    <deployedseed>245823437</deployedseed>
+    <deployedseed>362481186</deployedseed>
+    <deployedseed>1732244418</deployedseed>
+    <deployedseed>1760211411</deployedseed>
+    <deployedseed>1141138979</deployedseed>
+    <deployedseed>1399350871</deployedseed>
+    <deployedseed>741489680</deployedseed>
+    <deployedseed>2008101508</deployedseed>
+    <deployedseed>1093500204</deployedseed>
+    <deployedseed>1843198850</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1[1]</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1[2]</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta1[3]</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta2[1]</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta2[2]</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>ta2[3]</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>ta4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Convergence or Divergence of an Infinite Series Using an Appropriate Test</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[Use appropriate  test to determine the convergence or divergence of the following infinite series \(\displaystyle{@ser@}\)
+
+<table>
+<tr>
+<td>The appropriate test for this problem is \(~~\) </td><td>[[input:ans1]]</td>
+</tr>
+<tr>
+<td></td><td> [[validation:ans1]]</td>
+</tr>
+<tr>
+<td>We evaluate \(\displaystyle\lim_{n\rightarrow\infty}~~\) </td><td>[[input:ans2]]</td>
+</tr>
+<tr>
+<td> </td><td>[[validation:ans2]]</td>
+</tr>
+
+<tr>
+<td>which evaluates to </td><td>[[input:ans3]]</td>
+</tr>
+
+<tr>
+<td>Whose value is </td><td>[[input:ans4]]</td>
+</tr>
+
+<tr>
+<td></td><td> [[validation:ans3]]</td>
+</tr>
+<tr>
+<td></td><td> [[validation:ans4]]</td>
+</tr>
+<tr>
+<td>Therefore the series </td><td>[[input:ans5]] </td>
+</tr>
+<tr>
+<td> </td><td>[[validation:ans5]]</td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* series problem */
+aa:2+rand(5);
+bb:1+rand(5);
+cc:1+rand(3);
+dd:1+rand(5);
+
+/* The series */
+nthterm:factorial(cc*n+dd)/aa^(bb*n);
+ser:intosum(sum(nthterm,n,1,inf));
+
+test:[[1,true,"Ratio test"], [2,false,"Integral test"], [3,false,"Absolute convergence ratio test"], [4,false,"Comparison test"], [5,false,"Root test"],[6,false,"nth term test"],[7,false,"Alternating series test"]];
+test:random_permutation(test);
+
+/* The ratio test formula */
+limexp:a[n+1]/a[n];
+
+/* The ratio test expression */
+rattexp:ev(nthterm,n=n+1)/nthterm;
+
+/* Simplify the factorial expression */
+rattexpsimp:ratsimp(minfactorial(rattexp));
+
+/* definite integral value */
+intval:inf;
+
+/* Conclusion */
+conclusion:[[1,true,"diverges"], [2,false,"converges"], [3,false,"test fails"], [4,false,"absolute converges"], [5,false,"absolute diverges"]];
+conclusion:random_permutation(conclusion);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text>[[feedback:prt1]]</text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@nthterm@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> <b style="color:#996515">well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> <b style="color:#996515">partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>test</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>limexp</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>rattexpsimp</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>intval</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>dropdown</type>
+      <tans>conclusion</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> Convergence test</i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">Convergence test</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>limexp</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> {@ans2@} </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">{@ans2@}</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>rattexpsimp</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> {@ans3@} </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">{@ans3@}</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>intval</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> {@ans4@} </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">  {@ans4@} </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> Conclusion </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> Conclusion</i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>613145758</deployedseed>
+    <deployedseed>65372021</deployedseed>
+    <deployedseed>1118886633</deployedseed>
+    <deployedseed>939778138</deployedseed>
+    <deployedseed>1745275892</deployedseed>
+    <deployedseed>30074582</deployedseed>
+    <deployedseed>1411353122</deployedseed>
+    <deployedseed>203517030</deployedseed>
+    <deployedseed>694547776</deployedseed>
+    <deployedseed>178740651</deployedseed>
+    <deployedseed>2076037363</deployedseed>
+    <deployedseed>19912613</deployedseed>
+    <deployedseed>640041694</deployedseed>
+    <deployedseed>1479534323</deployedseed>
+    <deployedseed>1822666412</deployedseed>
+    <deployedseed>1624106927</deployedseed>
+    <deployedseed>1494674806</deployedseed>
+    <deployedseed>1641247892</deployedseed>
+    <deployedseed>1126008896</deployedseed>
+    <deployedseed>1736984333</deployedseed>
+    <deployedseed>270415750</deployedseed>
+    <deployedseed>1838720229</deployedseed>
+    <deployedseed>1976343745</deployedseed>
+    <deployedseed>2056421980</deployedseed>
+    <deployedseed>90302283</deployedseed>
+    <deployedseed>53656396</deployedseed>
+    <deployedseed>1574067504</deployedseed>
+    <deployedseed>1452376320</deployedseed>
+    <deployedseed>1582778071</deployedseed>
+    <deployedseed>410804812</deployedseed>
+    <deployedseed>551211497</deployedseed>
+    <deployedseed>1861109705</deployedseed>
+    <deployedseed>1006123582</deployedseed>
+    <deployedseed>653217406</deployedseed>
+    <deployedseed>556889646</deployedseed>
+    <deployedseed>519331551</deployedseed>
+    <deployedseed>1155424162</deployedseed>
+    <deployedseed>1142309161</deployedseed>
+    <deployedseed>1743677755</deployedseed>
+    <deployedseed>1656767763</deployedseed>
+    <deployedseed>603715730</deployedseed>
+    <deployedseed>378172816</deployedseed>
+    <deployedseed>409546204</deployedseed>
+    <deployedseed>1721793816</deployedseed>
+    <deployedseed>504922455</deployedseed>
+    <deployedseed>69500855</deployedseed>
+    <deployedseed>202852372</deployedseed>
+    <deployedseed>685212363</deployedseed>
+    <deployedseed>1056570439</deployedseed>
+    <deployedseed>1167104456</deployedseed>
+    <deployedseed>2096175534</deployedseed>
+    <deployedseed>664328994</deployedseed>
+    <deployedseed>1102338217</deployedseed>
+    <deployedseed>842164273</deployedseed>
+    <deployedseed>1182802058</deployedseed>
+    <deployedseed>829148374</deployedseed>
+    <deployedseed>385766704</deployedseed>
+    <deployedseed>52534847</deployedseed>
+    <deployedseed>716933156</deployedseed>
+    <deployedseed>1906556525</deployedseed>
+    <deployedseed>757686338</deployedseed>
+    <deployedseed>716607162</deployedseed>
+    <deployedseed>1252889210</deployedseed>
+    <deployedseed>755469697</deployedseed>
+    <deployedseed>1298598331</deployedseed>
+    <deployedseed>1747048573</deployedseed>
+    <deployedseed>828621768</deployedseed>
+    <deployedseed>1045935548</deployedseed>
+    <deployedseed>338633794</deployedseed>
+    <deployedseed>393401122</deployedseed>
+    <deployedseed>1237182449</deployedseed>
+    <deployedseed>150023866</deployedseed>
+    <deployedseed>1567085210</deployedseed>
+    <deployedseed>1805537222</deployedseed>
+    <deployedseed>231002567</deployedseed>
+    <deployedseed>1537836492</deployedseed>
+    <deployedseed>48165289</deployedseed>
+    <deployedseed>516274628</deployedseed>
+    <deployedseed>725801525</deployedseed>
+    <deployedseed>1880643218</deployedseed>
+    <deployedseed>692879426</deployedseed>
+    <deployedseed>432508199</deployedseed>
+    <deployedseed>274407428</deployedseed>
+    <deployedseed>1696490215</deployedseed>
+    <deployedseed>1113364266</deployedseed>
+    <deployedseed>896599136</deployedseed>
+    <deployedseed>43239286</deployedseed>
+    <deployedseed>47717867</deployedseed>
+    <deployedseed>1317212049</deployedseed>
+    <deployedseed>1381538161</deployedseed>
+    <deployedseed>1327646302</deployedseed>
+    <deployedseed>604333165</deployedseed>
+    <deployedseed>1020727227</deployedseed>
+    <deployedseed>1129892946</deployedseed>
+    <deployedseed>653316259</deployedseed>
+    <deployedseed>949477269</deployedseed>
+    <deployedseed>1454643945</deployedseed>
+    <deployedseed>851872811</deployedseed>
+    <deployedseed>1406320299</deployedseed>
+    <deployedseed>1997908630</deployedseed>
+    <deployedseed>459051374</deployedseed>
+  </question>
+</quiz>

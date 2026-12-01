@@ -1,0 +1,9 @@
+GOAL: From the endpoints of the major and minor axes of an origin-centred ellipse, the student finds the centre and foci and tests four points by substituting them into the ellipse equation.
+DESCRIPTION: The major axis has endpoints (0, ±Major_y) and the minor axis (±Minor_x, 0). The text recalls the equation (x-h)^2/a^2 + (y-k)^2/b^2 = 1 with a the semi-major axis. The student gives (a) the centre, (b) the two foci in two boxes, and (c) for four points, the value of the left side after substitution (algebraic box) and whether the point is "on" or "not on" the ellipse (dropdown). Eleven boxes.
+STRUCTURE: Ten trees on one page: `prt1` (centre), `prt2` (both foci together), and for each point a value tree (`prt4`, `prt6`, `prt8`, `prt10`) and a verdict tree (`prt5`, `prt7`, `prt9`, `prt11`). The verdict key is computed from the key value, not from the student's value.
+RANDOMIZATION: `Major_y` from 2 to 5; `Minor_x` a smaller integer depending on it; points (i), (iii), (iv) have integer coordinates from -5 to 5; point (ii) is always (0, Minor_x); the on/not on options are shuffled.
+ANSWER TESTS: Centre [0, 0]; foci [0, c] and [0, -c] with c = sqrt(Major_y^2 - Minor_x^2), as a set in either order; each value is x^2/Major_y^2 + y^2/Minor_x^2 by algebraic equivalence; each verdict is "on" exactly when that value is 1.
+FEEDBACK: No feedback text in any tree. The worked solution finds the centre as the midpoint, a, b and c, the foci on the y-axis, and substitutes each point with a = Major_y under x^2 and b = Minor_x under y^2. Penalty 0.1.
+KEYWORDS: ellipse in standard form; semi-major and semi-minor axes; centre as midpoint; focal distance c = sqrt(a^2 - b^2); checking whether a point satisfies an equation, ellipse, centre, foci, major axis, minor axis, point on curve, substitution, conic
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

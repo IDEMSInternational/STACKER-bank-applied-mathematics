@@ -1,0 +1,1039 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determining Skew Lines from Parametric Equations</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Determine whether or not the lines \(L_{1}\) and \(L_{2}\) with parametric equations are skew:</p>
+<p>  \(L_{1}:\) \( {@xx1@}  \qquad \qquad  {@yy1@}   \qquad \qquad  {@zz1@} \)  </p>
+<p>  \(L_{2}:\) \( {@xx2@}  \qquad \qquad  {@yy2@}   \qquad \qquad  {@zz2@}\)  </p>
+
+<p>Skew lines are defined as lines that do not intersect and are not parallel (and therefore do not lie in the same plane).</p> 
+<p> <b>Proof </b></p>
+<p> a. The corresponding vectors \( \langle {@coef1@}, {@coef2@}, {@coef3@} \rangle \) and \( \langle {@coef4@}, {@coef5@}, {@coef6@} \rangle \) are [[input:ans1]].  Therefore the lines \(L_{1}\) and \(L_{2}\) are [[input:ans2]]. [[validation:ans1]] [[validation:ans2]]  [[feedback:prtA]]</p>
+<p> b. Suppose \(L_{1}\) and \(L_{2}\)  had a point of intersection.</p>
+<p> Then, there would be values of \(t\) and \(s\), such that </p>
+<p>[[input:ans3]]  (Using first parametric equations) [[validation:ans3]] [[feedback:prt3]]</p>
+ <p>  [[input:ans4]] (Using second parametric equations). [[validation:ans4]] [[feedback:prt4]]</p>
+ <p>  [[input:ans5]] (Using last parametric equations). [[validation:ans5]] [[feedback:prt5]]</p>
+<p>However, if we solve the first two equations, we get [[input:ans6]] [[validation:ans6]] and  [[input:ans7]] [[validation:ans7]] [[feedback:prtB]],</p>
+<p>and these values [[input:ans10]]. [[validation:ans10]] [[feedback:prt10]]</p>
+<p> Because after substituting these values in the third equation, we get [[input:ans8]] [[validation:ans8]] [[feedback:prt8]], </p>
+<p> which is  [[input:ans9]] [[validation:ans9]] [[feedback:prt9]], </p>
+<p> Therefore, [[input:ans11]]  that satisfy the three equations, so  \(L_{1}\) and \(L_{2}\) [[input:ans12]]  [[validation:ans11]]  [[validation:ans12]] [[feedback:prtC]].</p>
+<p> c. We conclude  \(L_{1}\) and \(L_{2}\) are [[input:ans13]]. [[validation:ans13]] [[feedback:prt13]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>a. To determine if two lines are parallel, we need to check if their direction vectors are scalar multiples of each other. </p>
+<p>For line \( L1 \):</p>
+<p>Direction vector \( \vec{v_1} \) = \( \langle {@coef1@}, {@coef2@}, {@coef3@} \rangle \)</p>
+<p>For line \( L2 \):</p>
+<p>Direction vector \( \langle {@coef4@}, {@coef5@}, {@coef6@} \rangle \)</p>
+<p>Two lines are parallel if \( \vec{v_1} \) is a scalar multiple of \( \vec{v_2} \), or vice versa.</p>
+<p>Let's find out:</p>
+<p>\(
+\frac{{@coef1@}}{{@coef4@}} \neq \frac{{@coef2@}}{{@coef5@}} \neq \frac{{@coef3@}}{{@coef6@}} 
+\)</p>
+
+<p>Since the ratios are not equal, the lines are <b>not parallel.</b></p>
+
+<p> Therefore corresponding vectors \( \langle {@coef1@}, {@coef2@}, {@coef3@} \rangle \) and \( \langle {@coef4@}, {@coef5@}, {@coef6@} \rangle \) are {@mcq_correct(ta_1)[1]@} and the lines \(L_{1}\) and \(L_{2}\) are {@mcq_correct(ta_2)[1]@}.</p>
+<p>b. Suppose \(L_{1}\) and \(L_{2}\) have a point of intersection.</p>
+<p>Then, there would be values of \(t\) and \(s\) such that</p>
+<p>\( {@ta_4@} \) (Using the first parametric equations).</p>
+<p>\( {@ta_4@} \) (Using the second parametric equations).</p>
+<p>\( {@ta_5@} \) (Using the last parametric equations).</p>
+<p>However, if we solve the first two equations, we get \( {@ta_6@} \) and \( {@ta_7@} \), and these values {@mcq_correct(ta_10)[1]@}.</p>
+<p>Because substituting these values into the third equation results in \( {@ta_8@} \), which is {@ta_9@}.</p>
+<p>Therefore, {@mcq_correct(ta_11)[1]@} satisfy the three equations, so \(L_{1}\) and \(L_{2}\) {@mcq_correct(ta_12)[1]@}.</p>
+<p>c. We conclude that \(L_{1}\) and \(L_{2}\) are {@mcq_correct(ta_13)[1]@}.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Define parametric equations of the first line l1*/
+cst1: rand_with_step(-8,8,1);
+coef1: rand_with_prohib(-8,8,[0]);
+xx1: x=cst1+coef1*t; /*parametric equations for x*/
+
+cst2: rand_with_step(-8,7,1);
+coef2: rand_with_prohib(-7,9,[0]);
+yy1: y=cst2+coef2*t; /*parametric equations for y*/
+
+cst3: rand_with_step(-9,9,1);
+coef3: rand_with_prohib(-10,10,[0]);
+zz1: z = cst3 + coef3*t; /*parametric equations for z*/
+
+
+/*Define parametric equations of the second line l2*/
+cst4: rand_with_step(-6,8,1);
+coef4: rand_with_prohib(-8,9,[0]);
+xx2: x=cst4+coef4*s; /*parametric equations for x*/
+
+cst5: rand_with_step(-8,8,1);
+coef5: rand_with_prohib(-7,7,[0]);
+yy2: y=cst5+coef5*s; /*parametric equations for y*/
+
+cst6: rand_with_step(-8,9,1);
+coef6: rand_with_prohib(-7,7,[0]);
+zz2: z = cst6 + coef6*s; /*parametric equations for z*/
+
+/*Model answers*/
+ta_1a: random_permutation([["parallel", true],["not parallel", false]]);
+ta_1b: random_permutation([["parallel", false],["not parallel", true]]);
+ta_1: if (coef1/coef4)=(coef2/coef5) and (coef1/coef4)=(coef3/coef6) then ta_1a else ta_1b;
+
+ta_2: ta_1;
+ta_3: cst1+coef1*t=cst4+coef4*s;
+ta_4: cst2+coef2*t=cst5+coef5*s;
+ta_5: cst3+coef3*t=cst6+coef6*s;
+ta_slv: solve([ta_3, ta_4],[t,s]);
+ta_slv1: ta_slv[1];
+ta_6: ta_slv1[1];
+ta_6s: rhs(ta_6);
+ta_7: ta_slv1[2];
+ta_7s: rhs(ta_7);
+ta_8: at(ta_5,[ta_6,ta_7]);
+ta_9c: at(cst3+coef3*t,[ta_6]);
+ta_9d: at(cst6+coef6*s,[ta_7]);
+ta_9: is (ta_9c=ta_9d);
+ta_10a: random_permutation([["don’t satisfy the third equation", true],["satisfy the third equation", false]]);
+ta_10b: random_permutation([["don’t satisfy the third equation", false],["satisfy the third equation", true]]);
+ta_10: if ta_9=false then ta_10a else ta_10b;
+
+ta_11a: random_permutation([["there are no values of t and s", true],["there are values of t and s", false]]);
+ta_11b: random_permutation([["there are no values of t and s", false],["there are values of t and s", true]]);
+ta_11: if ta_9=false then ta_11a else ta_11b;
+ta_12a: random_permutation([["do intersect", true],["do not intersect", false]]);
+ta_12b: random_permutation([["do intersect", false],["do not intersect", true]]);
+ta_12:  if ta_9=false then ta_12b else ta_12a;
+ta_13a: random_permutation([["skew lines", true],["not skew lines", false]]);
+ta_13b: random_permutation([["skew lines", false],["not skew lines", true]]);
+ta_13: if ta_9=false then ta_13a else ta_13b;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>  \(L_{1}:\) \( {@xx1@}  \qquad \qquad  {@yy1@}   \qquad \qquad  {@zz1@} \)  </p>
+<p>  \(L_{2}:\) \( {@xx2@}  \qquad \qquad  {@yy2@}   \qquad \qquad  {@zz2@}\)  </p>
+<p>The corresponding vectors \( \langle 1, 3, -1 \rangle \) and \( \langle 2, 1, 4 \rangle \) are {@mcq_correct(ta_1)[1]@}</p> When we solve the first two equations, we get \( {@ta_6@} \) and \( {@ta_7@} \), these values {@mcq_correct(ta_10)[1]@}. </p>
+<p> c. We conclude  \(L_{1}\) and \(L_{2}\) are {@mcq_correct(ta_13)[1]@} </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">[Reviewer 2 Name]</p>
+<p id="description">
+"This question assesses the understanding of skew lines by asking students to determine whether two given lines are skew or not based on their parametric equations. The question provides a proof and requires students to follow the steps and draw a conclusion.
+
+"</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>dropdown</type>
+      <tans>ta_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans10</name>
+      <type>dropdown</type>
+      <tans>ta_10</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans11</name>
+      <type>dropdown</type>
+      <tans>ta_11</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans12</name>
+      <type>dropdown</type>
+      <tans>ta_12</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans13</name>
+      <type>dropdown</type>
+      <tans>ta_13</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>dropdown</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta_3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>? = ?</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta_4</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>? = ?</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta_5</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>? = ?</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>ta_6</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>t = ?</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>ta_7</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>s = ?</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>algebraic</type>
+      <tans>ta_8</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>? = ?</syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans9</name>
+      <type>boolean</type>
+      <tans>ta_9</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt10</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans10</sans>
+        <tans>mcq_correct(ta_10)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt10-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt10-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt13</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans13</sans>
+        <tans>mcq_correct(ta_13)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt13-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt13-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You should type {@ta_3@}</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta_4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You should type {@ta_4@}</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>ta_5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You should type {@ta_5@}</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt8</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>ta_8</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt8-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>After substituting {@ta_6@} and {@ta_7@} in the third equation, you should get {@ta_8@}</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt9</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans9</sans>
+        <tans>ta_9</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt9-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt9-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You must find the truth value of {@ta_8@}, which is {@ta_9@}.</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtA</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct ans1*/
+/*Node 2: Checks for the correct ans2*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct ans1</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(ta_1)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prtA-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Firstly, you need to compute the components of vectors, that is, \( \frac{@coef1@}{@coef4@} \),  \( \frac{@coef2@}{@coef5@} \) and \( \frac{@coef3@}{@coef6@} \)</p>
+<p> If they are proportional then the vectors are parallel, otherwise they are not. </p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for the correct ans2</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(ta_2)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtB</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct ans6*/
+/*Node 2: Checks for the correct ans7*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct ans6</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>ta_6</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prtB-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtB-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You should type {@ta_6@}</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for the correct ans7</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>ta_7</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtB-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtB-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>You should type {@ta_7@}</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtC</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct ans11*/
+/*Node 2: Checks for the correct ans12*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct ans11</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans11</sans>
+        <tans>mcq_correct(ta_11)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prtC-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtC-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for the correct ans12</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans12</sans>
+        <tans>mcq_correct(ta_12)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtC-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtC-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>968888430</deployedseed>
+    <deployedseed>1972842949</deployedseed>
+    <deployedseed>779384646</deployedseed>
+    <deployedseed>980494353</deployedseed>
+    <deployedseed>44391436</deployedseed>
+    <deployedseed>1576290520</deployedseed>
+    <deployedseed>963940792</deployedseed>
+    <deployedseed>1939052516</deployedseed>
+    <deployedseed>13552553</deployedseed>
+    <deployedseed>1971006951</deployedseed>
+    <deployedseed>107628758</deployedseed>
+    <deployedseed>1411528128</deployedseed>
+    <deployedseed>1653111622</deployedseed>
+    <deployedseed>756472404</deployedseed>
+    <deployedseed>1207017478</deployedseed>
+    <deployedseed>1795334468</deployedseed>
+    <deployedseed>1900279177</deployedseed>
+    <deployedseed>1213579822</deployedseed>
+    <deployedseed>1717671139</deployedseed>
+    <deployedseed>910179248</deployedseed>
+    <deployedseed>923483980</deployedseed>
+    <deployedseed>1566266770</deployedseed>
+    <deployedseed>32857947</deployedseed>
+    <deployedseed>932057482</deployedseed>
+    <deployedseed>963838282</deployedseed>
+    <deployedseed>2038156622</deployedseed>
+    <deployedseed>1749784514</deployedseed>
+    <deployedseed>1844739626</deployedseed>
+    <deployedseed>1342449524</deployedseed>
+    <deployedseed>1842016324</deployedseed>
+    <deployedseed>46164057</deployedseed>
+    <deployedseed>1117580827</deployedseed>
+    <deployedseed>1738589843</deployedseed>
+    <deployedseed>674680630</deployedseed>
+    <deployedseed>176175096</deployedseed>
+    <deployedseed>182530094</deployedseed>
+    <deployedseed>462672615</deployedseed>
+    <deployedseed>371249497</deployedseed>
+    <deployedseed>1172547407</deployedseed>
+    <deployedseed>527109494</deployedseed>
+    <deployedseed>178018443</deployedseed>
+    <deployedseed>731451176</deployedseed>
+    <deployedseed>870960378</deployedseed>
+    <deployedseed>82750331</deployedseed>
+    <deployedseed>332502319</deployedseed>
+    <deployedseed>347333878</deployedseed>
+    <deployedseed>44502914</deployedseed>
+    <deployedseed>11268810</deployedseed>
+    <deployedseed>1587294995</deployedseed>
+    <deployedseed>651567522</deployedseed>
+    <deployedseed>318095992</deployedseed>
+    <deployedseed>438177115</deployedseed>
+    <deployedseed>78606424</deployedseed>
+    <deployedseed>49669872</deployedseed>
+    <deployedseed>786950433</deployedseed>
+    <deployedseed>1596684561</deployedseed>
+    <deployedseed>1430444605</deployedseed>
+    <deployedseed>570914595</deployedseed>
+    <deployedseed>1244311610</deployedseed>
+    <deployedseed>629786022</deployedseed>
+    <deployedseed>480054922</deployedseed>
+    <deployedseed>1239799760</deployedseed>
+    <deployedseed>154794008</deployedseed>
+    <deployedseed>1636285121</deployedseed>
+    <deployedseed>79690266</deployedseed>
+    <deployedseed>1635322076</deployedseed>
+    <deployedseed>810677172</deployedseed>
+    <deployedseed>1259964733</deployedseed>
+    <deployedseed>1781233991</deployedseed>
+    <deployedseed>850872567</deployedseed>
+    <deployedseed>2119119093</deployedseed>
+    <deployedseed>322245308</deployedseed>
+    <deployedseed>454464529</deployedseed>
+    <deployedseed>895441668</deployedseed>
+    <deployedseed>1885219444</deployedseed>
+    <deployedseed>2134815149</deployedseed>
+    <deployedseed>2083771585</deployedseed>
+    <deployedseed>901503163</deployedseed>
+    <deployedseed>25553878</deployedseed>
+    <deployedseed>384770212</deployedseed>
+    <deployedseed>1153398599</deployedseed>
+    <deployedseed>1732844260</deployedseed>
+    <deployedseed>1487400058</deployedseed>
+    <deployedseed>1957107928</deployedseed>
+    <deployedseed>29969027</deployedseed>
+    <deployedseed>572472247</deployedseed>
+    <deployedseed>1222587821</deployedseed>
+    <deployedseed>329925036</deployedseed>
+    <deployedseed>339340524</deployedseed>
+    <deployedseed>426166655</deployedseed>
+    <deployedseed>1161175102</deployedseed>
+    <deployedseed>1616959147</deployedseed>
+    <deployedseed>1316577756</deployedseed>
+    <deployedseed>1428527805</deployedseed>
+    <deployedseed>1611202276</deployedseed>
+    <deployedseed>1118441103</deployedseed>
+    <deployedseed>832452501</deployedseed>
+    <deployedseed>1158981170</deployedseed>
+    <deployedseed>962307626</deployedseed>
+    <deployedseed>201431573</deployedseed>
+    <deployedseed>227998164</deployedseed>
+    <deployedseed>714726788</deployedseed>
+    <deployedseed>2059186558</deployedseed>
+    <deployedseed>1686330917</deployedseed>
+    <deployedseed>1235999709</deployedseed>
+    <deployedseed>2063635252</deployedseed>
+    <deployedseed>1659601929</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>first(mcq_correct(ta_1))</value>
+      </testinput>
+      <testinput>
+        <name>ans10</name>
+        <value>first(mcq_correct(ta_10))</value>
+      </testinput>
+      <testinput>
+        <name>ans11</name>
+        <value>first(mcq_correct(ta_11))</value>
+      </testinput>
+      <testinput>
+        <name>ans12</name>
+        <value>first(mcq_correct(ta_12))</value>
+      </testinput>
+      <testinput>
+        <name>ans13</name>
+        <value>first(mcq_correct(ta_13))</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>first(mcq_correct(ta_2))</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta_3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta_4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta_5</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>ta_6</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>ta_7</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>ta_8</value>
+      </testinput>
+      <testinput>
+        <name>ans9</name>
+        <value>ta_9</value>
+      </testinput>
+      <expected>
+        <name>prt10</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt10-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt13</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt13-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt8-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt9</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt9-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtA</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtA-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtB</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtB-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtC</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtC-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

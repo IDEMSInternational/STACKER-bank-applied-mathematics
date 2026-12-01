@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Vector Derivative and Magnitude Calculation</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>a) Find the derivative of the vector:</p><p>\[F(t) = {@vec1[1]@}\mathbf{i} + {@vec1[2]@}\mathbf{j} {@vec1[3]@}\mathbf{k}\]&nbsp;<span style="font-size: 0.9375rem;">with respect to \(t\).</span></p><p></p><p>\(\frac{dF(t)}{dt} = \) [[input:ans1]] \(\mathbf{i} + \) [[input:ans2]] \(\mathbf{j} + \) [[input:ans3]]\(\mathbf{k}\).</p><p></p><p>[[validation:ans1]] [[validation:ans2]] [[validation:ans3]]&nbsp;[[feedback:prt1]]<br></p><p></p><p>b) Calculate the magnitude of \(F'(t)\), simplifying your answer as much as possible.</p><p>\(||F'(t)||= \) [[input:ans4]]&nbsp;[[validation:ans4]] [[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>a) To find the derivative of \(F(t)\),&nbsp;differentiate the components of \(F(t)\) with respect to \(t\).&nbsp;</p><p>So, \(\frac{dF(t)}{dt} = {@ta1[1]@}\mathbf{i} + {@ta1[2]@}\mathbf{j} + {@ta1[3]@}\mathbf{k}\).</p><p>Note that the \(\mathbf{k}\) component is constant (\(t\) does not appear), so its derivative is \(0\).<br></p>
+<p>b) The magnitude of \(||F'(t)|| = \sqrt{F'(t).F'(t)}\)&nbsp;</p>
+<p>\(||F'(t)|| = \sqrt{({@ta1[1]@})^2+({@ta1[2]@})^2+({@ta1[3]@})^2} = {@ta2@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j,k);
+a: 1+rand(5); 
+b: 2+rand(9); 
+c: 1+rand(9);
+vec1: [rand([cos(a*t), sin(a*t)]),  rand([t^b, b*t]), -exp(c)];
+ta1: diff(vec1, t);
+ta2: sqrt(ta1.ta1);
+
+vec1_inc: [vec1[1],  vec1[2], -exp(c*t)];
+ta1_inc: diff(vec1_inc, t);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(F(t) = {@vec1[1]@}\mathbf{i} + {@vec1[2]@}\mathbf{j} {@vec1[3]@}\mathbf{k}\)</p>
+<p>\(\frac{dF(t)}{dt} ={@ta1[1]@} \mathbf{i} +{@ta1[2]@} \mathbf{j} +{@ta1[3]@}  \mathbf{k}\).</p><p><p>\(||F'(t)||= {@ta2@} \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question requires the student to find the derivative of a given vector function with respect to \(t\) and then calculate the magnitude of the resulting derivative, simplifying the answer.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>1</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1[1]</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta1[2]</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta1[3]</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>25</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */
+/*Node 2: Checks for the possible mistake */
+svec1: [ans1, ans2, ans3];</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>svec1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for the possible mistake</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>svec1</sans>
+        <tans>ta1_inc</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Almost! Notice that the \(\mathbf{k}\) component is constant: {@vec1[3]@}. If it was {@vec1_inc[3]@}, your answer of {@svec1[3]@} would have been correct.<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */
+/*Node 2: Mistake: Checks for the correct answer in unsimplified form*/
+/*Node 3: Mistake: Checks if the magnitude is correct but the derivative vector is wrong*/
+svec1: [ans1, ans2, ans3];
+svec1_len: sqrt(svec1.svec1);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans4</sans>
+        <tans>svec1_len</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for the correct answer in unsimplified form</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>svec1_len</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You can simplify further to {@svec1_len@}<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks if the magnitude is correct but the derivative vector is wrong</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Hmm, how did this happen? The magnitude is correct but the derivative vector is wrong. Did you type something wrong?&nbsp;</p><p>Anyway, you still get some marks :)<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>262037707</deployedseed>
+    <deployedseed>354813758</deployedseed>
+    <deployedseed>122655925</deployedseed>
+    <deployedseed>242352641</deployedseed>
+    <deployedseed>1471889066</deployedseed>
+    <deployedseed>778330655</deployedseed>
+    <deployedseed>825164910</deployedseed>
+    <deployedseed>1904604535</deployedseed>
+    <deployedseed>1709816617</deployedseed>
+    <deployedseed>1931158806</deployedseed>
+    <deployedseed>1840537227</deployedseed>
+    <deployedseed>1275395091</deployedseed>
+    <deployedseed>1291738629</deployedseed>
+    <deployedseed>2115039890</deployedseed>
+    <deployedseed>276173200</deployedseed>
+    <deployedseed>1992571862</deployedseed>
+    <deployedseed>1045889573</deployedseed>
+    <deployedseed>380472965</deployedseed>
+    <deployedseed>477265481</deployedseed>
+    <deployedseed>1827114049</deployedseed>
+    <deployedseed>94003479</deployedseed>
+    <deployedseed>417971907</deployedseed>
+    <deployedseed>480060581</deployedseed>
+    <deployedseed>1054365736</deployedseed>
+    <deployedseed>812707533</deployedseed>
+    <deployedseed>1070500490</deployedseed>
+    <deployedseed>548985419</deployedseed>
+    <deployedseed>871907305</deployedseed>
+    <deployedseed>44596683</deployedseed>
+    <deployedseed>460384279</deployedseed>
+    <deployedseed>194047060</deployedseed>
+    <deployedseed>1796399320</deployedseed>
+    <deployedseed>71535188</deployedseed>
+    <deployedseed>503898326</deployedseed>
+    <deployedseed>2136982408</deployedseed>
+    <deployedseed>226915420</deployedseed>
+    <deployedseed>1731956586</deployedseed>
+    <deployedseed>571038591</deployedseed>
+    <deployedseed>651713622</deployedseed>
+    <deployedseed>259892042</deployedseed>
+    <deployedseed>737806787</deployedseed>
+    <deployedseed>1686971051</deployedseed>
+    <deployedseed>1105501803</deployedseed>
+    <deployedseed>1908363222</deployedseed>
+    <deployedseed>1545650862</deployedseed>
+    <deployedseed>1302277592</deployedseed>
+    <deployedseed>559744967</deployedseed>
+    <deployedseed>968835665</deployedseed>
+    <deployedseed>400140254</deployedseed>
+    <deployedseed>1925910716</deployedseed>
+    <deployedseed>1422487956</deployedseed>
+    <deployedseed>2092207007</deployedseed>
+    <deployedseed>717144781</deployedseed>
+    <deployedseed>1575225994</deployedseed>
+    <deployedseed>200290815</deployedseed>
+    <deployedseed>445148656</deployedseed>
+    <deployedseed>1891728277</deployedseed>
+    <deployedseed>238839014</deployedseed>
+    <deployedseed>1793102904</deployedseed>
+    <deployedseed>964790519</deployedseed>
+    <deployedseed>1871746391</deployedseed>
+    <deployedseed>995420760</deployedseed>
+    <deployedseed>1278441806</deployedseed>
+    <deployedseed>986546439</deployedseed>
+    <deployedseed>132564701</deployedseed>
+    <deployedseed>549299503</deployedseed>
+    <deployedseed>1235376931</deployedseed>
+    <deployedseed>1339378387</deployedseed>
+    <deployedseed>787412954</deployedseed>
+    <deployedseed>307063861</deployedseed>
+    <deployedseed>1186472381</deployedseed>
+    <deployedseed>1713311435</deployedseed>
+    <deployedseed>1055784428</deployedseed>
+    <deployedseed>1678177922</deployedseed>
+    <deployedseed>1201859289</deployedseed>
+    <deployedseed>839872005</deployedseed>
+    <deployedseed>78927599</deployedseed>
+    <deployedseed>711029857</deployedseed>
+    <deployedseed>13707215</deployedseed>
+    <deployedseed>1225824521</deployedseed>
+    <deployedseed>364549137</deployedseed>
+    <deployedseed>214843294</deployedseed>
+    <deployedseed>372735808</deployedseed>
+    <deployedseed>1231104963</deployedseed>
+    <deployedseed>75448788</deployedseed>
+    <deployedseed>1070989203</deployedseed>
+    <deployedseed>1660872858</deployedseed>
+    <deployedseed>2017035557</deployedseed>
+    <deployedseed>457338591</deployedseed>
+    <deployedseed>1348526040</deployedseed>
+    <deployedseed>1714938963</deployedseed>
+    <deployedseed>910752568</deployedseed>
+    <deployedseed>661217751</deployedseed>
+    <deployedseed>1284089999</deployedseed>
+    <deployedseed>716471437</deployedseed>
+    <deployedseed>1030993147</deployedseed>
+    <deployedseed>1551775082</deployedseed>
+    <deployedseed>1313239854</deployedseed>
+    <deployedseed>2100926989</deployedseed>
+    <deployedseed>1449104803</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1[1]</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1[2]</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta1[3]</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

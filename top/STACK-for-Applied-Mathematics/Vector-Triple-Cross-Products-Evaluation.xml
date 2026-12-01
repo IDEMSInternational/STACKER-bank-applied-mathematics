@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Vector Triple Cross Products Evaluation</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p></p><p>Given the vectors \( \vec{a}={@a_vector@}\), \( \vec{b}={@b_vector@}\) and \(\vec{c}={@c_vector@}\).</p><p>Evaluate:</p><p>(i) \(|(a \times b) \times c|=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p><p>(ii) \(|a \times (b \times c)|=\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p><p></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><h3>Worked solution</h3></p>
+<p>Given the vectors \( \vec{a}={@a_vector@}\), \( \vec{b}={@b_vector@}\) and \(\vec{c}={@c_vector@}\).</p>
+<p>Recall that computing cross product of two vectors:</p>
+<p> \[ \left( u_{1}, u_{2}, u_{3} \right) \times \left( v_{1}, v_{2}, v_{3} \right)=\left( u_{2}v_{3}-u_{3}v_{2}, u_{3}v_{1}-u_{1}v_{3}, u_{1}v_{2}-u_{2}v_{1} \right) \] </p>
+(i) Evaluate \(|(a \times b) \times c|\).
+<p> First of all, \( (a \times b) \times c ={@cross_ab_c@}\), then \(|(a \times b) \times c|= {@ta1@}\)</p>
+<p>(ii) Evaluate \(|a \times (b \times c)|\).</p>
+<p> We have \(a \times (b \times c) = {@a_cross_bc@} \), then \(|a \times (b \times c)|={@ta2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Coordinates of a vector a*/
+a_x: rand_with_prohib(-5,5,[0,1]);
+a_y: rand_with_prohib(-5,5,[0,1]);
+a_z: rand_with_prohib(-5,5,[0,1]);
+
+/*Coordinates of a vector a*/
+b_x: rand_with_step(-5,5,1);
+b_y: rand_with_step(-6,5,1);
+b_z: rand_with_step(-7,4,1);
+
+/*Coordinates of a vector c*/
+c_x: rand_with_step(-8,6,1);
+c_y: rand_with_step(-5,5,1);
+c_z: rand_with_step(-7,7,1);
+
+/*Precise the vectors a, b and c*/
+simp: false;
+a_vector: a_x*i+a_y*j+a_z*k;
+b_vector: b_x*i+b_y*j+b_z*k;
+c_vector: c_x*i+c_y*j+c_z*k;
+
+/*Vector cross product*/
+ordergreat(i,j,k);
+a_mat:matrix([a_x],[a_y],[a_z]);
+b_mat:matrix([b_x],[b_y],[b_z]);
+c_mat:matrix([c_x],[c_y],[c_z]);
+
+/* Cross product between vectors*/
+cross_ab: crossproduct(a_mat,b_mat); /*a cross b*/
+cross_ab_c: ev(crossproduct(cross_ab,c_mat),simp);  /*(a cross b) cross c*/ 
+cross_bc: ev(crossproduct(b_mat,c_mat),simp); /*b cross c*/
+a_cross_bc: ev(crossproduct(a_mat,cross_bc),simp);  /*(a cross b) cross c*/ 
+
+/*Worked solution*/
+ta_1: ev(dotproduct(cross_ab_c,cross_ab_c),simp);
+ta1: sqrt(ta_1);
+ta_2: ev(dotproduct(a_cross_bc,a_cross_bc),simp);
+ta2: sqrt(ta_2);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Given the vectors \( \vec{a}={@a_vector@}\), \( \vec{b}={@b_vector@}\) and \(\vec{c}={@c_vector@}\).</p>
+
+<p> \(|(a \times b) \times c|= {@ta1@}\)</p>
+
+<p> \(|a \times (b \times c)|={@ta2@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question requires the student to evaluate the magnitudes of two triple cross products involving the given vectors a ,b and c.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>791949</deployedseed>
+    <deployedseed>1886283150</deployedseed>
+    <deployedseed>629623702</deployedseed>
+    <deployedseed>1932679932</deployedseed>
+    <deployedseed>508790161</deployedseed>
+    <deployedseed>522219691</deployedseed>
+    <deployedseed>421094567</deployedseed>
+    <deployedseed>665067685</deployedseed>
+    <deployedseed>951165986</deployedseed>
+    <deployedseed>1323547386</deployedseed>
+    <deployedseed>1818995016</deployedseed>
+    <deployedseed>2072261208</deployedseed>
+    <deployedseed>1425250408</deployedseed>
+    <deployedseed>1545108912</deployedseed>
+    <deployedseed>544974767</deployedseed>
+    <deployedseed>53360694</deployedseed>
+    <deployedseed>272916762</deployedseed>
+    <deployedseed>2063329504</deployedseed>
+    <deployedseed>360772123</deployedseed>
+    <deployedseed>144792527</deployedseed>
+    <deployedseed>1982732483</deployedseed>
+    <deployedseed>494510868</deployedseed>
+    <deployedseed>658395245</deployedseed>
+    <deployedseed>1803801335</deployedseed>
+    <deployedseed>38142071</deployedseed>
+    <deployedseed>41906514</deployedseed>
+    <deployedseed>1866137436</deployedseed>
+    <deployedseed>581177336</deployedseed>
+    <deployedseed>216309415</deployedseed>
+    <deployedseed>489810791</deployedseed>
+    <deployedseed>1360297468</deployedseed>
+    <deployedseed>1369135992</deployedseed>
+    <deployedseed>2058798029</deployedseed>
+    <deployedseed>116018550</deployedseed>
+    <deployedseed>1511460332</deployedseed>
+    <deployedseed>1935544606</deployedseed>
+    <deployedseed>1021667566</deployedseed>
+    <deployedseed>1433121944</deployedseed>
+    <deployedseed>835792865</deployedseed>
+    <deployedseed>442582862</deployedseed>
+    <deployedseed>1437061592</deployedseed>
+    <deployedseed>866648102</deployedseed>
+    <deployedseed>1774587924</deployedseed>
+    <deployedseed>1619104880</deployedseed>
+    <deployedseed>1708631557</deployedseed>
+    <deployedseed>1201514388</deployedseed>
+    <deployedseed>409803319</deployedseed>
+    <deployedseed>1765850419</deployedseed>
+    <deployedseed>11439694</deployedseed>
+    <deployedseed>2017137654</deployedseed>
+    <deployedseed>1466311251</deployedseed>
+    <deployedseed>66180447</deployedseed>
+    <deployedseed>948803905</deployedseed>
+    <deployedseed>457828287</deployedseed>
+    <deployedseed>1539401819</deployedseed>
+    <deployedseed>1031480026</deployedseed>
+    <deployedseed>1560939433</deployedseed>
+    <deployedseed>1889009499</deployedseed>
+    <deployedseed>1610153173</deployedseed>
+    <deployedseed>485682316</deployedseed>
+    <deployedseed>1774190609</deployedseed>
+    <deployedseed>327232694</deployedseed>
+    <deployedseed>905652180</deployedseed>
+    <deployedseed>602476301</deployedseed>
+    <deployedseed>1956309807</deployedseed>
+    <deployedseed>415820238</deployedseed>
+    <deployedseed>853675711</deployedseed>
+    <deployedseed>1498970757</deployedseed>
+    <deployedseed>2033504471</deployedseed>
+    <deployedseed>1352343036</deployedseed>
+    <deployedseed>1611805565</deployedseed>
+    <deployedseed>1026765072</deployedseed>
+    <deployedseed>165064837</deployedseed>
+    <deployedseed>226753800</deployedseed>
+    <deployedseed>1398731173</deployedseed>
+    <deployedseed>1672316905</deployedseed>
+    <deployedseed>657559668</deployedseed>
+    <deployedseed>1062503787</deployedseed>
+    <deployedseed>88849199</deployedseed>
+    <deployedseed>677240443</deployedseed>
+    <deployedseed>916954636</deployedseed>
+    <deployedseed>329796082</deployedseed>
+    <deployedseed>624853967</deployedseed>
+    <deployedseed>1614745672</deployedseed>
+    <deployedseed>1349873968</deployedseed>
+    <deployedseed>1226494859</deployedseed>
+    <deployedseed>1375080027</deployedseed>
+    <deployedseed>1420559386</deployedseed>
+    <deployedseed>1174166140</deployedseed>
+    <deployedseed>1850623353</deployedseed>
+    <deployedseed>960682608</deployedseed>
+    <deployedseed>405073435</deployedseed>
+    <deployedseed>203535224</deployedseed>
+    <deployedseed>1766173286</deployedseed>
+    <deployedseed>283946298</deployedseed>
+    <deployedseed>2044654529</deployedseed>
+    <deployedseed>1468138271</deployedseed>
+    <deployedseed>1281821444</deployedseed>
+    <deployedseed>7791002</deployedseed>
+    <deployedseed>2044028635</deployedseed>
+    <deployedseed>1667342021</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

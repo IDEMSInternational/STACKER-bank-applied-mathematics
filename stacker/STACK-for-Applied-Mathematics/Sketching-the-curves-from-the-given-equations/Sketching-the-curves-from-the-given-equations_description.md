@@ -1,0 +1,9 @@
+GOAL: The student eliminates the parameter from a circular parametric curve, says what one value of t gives and what all t give, and sets sliders to draw the circle.
+DESCRIPTION: (E) is the set of points with x = bb cos(aa t), y = bb sin(aa t). The student enters: 1. the equation of (E) (algebraic); 2a. the nature of (E) for t = tt (dropdown: Circle, Point, Line, tangent, Parabola); 2b. its nature for all real t (same dropdown); 3. a sketch, made by moving sliders a and b of a JSXGraph polar curve r = a + b*phi. The sliders are bound to hidden inputs.
+STRUCTURE: Parts shown together, each marked by its own tree: `prt1`, `prt2`, `prt3`, and `prta`/`prtb` for the two sliders. Nothing carries over between them.
+RANDOMIZATION: `aa` is drawn from 1 to 5 and `bb` from 1 to 4. `tt` is drawn from 0, pi, pi/2, pi/4, pi/6 and -pi/2. The dropdown options are shuffled. The upper limit of t shown in part 3 is a separate random multiple of pi and does not affect the graph.
+ANSWER TESTS: 1. x^2 + y^2 = bb^2, algebraic equivalence. 2a. Point. 2b. Circle. Sliders: a = bb and b = 0, each within 0.1.
+FEEDBACK: A wrong equation gets a reminder to square and add, with cos^2+sin^2 = 1. A wrong 2a gets a note that one value of t gives one point. A wrong 2b gets "a circle of radius 1 and centre the origin". The slider trees report the chosen value and, if it is wrong, the correct one. The penalty is 0.1. The worked solution eliminates t, gives the point for t = tt, and draws the circle with the correct slider values.
+KEYWORDS: parametric curves; eliminating a parameter; cos^2+sin^2=1; circle centred at the origin; polar curve r = a + b*phi, parametric equations, eliminate parameter, circle, radius, point, sketch curve, JSXGraph, sliders, polar curve
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

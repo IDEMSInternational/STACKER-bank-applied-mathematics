@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Evaluate the volume integral over the box bounded by the coordinate planes</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Evaluate the volume integral\(\displaystyle \iiint_{V}f\; dV\) where \(f = {@fn@}\) over the box bounded by the coordinate planes, \(x={@c@},\;y={@e@}\) and \(z={@zlim@}\). </p>
+<p>\(\displaystyle \iiint_{V}f\; dV = \) [[input:ans1]][[validation:ans1]]</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To set the limits of integration, notice that \(x\) varies from 0 to {@c@}, \(y\) will vary from 0 to the {@e@} and  \(z\) varies from 0 to the plane \(z={@zlim@}\).</p>
+<p>Now our integral is</p>
+<p>\[\int_{x=0}^{{@xlim@}}\int_{y=0}^{{@ylim@}}\int_{z=0}^{{@zlim@}}({@fn@})\;dz\;dy\;dx=\int_{x=0}^{{@xlim@}}\int_{y=0}^{{@ylim@}}{@int1@}\;dy\;dx\]</p>
+<p>\[=\int_{x=0}^{{@xlim@}}{@int2@}\;dx={@int3@}.\]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j,k);
+b: rand([-4,-3,-2,-1,1,2,3,4]);
+a: 1+rand(2);
+c:1+ rand(3)
+d:1+ rand(10);
+e: 1+rand(7);
+fn: b*x+d*y*z;
+zlim:  c+d*x;
+ylim: e;
+xlim: c;
+int1: factor( integrate(fn, z,0,zlim));
+int2: factor(integrate(int1, y,0,ylim));
+int3: integrate(int2, x,0,xlim);
+ta: int3;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Evaluating the volume integral\(\displaystyle \iiint_{V}f\; dV\) where \(f = {@fn@}\) over the box bounded by the coordinate planes, \(x={@c@},\;y={@e@}\) and \(z={@zlim@}\), </p>
+<p>\(\displaystyle \iiint_{V}f\; dV ={@ta@} \)</p>
+]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey  Wabwire</p>
+<p id="reviewer">Wastalas</p>
+<p id="description">Evaluate the volume integral over the box bounded by the coordinate planes</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check your calculations for the unit normal <strong>n</strong> to the plane.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>664994589</deployedseed>
+    <deployedseed>1257656716</deployedseed>
+    <deployedseed>1071484391</deployedseed>
+    <deployedseed>1583645026</deployedseed>
+    <deployedseed>847964845</deployedseed>
+    <deployedseed>1228810254</deployedseed>
+    <deployedseed>1556362157</deployedseed>
+    <deployedseed>898884633</deployedseed>
+    <deployedseed>1579484058</deployedseed>
+    <deployedseed>856024755</deployedseed>
+    <deployedseed>29234419</deployedseed>
+    <deployedseed>2116551066</deployedseed>
+    <deployedseed>355607364</deployedseed>
+    <deployedseed>99126294</deployedseed>
+    <deployedseed>1768827790</deployedseed>
+    <deployedseed>781095604</deployedseed>
+    <deployedseed>1092935445</deployedseed>
+    <deployedseed>2118301771</deployedseed>
+    <deployedseed>635210869</deployedseed>
+    <deployedseed>1571833011</deployedseed>
+    <deployedseed>389321571</deployedseed>
+    <deployedseed>252117147</deployedseed>
+    <deployedseed>1887926712</deployedseed>
+    <deployedseed>662958603</deployedseed>
+    <deployedseed>696864247</deployedseed>
+    <deployedseed>859591337</deployedseed>
+    <deployedseed>1574492750</deployedseed>
+    <deployedseed>962807346</deployedseed>
+    <deployedseed>781155993</deployedseed>
+    <deployedseed>108722621</deployedseed>
+    <deployedseed>1334634188</deployedseed>
+    <deployedseed>1926216471</deployedseed>
+    <deployedseed>2010862599</deployedseed>
+    <deployedseed>1984727605</deployedseed>
+    <deployedseed>1322809046</deployedseed>
+    <deployedseed>1898600585</deployedseed>
+    <deployedseed>2107935966</deployedseed>
+    <deployedseed>803369978</deployedseed>
+    <deployedseed>137183635</deployedseed>
+    <deployedseed>893104529</deployedseed>
+    <deployedseed>1644772367</deployedseed>
+    <deployedseed>1534939106</deployedseed>
+    <deployedseed>824666069</deployedseed>
+    <deployedseed>1494262470</deployedseed>
+    <deployedseed>713598220</deployedseed>
+    <deployedseed>619352340</deployedseed>
+    <deployedseed>691749702</deployedseed>
+    <deployedseed>1493766567</deployedseed>
+    <deployedseed>1209483603</deployedseed>
+    <deployedseed>443233527</deployedseed>
+    <deployedseed>1124167539</deployedseed>
+    <deployedseed>1818502317</deployedseed>
+    <deployedseed>695101042</deployedseed>
+    <deployedseed>1146378560</deployedseed>
+    <deployedseed>274364133</deployedseed>
+    <deployedseed>474041040</deployedseed>
+    <deployedseed>238078750</deployedseed>
+    <deployedseed>1140008563</deployedseed>
+    <deployedseed>732631978</deployedseed>
+    <deployedseed>1814126424</deployedseed>
+    <deployedseed>1936379123</deployedseed>
+    <deployedseed>1628440617</deployedseed>
+    <deployedseed>819513714</deployedseed>
+    <deployedseed>464660263</deployedseed>
+    <deployedseed>894089114</deployedseed>
+    <deployedseed>370686187</deployedseed>
+    <deployedseed>1305947726</deployedseed>
+    <deployedseed>629014010</deployedseed>
+    <deployedseed>1215817622</deployedseed>
+    <deployedseed>394450335</deployedseed>
+    <deployedseed>1639246222</deployedseed>
+    <deployedseed>1252245630</deployedseed>
+    <deployedseed>1139078182</deployedseed>
+    <deployedseed>1175313048</deployedseed>
+    <deployedseed>639169303</deployedseed>
+    <deployedseed>596879862</deployedseed>
+    <deployedseed>1654164374</deployedseed>
+    <deployedseed>974474998</deployedseed>
+    <deployedseed>739920347</deployedseed>
+    <deployedseed>1341736819</deployedseed>
+    <deployedseed>1772980612</deployedseed>
+    <deployedseed>425211731</deployedseed>
+    <deployedseed>2011995344</deployedseed>
+    <deployedseed>849376661</deployedseed>
+    <deployedseed>1923576331</deployedseed>
+    <deployedseed>1561778420</deployedseed>
+    <deployedseed>230504403</deployedseed>
+    <deployedseed>1704906213</deployedseed>
+    <deployedseed>1611469597</deployedseed>
+    <deployedseed>75946953</deployedseed>
+    <deployedseed>400240153</deployedseed>
+    <deployedseed>287452964</deployedseed>
+    <deployedseed>1086347308</deployedseed>
+    <deployedseed>630010737</deployedseed>
+    <deployedseed>1603702035</deployedseed>
+    <deployedseed>546016357</deployedseed>
+    <deployedseed>600231833</deployedseed>
+    <deployedseed>1888038729</deployedseed>
+    <deployedseed>351088362</deployedseed>
+    <deployedseed>175268631</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,9 @@
+GOAL: The student locates the root of cos x = 3x - b by a sign change on (0, pi/2) and then runs six steps of fixed-point iteration to six decimal places.
+DESCRIPTION: The student is given cos(x) = 3x - b with b equal to 0 or 1, f(x) = cos(x) - 3x + b and x0 = 1. They enter the sign of f(0) and of f(pi/2) as inequalities (e.g. 1 > 0), the open interval holding the root as oo(0, pi/2), and then x1 to x6 from x_{n+1} = (cos(x_n) + b)/3, each to six decimal places. Nine algebraic boxes.
+STRUCTURE: All parts are shown together. The sign checks are marked together by `prtA`, the interval by `prtB`, and each iterate by its own tree (`prt1` to `prt6`). Each iterate is compared with the teacher's own value, so an early error is not carried forward.
+RANDOMIZATION: Only b is drawn, from {0, 1}; the coefficient 3, cos, x0 = 1 and the points 0 and pi/2 are fixed. Two variants.
+ANSWER TESTS: f(0): the inequality 1 + b > 0, any equivalent form (decimals are forbidden), 0.5. f(pi/2): b - 3pi/2 < 0, any equivalent form, 0.5. Interval: oo(0, pi/2), any equivalent form. x1 to x6: the iterate rounded to 6 decimal places, compared by algebraic equivalence, so the six-decimal value must be exact; there is no tolerance.
+FEEDBACK: No mistakes are recognised and the trees give no messages. The worked solution evaluates f at both points, rewrites the equation as x = (cos x + b)/3, checks |phi'(x)| < 1 on the interval, lists the six iterates and states x6 as the root.
+KEYWORDS: sign change and the intermediate value theorem; fixed-point iteration; rewriting an equation as x = phi(x); rounding to decimal places, fixed point iteration, cosine equation, transcendental equation, root location, sign change, interval, decimal places
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

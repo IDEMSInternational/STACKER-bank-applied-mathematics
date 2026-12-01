@@ -1,0 +1,9 @@
+GOAL: The student finds the tangent slope of the polar curve r = a cos(k theta) at a chosen angle, by writing x and y in theta, differentiating each and taking their quotient.
+DESCRIPTION: For r = a cos(k theta), with k = 1, 2 or 3, at theta = pi/6, pi/4 or pi/3, the student works through four numbered steps: x and y in theta, dy/dtheta, dx/dtheta, dy/dx in theta, dy/dx at the angle, and the slope (the same value). There are 7 algebraic boxes, all exact, and a hint gives the quotient formula.
+STRUCTURE: The steps are shown together in order, with one tree for each box. `prt6` looks at the dy/dx box only to choose its message.
+RANDOMIZATION: `a` is 2, 3 or 4. `k` is 1, 2 or 3. `bd` is pi/3, pi/4 or pi/6. dx/dtheta is non-zero at the angle for every draw.
+ANSWER TESTS: Every box is tested for algebraic equivalence, in any equivalent form. The keys are the product-rule derivatives of a cos(k theta)cos(theta) and a cos(k theta)sin(theta), their quotient, and the value `dif_yx`. Decimals are refused.
+FEEDBACK: The trees recognise x and y swapped, dy/dtheta and dx/dtheta swapped, sign errors in the trig derivatives in dy/dtheta (each one alone, and both together), both cosine signs wrong in dx/dtheta, and dx/dy given instead of dy/dx. All of these get 0 marks with a message. In `prt6`, a wrong value gets "computed dy/dx correctly, but fail to evaluate" or "not computed well". Penalty 0.1. The worked solution goes through each step.
+KEYWORDS: polar coordinates, the polar-to-Cartesian link (x from r·cos, y from r·sin), product rule, chain rule, derivatives of sine and cosine, slope dy/dx of a parametric curve, exact trig values at pi/6, pi/4, pi/3, polar curve, tangent slope, parametric form, dy/dx, derivative with respect to theta, cosine rose, polar differentiation
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

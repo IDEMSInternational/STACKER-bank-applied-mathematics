@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Determining the Solenoidal Condition for a Vector Field</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Recall that a vector field \(\mathbf{F}\) is <b><i>solenoidal</i></b> if its divergence vanishes (i.e. \(\text{div}\;\mathbf{F}=0\)).&nbsp;</p>
+<p>Find the value of \(d\) that makes the vector field \(\mathbf{F}\) solenoidal<span style="font-size: 0.9375rem;">&nbsp;</span></p><p><span style="font-size: 0.9375rem;">\[\mathbf{F}=({@x1@})\;\mathbf{i}+({@y1@})\;\mathbf{j}+({@z1@})\;\mathbf{k}\]&nbsp;</span></p><p>\(d = \)<span style="font-size: 0.9375rem;"> [[input:ans1]]</span><span style="font-size: 0.9375rem;">[[validation:ans1]]</span><span style="font-size: 0.9375rem;">[[feedback:prt1]]</span></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p>To find the value of \(d\) that makes the vector field \(F\) solenoidal, we need to calculate the divergence of the vector field \(F\)and set it equal to zero. The divergence of a vector field \(F\) is given by:</p>
+<p>\( \text{div} \, F=\displaystyle \partial \frac{Fx}{dx}+\partial \displaystyle\frac{Fy}{dy}+\partial \displaystyle\frac{Fz}{dz}\)</p>
+<p>where \(Fx\),  \(Fy\), and  \(Fz\) are the components of the vector field \(F\)</p>
+<p>In this case, the vector field F is given as</p>
+<p>\(\mathbf{F}=({@x1@})\;\mathbf{i}+({@y1@})\;\mathbf{j}+({@z1@})\;\mathbf{k}\)</p>
+<p>Let's calculate the partial derivatives of each component with respect to their respective variables:</p>
+<p>\(\partial \displaystyle \frac{Fx}{dx}={@der_x@}\)</p>
+<p>\(\partial \displaystyle\frac{Fy}{dy}={@der_y@}\)</p>
+<p>\(\partial \displaystyle\frac{Fz}{dz}={@der_z@}\)</p>
+<p>Now, let's find the divergence of F:</p>
+<p>\(\text{div} \, F = ({@der_x@}) + ({@der_y@}) + (d)\)</p>
+<p>We want the vector field to be solenoidal, which means that the divergence must be zero. So, we set \( \text{div} \,F\) equal to zero:</p>
+<p>\(({@der_x@}) + {@der_y@} + d=0\)</p>
+<p>Simplifying and making \(d\) the subject we have the value of \(d\) </p>
+<p>\(d = {@d@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j,k,x,y,z);
+a: rand([-2,-1,1,2,3]);
+b: 1+rand(5);
+c: 1+ rand(2)
+x1: b*x^c+a*x*z;
+y1: b*x*y-z^c;
+z1: d*z+a*x*y^b;
+F: [x1, y1, z1];
+
+
+div_F: diff(x1,x)+diff(y1,y)+diff(z1,z);
+d: -(diff(x1,x)+diff(y1,y));
+ta: d;
+/*worked solution variables*/
+der_x:diff(x1,x);
+der_y:diff(y1,y);
+der_z:diff(z1,z);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(\mathbf{F}=({@x1@})\;\mathbf{i}+({@y1@})\;\mathbf{j}+({@z1@})\;\mathbf{k}\)</p>
+<p>\(d={@d@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni</p>
+<p id="concept">NA</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">This question requires the student to find the value of \(d\) that ensures the vector field \(\mathbf{F}\) is solenoidal, given its components in terms of \(x\), \(y\), and \(z\).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2102964308</deployedseed>
+    <deployedseed>1432031381</deployedseed>
+    <deployedseed>921201491</deployedseed>
+    <deployedseed>1586603446</deployedseed>
+    <deployedseed>1083665</deployedseed>
+    <deployedseed>50347619</deployedseed>
+    <deployedseed>1413233264</deployedseed>
+    <deployedseed>537879860</deployedseed>
+    <deployedseed>283641272</deployedseed>
+    <deployedseed>1699059210</deployedseed>
+    <deployedseed>326401711</deployedseed>
+    <deployedseed>1003136941</deployedseed>
+    <deployedseed>952703770</deployedseed>
+    <deployedseed>1107559632</deployedseed>
+    <deployedseed>497712970</deployedseed>
+    <deployedseed>1838261267</deployedseed>
+    <deployedseed>1070544404</deployedseed>
+    <deployedseed>1492996186</deployedseed>
+    <deployedseed>614949284</deployedseed>
+    <deployedseed>472869465</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

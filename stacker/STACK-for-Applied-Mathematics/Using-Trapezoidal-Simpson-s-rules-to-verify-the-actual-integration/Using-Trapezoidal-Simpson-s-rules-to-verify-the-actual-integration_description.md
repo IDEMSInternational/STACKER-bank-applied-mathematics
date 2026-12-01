@@ -1,0 +1,9 @@
+GOAL: The student integrates n/(n + x) over an interval of length 6 with six strips by the trapezoidal rule and Simpson's rule, checks against the exact integral, and recalls that Simpson's rule needs an even number of strips.
+DESCRIPTION: For I = integral from a to a+6 of n/(n+x), with n = 6 intervals, the student gives Δx, fills three blanks in a table of f values (at x_1, x_3, x_5), then gives the trapezoidal estimate, the Simpson estimate and the exact integral (a logarithm), exact or to 4 decimal places. Finally a radio choice asks when Simpson's rule is most accurate (Even, Odd, Prime, Divisible by 3). There are 7 algebraic boxes and 1 radio.
+STRUCTURE: All shown together, with one tree for each box. Nothing is marked from an earlier answer.
+RANDOMIZATION: `n1` is 1 to 8. `a` is 0 to 5, with b = a + 6, so Δx is always 1. The order of the radio options is shuffled.
+ANSWER TESTS: Each number is first tested for algebraic equivalence with the exact value. The table values and the three integrals then accept the answer correct to 4 decimal places. The three integrals also accept any answer within 0.01, for full marks. Δx must be equivalent to 1. The radio needs "Even".
+FEEDBACK: "Well done" messages for 4 decimal places or for being within 0.01. No mistakes are recognised. Penalty 0.1. The worked solution gives Δx, the full table, both rules, the exact integral n ln((n+b)/(n+a)) and the reason for an even count.
+KEYWORDS: trapezoidal rule, Simpson's one-third rule, step width (b - a)/n, tabulating function values, antiderivative of 1/(c + x) as a logarithm, definite integrals, trapezoidal rule, Simpson's rule, numerical integration, quadrature, exact integral, step width, table of values, logarithm, even number of intervals
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

@@ -1,0 +1,1021 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>System Analysis and Derivatives</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the following system</p>
+<p>\(\displaystyle {@expr_1@}, \; {@expr_2@} \; \displaystyle {@expr_3@}\)</p>
+<p> 1. Find the explicit relations for \(x, y\), and \(z\)</p>
+<p>\(x=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p>\(y=\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p>
+<p>\(z=\) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p>
+<p> 2. Fill in the blanks below.</p>
+<p> (i) \(\displaystyle  \frac{ \partial x}{ \partial u_{1}}=\) [[input:ans4]], \( \displaystyle \frac{ \partial x}{ \partial u_{2}}=\) [[input:ans5]], \( \frac{ \partial x}{ \partial u_{3}}=\) [[input:ans6]]</p>
+<p>[[validation:ans4]] [[validation:ans5]] [[validation:ans6]] [[feedback:prtA]]</p>
+<p> (ii) \(\displaystyle \frac{ \partial y}{ \partial u_{1}}=\) [[input:ans7]], \( \displaystyle \frac{ \partial y}{ \partial u_{2}}=\) [[input:ans8]], \(\displaystyle  \frac{ \partial y}{ \partial u_{3}}=\) [[input:ans9]]</p>
+<p>[[validation:ans7]] [[validation:ans8]] [[validation:ans9]] [[feedback:prtB]]</p>
+<p> (iii) \(\displaystyle  \frac{ \partial z}{ \partial u_{1}}=\) [[input:ans10]], \( \displaystyle \frac{ \partial z}{ \partial u_{2}}=\) [[input:ans11]], \(\displaystyle \frac{ \partial z}{ \partial u_{3}}=\) [[input:ans12]]</p>
+<p>[[validation:ans10]] [[validation:ans11]] [[validation:ans12]] [[feedback:prtC]]</p>
+<p> 3. Determine whether the system is orthogonal or not? [[input:ans13]] [[validation:ans13]] [[feedback:prt13]]</p>
+<p> 4. Find</p>
+<p>\(\displaystyle j \left( \frac{x, y, y}{u_{1}, u_{2}, u_{3}} \right)=\)[[input:ans14]] [[validation:ans14]] [[feedback:prt14]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><h3>Worked solution</h3></p>
+<p> <b>Note:</b> Our goal is to determine whether the system \({@expr_2@}\), \({@expr_1@}\),&nbsp; \({@expr_3@}\) is orthogonal or not.</p>
+<p>We recall that the system is orthogonal if</p>
+<p>\[\displaystyle  \frac{ \partial x}{ \partial u_{1}} \cdot \frac{ \partial x}{ \partial u_{2}} + \frac{ \partial y}{ \partial u_{1}} \cdot \frac{ \partial y}{ \partial u_{2}} + \frac{ \partial z}{ \partial u_{1}} \cdot \frac{ \partial z}{ \partial u_{2}} = 0 \qquad \qquad (1) \]</p>
+
+<p> 1. Find explicit relations for \(x\), \(y\) and \(z\).</p>
+<p>We know that</p>
+<p>\( \left\{ \begin{array}{rc}
+\displaystyle {@expr_1@} &  (i) \\
+    {@expr_2@} &  (ii) \\
+    {@expr_3@} &  (iii)
+\end{array}\right. \)
+</p>
+   
+<p>Square both sides of equation \((ii)\), we get</p>
+<p>\({@expr_4@} \implies {@expr_5@} \qquad \qquad (iv) \)</p>
+<p>Substitute \((iv)\) in \((i)\)</p>
+<p> \({@expr_6@}\) </p>
+<p> \( {@expr_7@} \) </p>
+<p> \( {@expr_8@} \qquad \qquad (v) \)</p>
+<p>Completing the square in \((v)\) </p>
+<p> \( {@expr_9@} \) </p>
+<p> \( {@expr_10@} \) </p>
+<p>Therefore</p>
+<p> \( {@expr_12@} \qquad \qquad (vi) \)</p>
+<p>Square both sides of equation \( (vi)\) </p>
+<p> \( {@expr_12@} \implies {@expr_13@} \qquad \qquad (vii) \)</p>
+<p>Substitute \((vii)\) in \((i)\)</p>
+<p> \( {@expr_14@} \) </p>
+<p> \( {@expr_15@} \) </p>
+<p> So the explicit relations for \(x, y\), and \(z\) are given by:</p>
+<p> \( {@expr_12@} \)</p>
+<p> \( {@expr_15@} \) </p>
+<p> \( {@expr_3@} \) </p>
+<hr>
+<p> 2. Fill in the blanks</p>
+<p>(i)  \(\displaystyle \frac{ \partial x}{ \partial u_{1}}={@diff_x_u1@}\),  \(\frac{ \partial x}{ \partial u_{2}} ={@diff_x_u2@}\) and  \(\frac{ \partial x}{ \partial u_{3}}={@diff_x_u3@} \)</p>
+
+<p>(ii) \( \displaystyle \frac{ \partial y}{ \partial u_{1}}={@diff_y_u1@}\),  \(\frac{ \partial y}{ \partial u_{2}} ={@diff_y_u2@}\) and  \(\frac{ \partial y}{ \partial u_{3}}={@diff_y_u3@} \)</p>
+
+<p>(iiI) \( \displaystyle \frac{ \partial z}{ \partial u_{1}}={@diff_z_u1@}\),  \(\frac{ \partial z}{ \partial u_{2}} ={@diff_z_u2@}\) and  \(\frac{ \partial z}{ \partial u_{3}}={@diff_z_u3@} \)</p>
+<hr>
+<p> 3. Determine whether the system is orthogonal or not?</p>
+<p> \(\displaystyle  \frac{ \partial x}{ \partial u_{1}} \cdot \frac{ \partial x}{ \partial u_{2}} ={@diff_x_u1@} \cdot {@diff_x_u2@}={@diff_x_u1u2@} \) </p>
+<p>\(\displaystyle  \frac{ \partial y}{ \partial u_{1}} \cdot \frac{ \partial y}{ \partial u_{2}} = {@diff_y_u1@} \cdot {@diff_y_u2@}={@diff_y_u1u2@} \) </p>
+<p>\(\displaystyle \frac{ \partial z}{ \partial u_{1}} \cdot \frac{ \partial z}{ \partial u_{2}} = {@diff_z_u1@} \cdot {@diff_z_u2@}={@diff_z_u1u2@} \) </p>
+<p>By applying the formual \((1)\), we get </p>
+<p>\(\displaystyle  \frac{ \partial x}{ \partial u_{1}} \cdot \frac{ \partial x}{ \partial u_{2}} + \frac{ \partial y}{ \partial u_{1}} \cdot \frac{ \partial y}{ \partial u_{2}} + \frac{ \partial z}{ \partial u_{1}} \cdot \frac{ \partial z}{ \partial u_{2}} = {@diff_x_u1u2@}+{@diff_y_u1u2@}+{@diff_z_u1u2@}= {@sum_diff_xyz@} \)</p>
+<p>Hence the system is {@sol_1@}</p>
+<hr>
+<p> 4. Find \(\displaystyle  j \left( \frac{x, y, y}{u_{1}, u_{2}, u_{3}} \right) \)</p>
+<p>We recall that</p>
+<p>
+\( \displaystyle j \left( \frac{x, y, y}{u_{1}, u_{2}, u_{3}} \right) =
+\left|
+\begin{align}
+ \frac{ \partial x}{ \partial u_{1}}  &amp; \quad \frac{ \partial y}{ \partial u_{1}} &amp; \frac{ \partial z}{ \partial u_{1}} \\
+ \frac{ \partial x}{ \partial u_{2}}  &amp; \quad \frac{ \partial y}{ \partial u_{2}} &amp; \frac{ \partial z}{ \partial u_{2}} \\
+ \frac{ \partial x}{ \partial u_{3}}  &amp; \quad \frac{ \partial y}{ \partial u_{3}} &amp; \frac{ \partial z}{ \partial u_{3}} 
+\end{align}
+\right|
+\)</p>
+
+<p>
+\(\displaystyle  j \left( \frac{x, y, y}{u_{1}, u_{2}, u_{3}} \right) =
+\left|
+\begin{align}
+ \displaystyle {@diff_x_u1@}  &amp; \quad  {@diff_y_u1@} &amp;  {@diff_z_u1@}  \\
+ {@diff_x_u2@}  &amp; \quad  {@diff_y_u2@} &amp;  {@diff_z_u2@}  \\
+ {@diff_x_u3@}  &amp; \quad  {@diff_y_u3@} &amp;  {@diff_z_u3@}  \\
+\end{align}
+\right|
+\)</p>
+<p>\(\displaystyle  
+\begin{align}
+\displaystyle  j \left( \frac{x, y, y}{u_{1}, u_{2}, u_{3}} \right)= {@jacobi_Mat@} 
+\end{align}
+\)
+</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Mathematical expressions of the question*/
+aa: rand([2,4,6]);
+aaa: aa/2;
+bb: 1;
+cc: 1;
+expr_1: x^2+y^2=aa*u2;
+expr_2: x*y=bb*u1;
+expr_3: z=cc*u3;
+expr_4: expr_2^2;
+expr_5: expr_4/x^2;
+expr_y2: rhs(expr_5)
+expr_6: subst(expr_y2, y^2, expr_1);
+expr_7: ratsimp(x^2*expr_6);
+expr_rh1: rhs(expr_7);
+expr_lh1: lhs(expr_7);
+expr_rh2: rhs(expr_4);
+expr_8: expr_lh1-expr_rh1-expr_rh2=-expr_rh2;
+expr_9: expr_8 + (aaa*u2)^2;
+expr_9_lhs: lhs(expr_9);
+expr_9_rhs: rhs(expr_9);
+expr_10: factor(expr_9_lhs)=expr_9_rhs;
+assume(u1>0);
+expr_12: solve(expr_10,x)[2];
+expr_13: expr_12^2;
+expr_14: subst(rhs(expr_13), x^2, expr_1);
+expr_15: solve(expr_14,y)[2];
+xx: rhs(expr_12);
+yy: rhs(expr_15);
+zz: rhs(expr_3);
+
+diff_x_u1: ratsimp(diff(xx,u1)); /*differentiate x wrt u1*/
+diff_x_u2: ratsimp(diff(xx,u2)); /*differentiate x wrt u2*/
+diff_x_u3: ratsimp(diff(xx,u3)); /*differentiate x wrt u3*/
+diff_x_u1u2: ratsimp(diff_x_u1*diff_x_u2);
+
+diff_y_u1: ratsimp(diff(yy,u1)); /*differentiate y wrt u1*/
+diff_y_u2: ratsimp(diff(yy,u2)); /*differentiate y wrt u2*/
+diff_y_u3: ratsimp(diff(yy,u3)); /*differentiate y wrt u3*/
+
+diff_y_u1u2: ratsimp(diff_y_u1*diff_y_u2);
+
+diff_z_u1: ratsimp(diff(zz,u1)); /*differentiate z wrt u1*/
+diff_z_u2: ratsimp(diff(zz,u2)); /*differentiate z wrt u2*/
+diff_z_u3: ratsimp(diff(zz,u3)); /*differentiate z wrt u3*/
+
+diff_z_u1u2: ratsimp(diff_z_u1*diff_z_u2);
+
+sum_diff_xyz: ratsimp(diff_x_u1u2+diff_y_u1u2+diff_z_u1u2);
+
+ta_1_a: random_permutation([["orthogonal", true],["not orthogonal", false]]);
+ta_1_b: random_permutation([["orthogonal", false],["not orthogonal", true]]);
+ta_1: if sum_diff_xyz=0 then ta_1_a else ta_1_b;
+
+sol_1: if sum_diff_xyz=0 then "orthogonal." else "not orthogonal.";
+/* Give the expressions corresponding to x, y and z*/
+xx: rhs(expr_12);
+yy: rhs(expr_15);
+zz: rhs(expr_3);
+mat_1: matrix ([diff_x_u1, diff_y_u1, diff_z_u1], [diff_x_u2, diff_y_u2, diff_z_u2], [diff_x_u3, diff_y_u3, diff_z_u3]);
+jacobi_Mat: ratsimp(determinant(mat_1));
+
+/*Models answers*/
+ta1: xx;
+ta2: yy;
+ta3: zz;
+ta4: diff_x_u1;
+ta5: diff_x_u2;
+ta6: diff_x_u3;
+ta7: diff_y_u1;
+ta8: diff_y_u2;
+ta9: diff_y_u3;
+ta10: diff_z_u1;
+ta11: diff_z_u2;
+ta12: diff_z_u3;
+ta13_a: random_permutation([["orthogonal", true],["not orthogonal", false]]);
+ta13_b: random_permutation([["orthogonal", false],["not orthogonal", true]]);
+ta13: if sum_diff_xyz=0 then ta13_a else ta13_b;
+ta14: jacobi_Mat;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(\displaystyle {@expr_1@}\), \({@expr_2@}\),&nbsp; \(\displaystyle {@expr_3@}\)</p>
+<p>\(x={@ta1@}\) </p>
+<p>\(y={@ta2@}\)</p>
+<p>\(z={@ta3@}\)</p>
+<p>  \(\displaystyle  \frac{ \partial x}{ \partial u_{1}}={@ta4@},  \frac{ \partial x}{ \partial u_{2}}={@ta5@}, \frac{ \partial x}{ \partial u_{3}}={@ta6@}\)</p>
+<p>  \(\displaystyle \frac{ \partial y}{ \partial u_{1}}={@ta7@},  \frac{ \partial y}{ \partial u_{2}}={@ta8@},  \frac{ \partial y}{ \partial u_{3}}={@ta9@}\) </p>
+<p> \(\displaystyle  \frac{ \partial z}{ \partial u_{1}}={@ta10@}, \frac{ \partial z}{ \partial u_{2}}={@ta11@}, \frac{ \partial z}{ \partial u_{3}}={@ta12@},\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo/p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas</p>
+
+<p id="description">This question requires the student to find explicit relations for \(x\), \(y\), and \(z\) in a given system of equations, calculate partial derivatives with respect to \(u_1\), \(u_2\), and \(u_3\), determine system orthogonality, and find a Jacobian determinant.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans10</name>
+      <type>algebraic</type>
+      <tans>ta10</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans11</name>
+      <type>algebraic</type>
+      <tans>ta11</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans12</name>
+      <type>algebraic</type>
+      <tans>ta12</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans13</name>
+      <type>dropdown</type>
+      <tans>ta13</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans14</name>
+      <type>algebraic</type>
+      <tans>ta14</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>ta6</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>ta7</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>algebraic</type>
+      <tans>ta8</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans9</name>
+      <type>algebraic</type>
+      <tans>ta9</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt13</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans13</sans>
+        <tans>mcq_correct(ta13)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt13-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt13-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt14</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans14</sans>
+        <tans>ta14</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt14-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt14-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtA</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtA-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p dir="ltr" style="text-align: left;">You failed to find the correct of \( \frac{ \partial x}{ \partial u_{1}}, which should be \( {@diff_x_u1@}\).</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtA-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p dir="ltr" style="text-align: left;">You failed to find the correct of \( \frac{ \partial x}{ \partial u_{2}}, which should be \( {@diff_x_u2@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>ta6</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p dir="ltr" style="text-align: left;">You failed to find the correct of \( \frac{ \partial x}{ \partial u_{3}}, which should be \( {@diff_x_u3@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtB</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>ta7</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtB-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtB-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p dir="ltr" style="text-align: left;">You failed to find the correct of \( \frac{ \partial y}{ \partial u_{1}}, which should be \( {@diff_y_u1@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>ta8</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtB-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtB-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p dir="ltr" style="text-align: left;">You failed to find the correct of \( \frac{ \partial y}{ \partial u_{2}}, which should be \( {@diff_y_u2@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans9</sans>
+        <tans>ta9</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtB-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtB-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p dir="ltr" style="text-align: left;">You failed to find the correct of \( \frac{ \partial y}{ \partial u_{3}}, which should be \( {@diff_y_u3@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtC</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans10</sans>
+        <tans>ta10</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtC-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtC-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p dir="ltr" style="text-align: left;">You failed to find the correct of \( \frac{ \partial z}{ \partial u_{1}}, which should be \( {@diff_x_u1@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans11</sans>
+        <tans>ta11</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtC-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtC-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p dir="ltr" style="text-align: left;">You failed to find the correct of \( \frac{ \partial z}{ \partial u_{2}}, which should be \( {@diff_z_u2@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans12</sans>
+        <tans>ta12</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtC-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtC-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p dir="ltr" style="text-align: left;">You failed to find the correct of \( \frac{ \partial z}{ \partial u_{3}}, which should be \( {@diff_z_u3@}\).<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>76030443</deployedseed>
+    <deployedseed>559867123</deployedseed>
+    <deployedseed>1332010003</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans10</name>
+        <value>ta10</value>
+      </testinput>
+      <testinput>
+        <name>ans11</name>
+        <value>ta11</value>
+      </testinput>
+      <testinput>
+        <name>ans12</name>
+        <value>ta12</value>
+      </testinput>
+      <testinput>
+        <name>ans13</name>
+        <value>first(mcq_correct(ta13))</value>
+      </testinput>
+      <testinput>
+        <name>ans14</name>
+        <value>ta14</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>ta6</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>ta7</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>ta8</value>
+      </testinput>
+      <testinput>
+        <name>ans9</name>
+        <value>ta9</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt13</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt13-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt14</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt14-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtA</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtA-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtB</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtB-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtC</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtC-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

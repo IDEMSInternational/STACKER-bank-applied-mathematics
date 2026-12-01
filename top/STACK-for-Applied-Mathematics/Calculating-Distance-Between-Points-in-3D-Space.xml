@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculating Distance Between Points in 3D Space</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p></p><p>Find the distance between the points \(P={@P@}\) and \(Q={@Q@}\) in \(\textbf{R}^3 \).</p><p>Give your answer in exact form.</p><p></p><p><span></span></p><p><span><b>Hint:</b> The square root of a number&nbsp;<code>x</code>&nbsp;can be typed as&nbsp;<code>sqrt(x)</code>.</span></p><p><span style="font-size: 0.9375rem;">\(d=\) [[input:ans1]] [[validation:ans1]]&nbsp;[[feedback:prt1]]</span></p><p></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>First you need to find a vector \( \vec{R}=\vec{QP}\) from \(P={@P@}\) and \(Q={@Q@}\).</p><p>We have: \(\vec{R} = P - Q = {@P@} - {@Q@} = {@R@}\)</p><p>The distance between the two points is the absolute value of \(\vec{R}\).&nbsp;</p><p>That is \(d= \sqrt{({@R[1,1]@})^2 + ({@R[1,2]@})^2 + ({@R[1,3]@})^2} = {@d@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Random Matrix of P, and Q*/
+P:rand(matrix([5,2,9]));
+Q:rand(matrix([4,3,3]));
+
+/*Coordinate of vector QP*/
+R: P-Q;
+
+/*Distance d=QP*/
+d: ev(sqrt(R.R), simp);
+d2: d^2;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(P={@P@}\) and \(Q={@Q@}\)</p>
+<p> Distance \(= {@d@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Salvatore Mercuri</p>
+<p id="description">This question requires the student to determine the distance between two points, P and Q , located in three-dimensional space R^3 using appropriate mathematical methods.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>d</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */
+/*Node 2: Failing to take the square root during calculation */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>d</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Failing to take the square root during calculation </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>d2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you have not taken the square root in your calculation.<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>160910695</deployedseed>
+    <deployedseed>1523912791</deployedseed>
+    <deployedseed>924829331</deployedseed>
+    <deployedseed>41015600</deployedseed>
+    <deployedseed>1872003799</deployedseed>
+    <deployedseed>1501800994</deployedseed>
+    <deployedseed>1355517012</deployedseed>
+    <deployedseed>216884406</deployedseed>
+    <deployedseed>1201711082</deployedseed>
+    <deployedseed>1022617430</deployedseed>
+    <deployedseed>219331623</deployedseed>
+    <deployedseed>1381447861</deployedseed>
+    <deployedseed>1852795569</deployedseed>
+    <deployedseed>1504074293</deployedseed>
+    <deployedseed>9937583</deployedseed>
+    <deployedseed>600133979</deployedseed>
+    <deployedseed>808716149</deployedseed>
+    <deployedseed>989519974</deployedseed>
+    <deployedseed>1217314340</deployedseed>
+    <deployedseed>27925963</deployedseed>
+    <deployedseed>273284622</deployedseed>
+    <deployedseed>183893233</deployedseed>
+    <deployedseed>1255794828</deployedseed>
+    <deployedseed>1400880435</deployedseed>
+    <deployedseed>2127646138</deployedseed>
+    <deployedseed>74872954</deployedseed>
+    <deployedseed>1608855122</deployedseed>
+    <deployedseed>1504826400</deployedseed>
+    <deployedseed>1374402303</deployedseed>
+    <deployedseed>1607705852</deployedseed>
+    <deployedseed>645090171</deployedseed>
+    <deployedseed>819512856</deployedseed>
+    <deployedseed>1330969069</deployedseed>
+    <deployedseed>1920607377</deployedseed>
+    <deployedseed>607527138</deployedseed>
+    <deployedseed>1701984980</deployedseed>
+    <deployedseed>1045540382</deployedseed>
+    <deployedseed>1561002447</deployedseed>
+    <deployedseed>2020146366</deployedseed>
+    <deployedseed>226732165</deployedseed>
+    <deployedseed>1960277931</deployedseed>
+    <deployedseed>1446476144</deployedseed>
+    <deployedseed>1457266064</deployedseed>
+    <deployedseed>1631231483</deployedseed>
+    <deployedseed>30062214</deployedseed>
+    <deployedseed>1515525379</deployedseed>
+    <deployedseed>1347230210</deployedseed>
+    <deployedseed>966511954</deployedseed>
+    <deployedseed>1961117492</deployedseed>
+    <deployedseed>850830685</deployedseed>
+    <deployedseed>1360070302</deployedseed>
+    <deployedseed>1534959339</deployedseed>
+    <deployedseed>985849951</deployedseed>
+    <deployedseed>2052687127</deployedseed>
+    <deployedseed>1565577103</deployedseed>
+    <deployedseed>1344312904</deployedseed>
+    <deployedseed>874532564</deployedseed>
+    <deployedseed>1162206882</deployedseed>
+    <deployedseed>1864253030</deployedseed>
+    <deployedseed>1015771430</deployedseed>
+    <deployedseed>252611520</deployedseed>
+    <deployedseed>148448724</deployedseed>
+    <deployedseed>2133384748</deployedseed>
+    <deployedseed>2080067266</deployedseed>
+    <deployedseed>646298993</deployedseed>
+    <deployedseed>757857639</deployedseed>
+    <deployedseed>377730068</deployedseed>
+    <deployedseed>945056795</deployedseed>
+    <deployedseed>730418496</deployedseed>
+    <deployedseed>1550023770</deployedseed>
+    <deployedseed>1611828316</deployedseed>
+    <deployedseed>533191158</deployedseed>
+    <deployedseed>45084778</deployedseed>
+    <deployedseed>1900879043</deployedseed>
+    <deployedseed>1009832268</deployedseed>
+    <deployedseed>2065281398</deployedseed>
+    <deployedseed>1698509088</deployedseed>
+    <deployedseed>181138861</deployedseed>
+    <deployedseed>1672285429</deployedseed>
+    <deployedseed>1348772720</deployedseed>
+    <deployedseed>680788318</deployedseed>
+    <deployedseed>260031762</deployedseed>
+    <deployedseed>412809866</deployedseed>
+    <deployedseed>1590921530</deployedseed>
+    <deployedseed>629905273</deployedseed>
+    <deployedseed>1808145558</deployedseed>
+    <deployedseed>447989408</deployedseed>
+    <deployedseed>604712810</deployedseed>
+    <deployedseed>509090240</deployedseed>
+    <deployedseed>492351450</deployedseed>
+    <deployedseed>479348440</deployedseed>
+    <deployedseed>953320344</deployedseed>
+    <deployedseed>1716373029</deployedseed>
+    <deployedseed>680177628</deployedseed>
+    <deployedseed>1657825107</deployedseed>
+    <deployedseed>672760287</deployedseed>
+    <deployedseed>676098199</deployedseed>
+    <deployedseed>1526869804</deployedseed>
+    <deployedseed>1357016723</deployedseed>
+    <deployedseed>922270308</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>d</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

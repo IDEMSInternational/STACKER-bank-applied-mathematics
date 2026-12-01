@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the limit as 𝑥 approaches 0 for the function 𝑓(𝑥)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[Given \(\displaystyle{f(x)={@f(x)@}}\)
+<ol type="a">
+<li> Find \(\displaystyle{\lim_{x\longrightarrow 0}f(x)}\) </li>
+<li> Use \({@n@}\)-digit rounding arithmetic to evaluate \(f({@x0@})\)</li>
+<li> The actual value is \(f({@x0@})= {@av@}\). Find the relative error for the values obtained in part (b)<br> (Express your answer to \({@ndp@}\) decimal places) </li>
+<ol><br>
+
+<b>ANSWERS</b><br>
+<table cellpadding="15" cellspacing="15">
+<tr>
+<td  valign="top">  (a) </td>
+<td align="right" valign="top">\(\displaystyle{\lim_{x\longrightarrow 0}f(x)}\) </td>
+<td align="left" valign="top">  \(=\) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</td>
+</tr>
+<tr>
+<td  valign="top">  (b) </td>
+<td align="right" valign="top"> \(f({@x0@})\) </td>
+<td align="left" valign="top"> \(\approx\) [[input:ans2]][[validation:ans2]][[feedback:prt2]]  </td>
+</tr>
+ <tr>
+<td  valign="top">  (c) </td>
+<td align="right" valign="top"> Relative Error </td> 
+<td align="left" valign="top"> \(=\)  [[input:ans3]][[validation:ans3]][[feedback:prt3]] </td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Given function */
+f(x):=(x*cos(x)-sin(x))/(x-sin(x))
+
+/* Initial guess */
+x0:decimalplaces(0.1+0.2*rand(1.0),2)
+av:decimalplaces(f(x0),rand([7,8,9]))
+
+/* Number of significant figures */
+n:rand([4,5,6])
+
+/* Limit value to compute */
+a:0
+
+/* Compute the limit as x --> a as teacher's answer in part (a) */
+ta1:limit(f(x),x,a)
+
+/* Compute the numerator 1 */
+num1:significantfigures(significantfigures(x0,n)*significantfigures(cos(x0),n),n)
+
+/* Compute the numerator 2 */
+num2:significantfigures(sin(x0),n)
+
+/* Compute the overall numerator */
+num:significantfigures(num1-num2,n)
+
+/* Compute the denominator */
+den:significantfigures(significantfigures(x0,n)-significantfigures(sin(x0),n),n)
+
+/* Compute the fracrion to n siginificant figures as teacher's answer  in part (b) */
+ta2:significantfigures(num/den,n)
+
+/* Compute the relative error to ndp decimal places as teacher's answer in part (c) */
+ndp:rand([4,5,6])
+ta3:decimalplaces(abs((av-ta2)/av),ndp)]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\({@x0,ndp@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p style="color:red">The limit gives the value \(\frac{0}{0}\), therefore LHopital Rule can be applied. Which gives \(\lim_{x\rightarrow a} \frac{h(x)}{g(x)}=\lim_{x\rightarrow a}\frac{h'(x)}{g'(x)}\).<br> This can be iterated as many times as the problem requires</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>NumSigFigs</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions>n</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.8</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p style="color:red">Every arithmetic operation result has to be rounded to \({@n@}\) signficant figures<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions>ndp</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.8</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p style="color:red">The relative error is computed as \(\displaystyle{\left|\frac{x-x^*}{x}\right|}\), where \(x\) is an exact value and \(x^*\) is an approximated value.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1970670738</deployedseed>
+    <deployedseed>977118760</deployedseed>
+    <deployedseed>1776723984</deployedseed>
+    <deployedseed>1792209819</deployedseed>
+    <deployedseed>961038334</deployedseed>
+    <deployedseed>227961019</deployedseed>
+    <deployedseed>81157948</deployedseed>
+    <deployedseed>969147272</deployedseed>
+    <deployedseed>1523208484</deployedseed>
+    <deployedseed>2062645303</deployedseed>
+    <deployedseed>1972238642</deployedseed>
+    <deployedseed>935685403</deployedseed>
+    <deployedseed>1095739832</deployedseed>
+    <deployedseed>1271683940</deployedseed>
+    <deployedseed>544826119</deployedseed>
+    <deployedseed>869198954</deployedseed>
+    <deployedseed>1379980994</deployedseed>
+    <deployedseed>387818592</deployedseed>
+    <deployedseed>1531939222</deployedseed>
+    <deployedseed>20336950</deployedseed>
+  </question>
+</quiz>

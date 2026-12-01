@@ -1,0 +1,9 @@
+GOAL: For the scalar field c x^b e^(a y z), find its gradient, the divergence of the gradient, and the curl of the gradient.
+DESCRIPTION: The student enters (a) the three components of ∇f in separate boxes, (b) div(grad f) as one expression, (c) the three components of curl(grad f), which are all 0.
+STRUCTURE: Three parts shown together. (a) is marked on its own; (b) and (c) are marked against the student's own gradient from (a) as well as against the true answer, so they follow through.
+RANDOMIZATION: `a` is one of −1, 0, 1, 2, 3; `b` is an integer 1 to 5; `c` an integer 1 to 10. With a = 0 the field depends on x only.
+ANSWER TESTS: (a) The list [ans1, ans2, ans3] must equal the gradient `ta1` (any equivalent form, all or nothing). (b) `ans4` gets the full mark if it equals the divergence of the student's own gradient, or failing that the true divergence `ta2` (the factorised Laplacian). (c) [ans5, ans6, ans7] gets the full mark if it equals the curl of the student's gradient, or failing that the true curl `ta3` = [0, 0, 0].
+FEEDBACK: (b) Matching the student's own gradient says "This is the correct divergence of your gradient vector"; matching only the true value says the gradient seems mistyped but "you still get some marks", though the score is the full 1. On a wrong (b) the feedback prints the student's answer and the divergence of their own gradient, which is the right answer whenever their gradient is right. (c) The same pattern. Penalty 0.1. The worked solution gives each component, the divergence, and states that the curl is 0i + 0j + 0k.
+KEYWORDS: partial derivatives; gradient; divergence; curl; Laplacian; the curl of a gradient vanishes, gradient, divergence, curl, Laplacian, scalar field, vector field, partial derivatives, vector calculus
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

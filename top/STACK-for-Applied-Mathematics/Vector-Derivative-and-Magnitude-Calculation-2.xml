@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Vector Derivative and Magnitude Calculation</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>
+  a) Find the derivative of the vector:
+</p>
+<p>
+  \[
+  \displaystyle F(t) = {@vec1[1]@} \mathbf{i} + ({@vec1[2]@}) \mathbf{j} {@vec1[3]@} \mathbf{k}
+  \]
+  <span style="font-size: 0.9375rem;">with respect to \(t\).</span>
+</p>
+<p>
+  \(  \displaystyle \frac{dF(t)}{dt} = \) [[input:ans1]] \(\mathbf{i} + \) [[input:ans2]] \(\mathbf{j} + \) [[input:ans3]]\(\mathbf{k}\).
+</p>
+<p>
+  [[validation:ans1]] [[validation:ans2]] [[validation:ans3]] [[feedback:prt1]]
+</p>
+<p>
+  b) Calculate the magnitude of \(F'(t)\), simplifying your answer as much as possible.
+</p>
+<p>
+  \(||F'(t)||= \)[[input:ans4]] [[validation:ans4]] [[feedback:prt2]]
+</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>a) To find the derivative of \(F(t)\),&nbsp;differentiate the components of \(F(t)\) with respect to \(t\).&nbsp;</p><p>So, \( \displaystyle \frac{dF(t)}{dt} = {@ta1[1]@} \mathbf{i} + {@ta1[2]@} \mathbf{j} + {@ta1[3]@} \mathbf{k}\).</p>
+<p>b) The magnitude of \(||F'(t)|| = \sqrt{F'(t).F'(t)}\)&nbsp;</p>
+<p>\(  \displaystyle ||F'(t)|| = \sqrt{({@ta1[1]@})^2+({@ta1[2]@})^2+({@ta1[3]@})^2} = {@ta2@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j,k);
+a: 1+rand(9); 
+b: 2+rand(9); 
+c: 1+rand(5);
+vec1: [exp(a*t),  sin(t)^b, -cos(c*t)];
+ta1: diff(vec1, t);
+ta2: sqrt(ta1.ta1);
+
+vec1_inc: [vec1[1],  vec1[2], -exp(c*t)];
+ta1_inc: diff(vec1_inc, t);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>a. \( \displaystyle \frac{dF(t)}{dt} = {@ta1[1]@} \mathbf{i} + {@ta1[2]@} \mathbf{j} + {@ta1[3]@} \mathbf{k}\).</p>
+<p>b. \(  \displaystyle ||F'(t)|| = \sqrt{({@ta1[1]@})^2+({@ta1[2]@})^2+({@ta1[3]@})^2} = {@ta2@}\).</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">NA</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question requires the student to find the derivative of a given vector function with respect to \(t\) and then calculate the magnitude of the resulting derivative, simplifying the answer.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>1</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1[1]</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta1[2]</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta1[3]</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>30</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>svec1: [ans1, ans2, ans3];</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>svec1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for incorrect answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>svec1</sans>
+        <tans>ta1_inc</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Almost! Notice that the \(\mathbf{k}\) component is constant: {@vec1[3]@}. If it was {@vec1_inc[3]@}, your answer of {@svec1[3]@} would have been correct.<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>svec1: [ans1, ans2, ans3];
+svec1_len: sqrt(svec1.svec1);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans4</sans>
+        <tans>svec1_len</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for unsimplified correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>svec1_len</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You can simplify further to {@svec1_len@}<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks for correct answer with wrong vector derivative</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Hmm, how did this happen? The magnitude is correct but the derivative vector is wrong. Did you type something wrong? Anyway, you still get half marks :)<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1608585543</deployedseed>
+    <deployedseed>1598232315</deployedseed>
+    <deployedseed>1899870610</deployedseed>
+    <deployedseed>490598032</deployedseed>
+    <deployedseed>1896379998</deployedseed>
+    <deployedseed>1033961344</deployedseed>
+    <deployedseed>1566581870</deployedseed>
+    <deployedseed>879611587</deployedseed>
+    <deployedseed>1459780152</deployedseed>
+    <deployedseed>1719341630</deployedseed>
+    <deployedseed>356172094</deployedseed>
+    <deployedseed>520411693</deployedseed>
+    <deployedseed>1963085197</deployedseed>
+    <deployedseed>1774501384</deployedseed>
+    <deployedseed>59074198</deployedseed>
+    <deployedseed>1279313861</deployedseed>
+    <deployedseed>1512973469</deployedseed>
+    <deployedseed>1651856101</deployedseed>
+    <deployedseed>873105838</deployedseed>
+    <deployedseed>486800082</deployedseed>
+    <deployedseed>621331799</deployedseed>
+    <deployedseed>401731578</deployedseed>
+    <deployedseed>898006275</deployedseed>
+    <deployedseed>1471301987</deployedseed>
+    <deployedseed>1683296895</deployedseed>
+    <deployedseed>2031127081</deployedseed>
+    <deployedseed>633161221</deployedseed>
+    <deployedseed>2099213989</deployedseed>
+    <deployedseed>1755423372</deployedseed>
+    <deployedseed>294251725</deployedseed>
+    <deployedseed>946004931</deployedseed>
+    <deployedseed>616941097</deployedseed>
+    <deployedseed>1721004106</deployedseed>
+    <deployedseed>899041760</deployedseed>
+    <deployedseed>1650695403</deployedseed>
+    <deployedseed>2031037458</deployedseed>
+    <deployedseed>1319482585</deployedseed>
+    <deployedseed>1290605705</deployedseed>
+    <deployedseed>389362207</deployedseed>
+    <deployedseed>1700682599</deployedseed>
+    <deployedseed>766680537</deployedseed>
+    <deployedseed>1792751183</deployedseed>
+    <deployedseed>139132614</deployedseed>
+    <deployedseed>664707976</deployedseed>
+    <deployedseed>326760549</deployedseed>
+    <deployedseed>2096121796</deployedseed>
+    <deployedseed>510522714</deployedseed>
+    <deployedseed>1816639140</deployedseed>
+    <deployedseed>795911636</deployedseed>
+    <deployedseed>1525193349</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1[1]</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1[2]</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta1[3]</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

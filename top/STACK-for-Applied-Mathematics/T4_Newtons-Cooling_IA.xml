@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>T4_Newtons Cooling_IA</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[A body cools from \({@theta11@}^0\) C to \({@theta12@}^0\) C in \({@time1@}\) min in air which is maintained at \({@thetaR1@}^0\) C. How long will it take this body to cool from \({@theta21@}^0\) C to \({@theta22@}^0\) C in air that is maintained at \({@thetaR2@}^0\) C?
+
+<i style="color:blue">Hint: Use k as a model constant, C as a constant of integration, \(\theta\) as temperature variable and \(t\) as time variable. To write \(\theta\) type theta and \(\frac{d\theta}{dt}\) type diff(theta,t).</i>
+<table>
+<tr>
+<td>The problem can be modelled with the DE </td><td>[[input:ans1]]</td>
+</tr>
+<tr>
+<td> whose solution is  </td><td>[[input:ans2]]</td>
+</tr>
+<tr>
+<td>the contants \(C\) and \(k\) are then  \(~~C=~~\)  </td><td>[[input:ans3]] \(~k=~\) [[input:ans4]]</td>
+</tr>
+<tr>
+<td> time to cool from \({@theta21@}^0\)C to  \({@theta22@}^0\)C  at \({@thetaR2@}^0\)C is </td><td> [[input:ans5]]</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td>[[validation:ans1]]</td><td>[[validation:ans2]]</td>
+</tr>
+<tr>
+<td>[[validation:ans3]]</td><td>[[validation:ans4]]</td>
+</tr>
+<tr>
+<td>[[validation:ans5]]</td><td>[[feedback:prt1]]</td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p style="color:green">The two curves are plotted below, the blue curve is the Cooling of the object at \({@thetaR1@}^0\) C and the red curve is the cooling curve for the object at  \({@thetaR2@}^0\) C</p>
+{@plot([rhs(psol1),rhs(psol2)],[t,0,250],[color,blue,red],[style,[lines,2]],grid2d)@}]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2018080600</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* problem data for environment 1 */
+thetaR1:rand(makelist(22+2*i,i,0,5))
+theta11:rand(makelist(50+2*i,i,0,5))
+theta12:theta11-rand(makelist(2*i,i,1,5))
+time1:rand(makelist(10+2*i,i,0,5))
+
+/* problem data for environment 2 */
+thetaR2:thetaR1+rand(makelist(10+4*i,i,0,5))
+theta21:theta11+rand(makelist(30+5*i,i,0,5))
+theta22:theta21-rand(makelist(2+2*i,i,0,9))
+
+/* the model */
+fac:k*(theta-theta_R)
+demodel:'diff(theta,t)=ev(fac,theta_R=thetaR1)
+
+/* general solution */
+solcurve:theta_R+C*exp(k*t)
+gs:theta=ev(solcurve,theta_R=thetaR1)
+
+/* constants */
+intcons1:theta11-thetaR1
+modelcons:log((theta12-thetaR1)/intcons1)/time1
+
+/* Solution for the 2 cases environment */
+psol1:theta=ev(solcurve,k=modelcons,C=intcons1,theta_R=thetaR2)
+psol2:theta=ev(solcurve,k=modelcons,C=theta21-thetaR2,theta_R=thetaR2)
+
+/* time to cool from theta21 to theta22 at room temp of thetaR2 C */
+tsol:log((theta22-thetaR2)/(theta21-thetaR2))/modelcons</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\({@[[thetaR1,theta11,theta12], [thetaR2,theta21,theta22],[intcons1,tsol]]@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>demodel</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>gs</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>intcons1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>modelcons</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>tsol</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>demodel</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.1500000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> Modelling </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">Modelling </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>gs</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.1500000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> DE solution </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">DE solution </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>intcons1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> Integration constant </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">Integration constant </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>modelcons</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue">model constant</i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> model constant </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>tsol</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> time solution </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">time solution  </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1595154856</deployedseed>
+    <deployedseed>1937032924</deployedseed>
+    <deployedseed>244415138</deployedseed>
+    <deployedseed>1053321612</deployedseed>
+    <deployedseed>1532138114</deployedseed>
+    <deployedseed>1064161130</deployedseed>
+    <deployedseed>712799526</deployedseed>
+    <deployedseed>849605467</deployedseed>
+    <deployedseed>432812025</deployedseed>
+    <deployedseed>966201516</deployedseed>
+    <deployedseed>1561046839</deployedseed>
+    <deployedseed>386253860</deployedseed>
+    <deployedseed>1073977838</deployedseed>
+    <deployedseed>1742624530</deployedseed>
+    <deployedseed>240192647</deployedseed>
+    <deployedseed>1016170616</deployedseed>
+    <deployedseed>764129081</deployedseed>
+    <deployedseed>99733698</deployedseed>
+    <deployedseed>741287688</deployedseed>
+    <deployedseed>1057044714</deployedseed>
+    <deployedseed>1171203233</deployedseed>
+    <deployedseed>1903662904</deployedseed>
+    <deployedseed>780609610</deployedseed>
+    <deployedseed>747561661</deployedseed>
+    <deployedseed>711581014</deployedseed>
+    <deployedseed>1021720603</deployedseed>
+    <deployedseed>1964220910</deployedseed>
+    <deployedseed>642536472</deployedseed>
+    <deployedseed>1320695140</deployedseed>
+    <deployedseed>1390333782</deployedseed>
+    <deployedseed>809603430</deployedseed>
+    <deployedseed>429603346</deployedseed>
+    <deployedseed>770309200</deployedseed>
+    <deployedseed>1432317969</deployedseed>
+    <deployedseed>995616442</deployedseed>
+    <deployedseed>489471775</deployedseed>
+    <deployedseed>247333070</deployedseed>
+    <deployedseed>600709080</deployedseed>
+    <deployedseed>21671744</deployedseed>
+    <deployedseed>1168231488</deployedseed>
+    <deployedseed>402616733</deployedseed>
+    <deployedseed>593326366</deployedseed>
+    <deployedseed>1355470047</deployedseed>
+    <deployedseed>1632348329</deployedseed>
+    <deployedseed>827525929</deployedseed>
+    <deployedseed>1684566487</deployedseed>
+    <deployedseed>2097182590</deployedseed>
+    <deployedseed>1377260406</deployedseed>
+    <deployedseed>1527499441</deployedseed>
+    <deployedseed>459573000</deployedseed>
+  </question>
+</quiz>

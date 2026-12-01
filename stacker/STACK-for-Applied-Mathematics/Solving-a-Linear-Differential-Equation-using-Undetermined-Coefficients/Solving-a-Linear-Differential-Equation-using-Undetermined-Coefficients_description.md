@@ -1,0 +1,9 @@
+GOAL: The student solves an initial value problem for a constant-coefficient ODE with distinct real roots and forcing c1 x^2 e^(ax) + c2 e^(bx) by undetermined coefficients.
+DESCRIPTION: Given y'' - (m1+m2) y' + m1 m2 y = c1 x^2 e^(ax) + c2 e^(bx), with y(0) = yic and y'(0) = yzp, the student enters the same chain as the double-root version: the homogeneous solution with C_1 and C_2; the UC set; the {function, coefficient} pairs; the general solution; the two condition equations; C_1 and C_2; and the unique solution. All boxes are algebraic.
+STRUCTURE: The trees are the same as in the double-root undetermined-coefficients question: `prt1` homogeneous solution; `prt2` UC set, 0.5 + 0.5; `prt3` coefficient pairs, 0.4 + 0.4, and the general solution 0.2; `prt4` conditions 0.3 + 0.3, constants 0.1 + 0.1, and the unique solution 0.2 only if all four are right.
+RANDOMIZATION: `m1` and `m2` are distinct integers from -4 to 4. `a` and `b` are distinct integers from -4 to 4, different from both roots, so there is no resonance. `c1` and `c2` are from 1 to 9. `yic` and `yzp` are small signed fractions.
+ANSWER TESTS: UC set {x^2 e^(ax), x e^(ax), e^(ax), e^(bx)}. Coefficients from matching powers of x: K1 = c1/p(a), K2 = K1(2(m1+m2) - 4a)/p(a), K3 = ((m1+m2) K2 - 2a K2 - 2 K1)/p(a) and K4 = c2/p(b), where p is the characteristic polynomial. These are correct. The general solution and the constants use SubstEquiv; the set entries use exact membership.
+FEEDBACK: Ticks and crosses. The penalty is 0.1. There is no worked solution.
+KEYWORDS: distinct real roots of the auxiliary equation; undetermined coefficients; UC sets for polynomial times exponential; general solution; initial conditions, undetermined coefficients, UC set, distinct roots, polynomial times exponential, initial value problem, second order linear ODE, particular integral
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

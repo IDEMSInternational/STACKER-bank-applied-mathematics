@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Approximating Roots Using the Method of False Position</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p> Given the function \(f(x)={@f@}\) and the points \(x_0={@lb@}\) and \(x_1={@ub@}\) enclosing the root. Use 5 iterations with the method of false position&nbsp; to&nbsp;approximate the root.&nbsp;<strong>Keep {@dp@} places of decimal for each iterate value.</strong><br><br></p>
+
+<table cellpadding="10" cellspacing="10" border="1">
+<tr align="center">
+<td> Iteration \(k\) </td> <td> Approximate value, \(x_k\)</td>
+</tr>
+
+<tr align="center">
+<td> \(1\) </td> <td> [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</td>
+</tr>
+
+<tr align="center">
+<td> \(2\) </td> <td> [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</td>
+</tr>
+
+<tr align="center">
+<td> \(3\) </td> <td> [[input:ans3]] [[validation:ans3]][[feedback:prt3]]</td>
+</tr>
+
+<tr align="center">
+<td> \(4\) </td> <td>[[input:ans4]] [[validation:ans4]][[feedback:prt4]]</td>
+</tr>
+
+<tr align="center">
+<td> \(5\) </td> <td> [[input:ans5]] [[validation:ans5]][[feedback:prt5]]</td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Number of decimal places */
+dp:rand([5,6,7,8])
+
+/* Number of iterations to be performed */
+N:5;
+
+/* The list of functions and interval which comply with the IVT */
+fdata:rand([[sqrt(x)-cos(x),0,1],[x-1/2^x,0,1],[%e^x-x^2+3*x-2,0,1],[3*x-%e^x,1,2],[(-cos(x))-x^3,-1,0],[%e^x-3*x^2,3,5],[x^2-6,2,3],[(-cos(x))-x^3,-1,0],[x^3-2*x^2-5,1,4],[x^3+3*x^2-1,-3,-2],[log(x-1)+cos(x-1),1.3,2],[(x-2)^2-log(x),1,2],[cos(2*x)+(2*sin(x))/3,0,2],[%e^(x/3)-3*x-2,-2,0],[cos(x)*cosh(x)+1,-5,-4],[log(x)+x/3-1,1,2],[x+tan((2*x)/5)+1,-2,0],[%e^-((2*x)/3)+log(x/2),1,2],[%e^-x-x^2,0,2],[%e^-x-x^2,0,2],[%e^(x/2)+x^2-5,1,2],[log(x)/2+sin(x/2)-1,5,20],[cos(x)-sin(x),0,1],[x*cos(x)-2*x^2+3*x-1,0.2,0.3],[x*cos(x)-2*x^2+3*x-1,1.2,1.3],[2*x*cos(2*x)-(x+1)^2,-3,-2],[2*x*cos(2*x)-(x+1)^2,-1,0],[%e^x-x^2+3*x-2,0,1],[3*x-%e^x,1,2],[(-2*sin(%pi*x))+x+1,0,0.5],[(-2*sin(%pi*x))+x+1,0.5,1]]);
+
+f:fdata[1];
+
+/* REGULAR FALSI METHOD */
+/* Initial interval to start the secant Method */
+lb:fdata[2];
+ub:fdata[3];
+ak:lb
+bk:ub
+
+/* Secant Method update rule */
+p:a-(b-a)/(ev(f,x=b)-ev(f,x=a))*ev(f,x=a)
+
+/* Main loop for Falsi Position Method */
+for i: 1 thru N do (pk:decimalplaces(ev(p,a=ak,b=bk),dp), if ev(f,x=pk)*ev(f,x=ak) < 0 then bk:pk else ak:pk, if is(i=1) then ta1:pk elseif is(i=2) then ta2:pk elseif is(i=3) then ta3:pk elseif is(i=4) then ta4:pk else ta5:pk)]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@[f,dp,lb,ub]@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>15.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sa1:if is(ans1=ta1) then 1 else 0</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sa1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>15.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p style="color:red">Something went wrong in iteration 1<br></p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>10.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sa1:if is(ans1=ta1) then 1 else 0
+sa2:if is(ans2=ta2) then 1 else 0
+sa3:if is(ans3=ta3) then 1 else 0</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sa3*sa2*sa1</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>5.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sa1:if is(ans1=ta1) then 1 else 0
+sa2:if is(ans2=ta2) then 1 else 0
+sa3:if is(ans3=ta3) then 1 else 0
+sa4:if is(ans4=ta4) then 1 else 0</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sa1*sa2*sa3*sa4</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>5.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sa1:if is(ans1=ta1) then 1 else 0
+sa2:if is(ans2=ta2) then 1 else 0
+sa3:if is(ans3=ta3) then 1 else 0
+sa4:if is(ans4=ta4) then 1 else 0
+sa5:if is(ans5=ta5) then 1 else 0</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>sa1*sa2*sa3*sa4*sa5</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1362676791</deployedseed>
+    <deployedseed>645199998</deployedseed>
+    <deployedseed>1979408480</deployedseed>
+    <deployedseed>1755789630</deployedseed>
+    <deployedseed>1840990166</deployedseed>
+    <deployedseed>1419416474</deployedseed>
+    <deployedseed>668634977</deployedseed>
+    <deployedseed>1254711686</deployedseed>
+    <deployedseed>2073079485</deployedseed>
+    <deployedseed>910374523</deployedseed>
+    <deployedseed>1737188964</deployedseed>
+    <deployedseed>1668077318</deployedseed>
+    <deployedseed>1208208968</deployedseed>
+    <deployedseed>1060069227</deployedseed>
+    <deployedseed>2051572936</deployedseed>
+    <deployedseed>1344861570</deployedseed>
+    <deployedseed>817436555</deployedseed>
+    <deployedseed>212273379</deployedseed>
+    <deployedseed>724917540</deployedseed>
+    <deployedseed>263989338</deployedseed>
+    <deployedseed>875849663</deployedseed>
+    <deployedseed>1011459022</deployedseed>
+    <deployedseed>1940413182</deployedseed>
+    <deployedseed>1056067455</deployedseed>
+    <deployedseed>1930743993</deployedseed>
+    <deployedseed>78058282</deployedseed>
+    <deployedseed>2089986899</deployedseed>
+    <deployedseed>1159201537</deployedseed>
+    <deployedseed>1005857133</deployedseed>
+    <deployedseed>1017115287</deployedseed>
+    <deployedseed>1192389720</deployedseed>
+    <deployedseed>620846779</deployedseed>
+    <deployedseed>387105796</deployedseed>
+    <deployedseed>978584686</deployedseed>
+    <deployedseed>331181490</deployedseed>
+    <deployedseed>1452783334</deployedseed>
+    <deployedseed>965761976</deployedseed>
+    <deployedseed>1662909209</deployedseed>
+    <deployedseed>340035664</deployedseed>
+    <deployedseed>2075396841</deployedseed>
+    <deployedseed>281657608</deployedseed>
+    <deployedseed>239816299</deployedseed>
+    <deployedseed>1718064924</deployedseed>
+    <deployedseed>587585077</deployedseed>
+    <deployedseed>1304019801</deployedseed>
+    <deployedseed>700367781</deployedseed>
+    <deployedseed>684879060</deployedseed>
+    <deployedseed>1181000517</deployedseed>
+    <deployedseed>84391858</deployedseed>
+    <deployedseed>1485898957</deployedseed>
+    <deployedseed>1860273782</deployedseed>
+    <deployedseed>1282769692</deployedseed>
+    <deployedseed>2121814915</deployedseed>
+    <deployedseed>1285938543</deployedseed>
+    <deployedseed>917320936</deployedseed>
+    <deployedseed>1766043083</deployedseed>
+    <deployedseed>802847478</deployedseed>
+    <deployedseed>401995279</deployedseed>
+    <deployedseed>1132752251</deployedseed>
+    <deployedseed>1283742591</deployedseed>
+    <deployedseed>811561180</deployedseed>
+    <deployedseed>1056435990</deployedseed>
+    <deployedseed>895791770</deployedseed>
+    <deployedseed>386899955</deployedseed>
+    <deployedseed>1782147198</deployedseed>
+    <deployedseed>157615920</deployedseed>
+    <deployedseed>1025118756</deployedseed>
+    <deployedseed>81078874</deployedseed>
+    <deployedseed>180473923</deployedseed>
+    <deployedseed>1452807880</deployedseed>
+    <deployedseed>205537379</deployedseed>
+    <deployedseed>80668429</deployedseed>
+    <deployedseed>294993921</deployedseed>
+    <deployedseed>410299737</deployedseed>
+    <deployedseed>736971811</deployedseed>
+    <deployedseed>2006632715</deployedseed>
+    <deployedseed>949379807</deployedseed>
+    <deployedseed>570211062</deployedseed>
+    <deployedseed>2055607558</deployedseed>
+    <deployedseed>1860712749</deployedseed>
+    <deployedseed>944019823</deployedseed>
+    <deployedseed>780800711</deployedseed>
+    <deployedseed>896785554</deployedseed>
+    <deployedseed>245095499</deployedseed>
+    <deployedseed>1977761558</deployedseed>
+    <deployedseed>509751674</deployedseed>
+    <deployedseed>2131325689</deployedseed>
+    <deployedseed>2024734370</deployedseed>
+    <deployedseed>641622953</deployedseed>
+    <deployedseed>132690283</deployedseed>
+    <deployedseed>1482060100</deployedseed>
+    <deployedseed>1796954223</deployedseed>
+    <deployedseed>814080148</deployedseed>
+    <deployedseed>1647129217</deployedseed>
+    <deployedseed>1724482869</deployedseed>
+    <deployedseed>1243353999</deployedseed>
+    <tags>
+      <tag><text>nonlineq_IVP</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

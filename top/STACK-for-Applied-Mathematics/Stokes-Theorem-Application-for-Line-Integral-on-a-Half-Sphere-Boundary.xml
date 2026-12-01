@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Stokes' Theorem Application for Line Integral on a Half Sphere Boundary</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Use Stokes theorem to evaluate the line integral \(\oint_{C}\mathbf{F}.d\mathbf{R}\) where \[\mathbf{F}=({@x1@})\;\mathbf{i}+({@y1@})\;\mathbf{j}+{@z1@}\;\mathbf{k},\]&nbsp; where \(S\) is the surface of the upper half of the sphere \({@sp@}={@rad@}\)&nbsp;&nbsp;and \(C\) is the boundary.</p><p><br></p><p> <b>Hint: Use the projection on the xy-axis</b></p><p style="">&nbsp;\(\iint_{S}(\nabla\times\mathbf{F}).\mathbf{n}dS= \iint\)[[input:ans1]]\(dxdy\)=&nbsp;[[input:ans2]]</p><p style="">[[validation:ans1]][[feedback:prt1]]</p><p style="">[[validation:ans2]][[feedback:prt2]]</p><br>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p></p><p><span style="font-size: 0.9375rem;"></span></p><p></p><p></p><p>Recall Stoke's theorem</p><p>\[\oint_{C}\mathbf{F}.d\mathbf{R}=\iint_{S}(\nabla\times\mathbf{F}).\mathbf{n}dS.\]</p><p>First we have </p><p>\[ \displaystyle\nabla\times\mathbf{F}=({@curl_F[1]@})\mathbf{i}+({@curl_F[2]@})\mathbf{j}+({@curl_F[3]@})\mathbf{k}\]</p><p>Since we are using the projection onto the xy-axis, \(\mathbf{n}=\mathbf{k}\), \(z=0\) and our integral becomes</p><p> \(\displaystyle\iint_{S}( \nabla\times\mathbf{F}).\mathbf{n}= \int_{{@d@}}^{{@d@}}\int_{-{@ylim@}}^{{@ylim@}}({@intg1@})dydx\)</p> <p>By evaluating integral with respect to \(dy, \displaystyle\int_{-{@ylim@}}^{{@ylim@}}({@intg1@})dy ={@Sint1@}\) </p>
+<p>By evaluating integral with respect to \(dx,  \displaystyle\int_{{@d@}}^{{@d@}}({@Sint1@})dx={@Sint2@}\) </p>
+<p>Therefore,</p>
+<p> \(\displaystyle\int_{{@d@}}^{{@d@}}\int_{-{@ylim@}}^{{@ylim@}}({@intg1@})dydx={@Sint2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j,k);
+b: rand([-2,-1,0,1,2,3,4]);
+a: 1+rand(5);
+c:  rand(6);
+d: 1+rand(4);
+ba: 1+rand(2);
+aa: rand(3);
+pt: 1+rand(4);
+x1: (a*x-y*z);
+y1: (b*y^ba*z^aa-a*x*y^ba);
+z1: c*y^c*z^d;
+sp: x^2+y^2+z^2;
+rad: d^2;
+F: [x1, y1, z1];
+x2: diff(z1,y)-diff(y1,z);
+y2: diff(x1,z)-diff(z1,x);
+z2: diff(y1,x)-diff(x1,y);
+curl_F: [x2, y2, z2];
+
+norm: [0,0,1];
+intg1: at(curl_F.norm, z=0);
+ta1: intg1;
+ylim: sqrt(d^2-x^2);
+Sint1: integrate(intg1,y,-ylim, ylim);
+Sint2: integrate(Sint1, x,-d,d);
+ta2: Sint2;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Verification of Stokes theorem for  \(\mathbf{F}={@x1@}\;\mathbf{i}+({@y1@})\;\mathbf{j}+{@z1@}\;\mathbf{k},\)  where \(S\) is the surface of the cube bounded by \(x=0,\;x={@pt@},\;y=0, y={@pt@},\;z=0\;z={@pt@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question requires the student to apply Stokes' theorem to calculate the line integral \(\oint_{C}\mathbf{F}.d\mathbf{R}\) over the boundary \(C\) of the upper half of a sphere using the vector field \(\mathbf{F}\), with additional hints provided.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check your calculation for CurlF!!</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check the limits of your integration and review your calculations.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>956981941</deployedseed>
+    <deployedseed>216817267</deployedseed>
+    <deployedseed>1374807752</deployedseed>
+    <deployedseed>1033384818</deployedseed>
+    <deployedseed>1151438853</deployedseed>
+    <deployedseed>1646733962</deployedseed>
+    <deployedseed>1468498400</deployedseed>
+    <deployedseed>2047341903</deployedseed>
+    <deployedseed>2009962107</deployedseed>
+    <deployedseed>1692520752</deployedseed>
+    <deployedseed>616326020</deployedseed>
+    <deployedseed>363266178</deployedseed>
+    <deployedseed>553882654</deployedseed>
+    <deployedseed>1569090070</deployedseed>
+    <deployedseed>715317911</deployedseed>
+    <deployedseed>1621891701</deployedseed>
+    <deployedseed>1161774674</deployedseed>
+    <deployedseed>807023956</deployedseed>
+    <deployedseed>1529999038</deployedseed>
+    <deployedseed>127646068</deployedseed>
+    <deployedseed>1962423482</deployedseed>
+    <deployedseed>1568816464</deployedseed>
+    <deployedseed>210412262</deployedseed>
+    <deployedseed>1921707922</deployedseed>
+    <deployedseed>773493710</deployedseed>
+    <deployedseed>1919696422</deployedseed>
+    <deployedseed>1094661531</deployedseed>
+    <deployedseed>1148145712</deployedseed>
+    <deployedseed>885000719</deployedseed>
+    <deployedseed>1717886688</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

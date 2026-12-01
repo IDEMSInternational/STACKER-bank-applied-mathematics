@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Find delta_power_n_of_u0</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br> What is the relation between operators \(\Delta \) and \(E\) (<i style="color:blue">\(\Delta \) is typed as Delta</i> )?  [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
+<br>
+<p>Give an estimate of the population in a city for the year from the following data given in the table</p>
+<div>
+<style>
+    table {
+        width: 500px;
+        border-collapse: collapse;
+        margin: 0 auto;
+    }
+
+    table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="20" border="1">
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>Year </td>
+                <td>\( {@x_0@} \)</td>
+                <td>{@x_1@}</td>
+                <td>\( {@x_2@} \)</td>
+                <td>{@x_3@}</td>
+                <td>\( {@x_4@} \)</td>
+                <td>\( {@x_5@} \)</td>
+            </tr>
+            <tr>
+                <td>Population (in million)</td>
+                <td>\( {@y_0@} \)</td>
+                <td>{@y_1@}</td>
+                <td>\( {@y_2@} \)</td>
+                <td>{@y_3@}</td>
+                <td>\( {@y_4@} \)</td>
+                <td>\( {@y_5@} \)</td>
+            </tr>
+        </tbody>
+    </table>
+</div></p>
+<br> What is the value of \(a\) ? [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p> Relation between operators \(\Delta \) and \(E\): \({@ta1@}
+ \) </p>
+<p>Give an estimate of the population in a city for the year from the following data given in the table</p>
+<div>
+<style>
+    table {
+        width: 500px;
+        border-collapse: collapse;
+        margin: 0 auto;
+    }
+
+    table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="20" border="1">
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>Year </td>
+                <td>\( {@x_0@} \)</td>
+                <td>{@x_1@}</td>
+                <td>\( {@x_2@} \)</td>
+                <td>{@x_3@}</td>
+                <td>\( {@x_4@} \)</td>
+                <td>\( {@x_5@} \)</td>
+            </tr>
+            <tr>
+                <td>Population (in million)</td>
+                <td>\( {@y_0@} \)</td>
+                <td>{@y_1@}</td>
+                <td>\( {@y_2@} \)</td>
+                <td>{@y_3@}</td>
+                <td>\( {@y_4@} \)</td>
+                <td>\( {@y_5@} \)</td>
+            </tr>
+        </tbody>
+    </table>
+</div></p>
+
+<p> Find the value of \(a\). </p>
+<p> Let \(\displaystyle u_{0}= {@y_0@} , u_{1}={@y_1@}, u_{2}={@y_2@}, u_{3}={@y_3@}, u_{4}={@y_4@}, u_{5}={@y_5@} \).</p>
+<p>Five values are given, so \(\displaystyle \Delta^{5} u_{0}=0 \).</p>
+<p>Since \( \Delta = E - 1 \), then \( \Delta^{5} u_{0} = (E - 1) u_{0}\). So</p>
+<p>\( \begin{align}
+\displaystyle  (E - 1) u_{0} & =( E^{5} - 5C1 E^{4} (1)+5 C2 E^{3} (1)^{2}-5C3 E^{2} (1)^{3}+5C4 E (1)^{4} -5C5E^{0} (1)^{5}) u_{0} \\
+& = ({@expand((E-1)^5)@})u_{0}\\
+& = u_{5}-5u_{4}+10u_{3}-10u_{2}+5u_{1} - u_{0} \\
+& = {@y_5@} - 5({@y_4@})+10({@y_3@})-10({@y_2@})+5({@y_1@})-{@y_0@} \\
+& = {@sol1@}\\
+\end{align}\)</p>
+<p>Since \(\displaystyle \Delta^{5} u_{0}=0 \), then \({@sol1=0@} \). Thus \( \displaystyle  {@sol2[1]@} \).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining variables of the table*/
+x_0: 1941;
+x_1: 1951;
+x_2: 1961;
+x_3: 1971;
+x_4: 1981;
+x_5: 1991;
+coef: rand(45)-rand_with_step(8,34,4);
+val: rand(3);
+y_0: if val=0 then a else 363+coef;
+y_1: 391+coef;
+y_2: 421+coef;
+y_3: if val=1 then a else 445+coef;
+y_4: 467+coef;
+y_5: if val=2 then a else 501+coef;
+
+
+
+/*Worked solution*/
+sol1: y_5- 5*y_4+10*y_3-10*y_2+5*y_1-y_0;
+sol2: solve(sol1=0,a);
+
+ta1: E=1+Delta;
+ta2: rhs(sol2[1]);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> Relation between operators \(\Delta \) and \(E\): \({@ta1@} \) </p>
+<p> Value of a: \({@ta2@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Wastalas</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey</p>
+<p id="reviewer">[Reviewer 2 Name]</p>
+<p id="description">Finding the relationship between operators Δ and 𝐸 i.e (𝐸=Δ+1)  and finding the unkown estimate of the population in a city for the year from the data given in the table.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct answer in dp where applicable</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>]</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>99785440</deployedseed>
+    <deployedseed>1398407080</deployedseed>
+    <deployedseed>1789715</deployedseed>
+    <deployedseed>456033207</deployedseed>
+    <deployedseed>650784460</deployedseed>
+    <deployedseed>846170268</deployedseed>
+    <deployedseed>648845422</deployedseed>
+    <deployedseed>1829947872</deployedseed>
+    <deployedseed>1224804921</deployedseed>
+    <deployedseed>277261764</deployedseed>
+    <deployedseed>1718670015</deployedseed>
+    <deployedseed>1692648935</deployedseed>
+    <deployedseed>52276749</deployedseed>
+    <deployedseed>882367756</deployedseed>
+    <deployedseed>230258953</deployedseed>
+    <deployedseed>997241469</deployedseed>
+    <deployedseed>2075367300</deployedseed>
+    <deployedseed>2143711548</deployedseed>
+    <deployedseed>155058250</deployedseed>
+    <deployedseed>1132996639</deployedseed>
+    <deployedseed>1309916709</deployedseed>
+    <deployedseed>1498832792</deployedseed>
+    <deployedseed>1110223713</deployedseed>
+    <deployedseed>2080726855</deployedseed>
+    <deployedseed>1439888133</deployedseed>
+    <deployedseed>1953235620</deployedseed>
+    <deployedseed>1954246824</deployedseed>
+    <deployedseed>750176138</deployedseed>
+    <deployedseed>185183715</deployedseed>
+    <deployedseed>1857058600</deployedseed>
+    <deployedseed>775081684</deployedseed>
+    <deployedseed>1406386852</deployedseed>
+    <deployedseed>920662526</deployedseed>
+    <deployedseed>1269453005</deployedseed>
+    <deployedseed>1762341714</deployedseed>
+    <deployedseed>1262044339</deployedseed>
+    <deployedseed>76718390</deployedseed>
+    <deployedseed>85139154</deployedseed>
+    <deployedseed>1398303426</deployedseed>
+    <deployedseed>1174449818</deployedseed>
+    <deployedseed>585834158</deployedseed>
+    <deployedseed>1726850371</deployedseed>
+    <deployedseed>1724314830</deployedseed>
+    <deployedseed>994511304</deployedseed>
+    <deployedseed>1695179494</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

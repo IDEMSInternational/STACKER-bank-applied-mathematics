@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Describing Surfaces: Analyzing Mathematical Expressions _Q3</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br>Describe the following surface</p>
+<br> \( {@expr4@} \) [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<br><h3>Worked solution</h3>
+<br> \({@expr4@}\)
+<br> Completing square yields to
+<br> \( {@expr4_equ@} \)
+<br> This is an ellipsoid centred at \( ({@x0@}, {@y0@}, {@z0@}) \)]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Defining equation 4*/
+x0: rand_with_step(-5,5,1);
+y0: rand_with_step(-5,5,1);
+z0: rand_with_step(-5,5,1);
+b4: 1/(rand(3)+1);
+expr4: expand(denom(b4^2)*((b4^2)*(x-x0)^2+(y-y0)^2+(b4^2)*(z-z0)^2-(b4^2)))=0;
+expr4_equ: (x-x0)^2+((y-y0)^2/(b4^2))+(z-z0)^2=1;
+ta4: random_permutation([["Elliptic cone", false],["Elliptic paraboloid", false],["Parabola", false], ["Ellipsoid", true]]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br> \( {@expr4@}:  {@mcq_correct(ta4)[1]@}\)]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo<p>
+<p id="concept"></p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Salvatore Mercuri</p>
+<p id="description">This question asks the student to describe two surfaces given by mathematical expressions. The student needs to analyze the equations and provide a description of the surfaces, which could involve identifying the shape, characteristics, and properties of each surface. The question aims to test the student's understanding of surface representations in mathematics.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans4</name>
+      <type>dropdown</type>
+      <tans>ta4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>mcq_correct(ta4)[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1657737276</deployedseed>
+    <deployedseed>99893940</deployedseed>
+    <deployedseed>1112513658</deployedseed>
+    <deployedseed>542966675</deployedseed>
+    <deployedseed>1073430989</deployedseed>
+    <deployedseed>646455139</deployedseed>
+    <deployedseed>1712977274</deployedseed>
+    <deployedseed>954777112</deployedseed>
+    <deployedseed>821007164</deployedseed>
+    <deployedseed>785665467</deployedseed>
+    <deployedseed>1242188009</deployedseed>
+    <deployedseed>1326252904</deployedseed>
+    <deployedseed>224667415</deployedseed>
+    <deployedseed>44552677</deployedseed>
+    <deployedseed>799369828</deployedseed>
+    <deployedseed>618300113</deployedseed>
+    <deployedseed>315707185</deployedseed>
+    <deployedseed>874805844</deployedseed>
+    <deployedseed>553086508</deployedseed>
+    <deployedseed>14429131</deployedseed>
+    <deployedseed>1060804009</deployedseed>
+    <deployedseed>1105276071</deployedseed>
+    <deployedseed>629214448</deployedseed>
+    <deployedseed>698747465</deployedseed>
+    <deployedseed>982030122</deployedseed>
+    <deployedseed>698526590</deployedseed>
+    <deployedseed>2088358125</deployedseed>
+    <deployedseed>1132545536</deployedseed>
+    <deployedseed>21764618</deployedseed>
+    <deployedseed>290387383</deployedseed>
+    <deployedseed>827387387</deployedseed>
+    <deployedseed>696766862</deployedseed>
+    <deployedseed>1724278254</deployedseed>
+    <deployedseed>1963722822</deployedseed>
+    <deployedseed>866918269</deployedseed>
+    <deployedseed>601786019</deployedseed>
+    <deployedseed>249603114</deployedseed>
+    <deployedseed>1091978801</deployedseed>
+    <deployedseed>743900520</deployedseed>
+    <deployedseed>791180849</deployedseed>
+    <deployedseed>578803871</deployedseed>
+    <deployedseed>403155285</deployedseed>
+    <deployedseed>897041911</deployedseed>
+    <deployedseed>1055112880</deployedseed>
+    <deployedseed>1882179265</deployedseed>
+    <deployedseed>1753587059</deployedseed>
+    <deployedseed>1065116315</deployedseed>
+    <deployedseed>66153848</deployedseed>
+    <deployedseed>1096983688</deployedseed>
+    <deployedseed>1613148888</deployedseed>
+    <deployedseed>239306665</deployedseed>
+    <deployedseed>1868005713</deployedseed>
+    <deployedseed>1120092164</deployedseed>
+    <deployedseed>747484256</deployedseed>
+    <deployedseed>1180428788</deployedseed>
+    <deployedseed>227773954</deployedseed>
+    <deployedseed>2107759</deployedseed>
+    <deployedseed>615016547</deployedseed>
+    <deployedseed>2003487178</deployedseed>
+    <deployedseed>1514014119</deployedseed>
+    <deployedseed>1184341057</deployedseed>
+    <deployedseed>638892601</deployedseed>
+    <deployedseed>1821083154</deployedseed>
+    <deployedseed>1584663075</deployedseed>
+    <deployedseed>1878869794</deployedseed>
+    <deployedseed>695829433</deployedseed>
+    <deployedseed>1629420671</deployedseed>
+    <deployedseed>1835301711</deployedseed>
+    <deployedseed>1164007056</deployedseed>
+    <deployedseed>217537473</deployedseed>
+    <deployedseed>2048748718</deployedseed>
+    <deployedseed>1350386314</deployedseed>
+    <deployedseed>1511297433</deployedseed>
+    <deployedseed>134506836</deployedseed>
+    <deployedseed>1225528924</deployedseed>
+    <deployedseed>342523147</deployedseed>
+    <deployedseed>1563085061</deployedseed>
+    <deployedseed>469520079</deployedseed>
+    <deployedseed>1170513642</deployedseed>
+    <deployedseed>1400418754</deployedseed>
+    <deployedseed>2023703682</deployedseed>
+    <deployedseed>1601095734</deployedseed>
+    <deployedseed>1908492232</deployedseed>
+    <deployedseed>813423659</deployedseed>
+    <deployedseed>1612899758</deployedseed>
+    <deployedseed>1791149508</deployedseed>
+    <deployedseed>407673752</deployedseed>
+    <deployedseed>1242696794</deployedseed>
+    <deployedseed>477444207</deployedseed>
+    <deployedseed>1214381307</deployedseed>
+    <deployedseed>1929485390</deployedseed>
+    <deployedseed>762970056</deployedseed>
+    <deployedseed>1284607468</deployedseed>
+    <deployedseed>1185503866</deployedseed>
+    <deployedseed>1928845266</deployedseed>
+    <deployedseed>1078346958</deployedseed>
+    <deployedseed>845010983</deployedseed>
+    <deployedseed>1459122353</deployedseed>
+    <deployedseed>1358765722</deployedseed>
+    <deployedseed>1596081836</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans4</name>
+        <value>first(mcq_correct(ta4))</value>
+      </testinput>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

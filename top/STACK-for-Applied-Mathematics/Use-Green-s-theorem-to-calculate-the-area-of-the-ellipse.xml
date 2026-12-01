@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Use Green's theorem to calculate the area of the ellipse</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Use Green's theorem to calculate the area of the ellipse \(x={@N@}\) and \(y={@M@}\).</p><p>\(\textbf{Area} =&nbsp; \) [[input:ans1]][[validation:ans1]]</p><p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><h3>Worked Solution</h3></p>
+<p>Using Greens Theorem, the formula for calculating area is&nbsp; \[\textbf{Area}=\frac{1}{2}\int_{C}x\;dy-y\;dx\] where \(C\) is the boundary of the ellipse.&nbsp; In our case \(x={@N@}\) and so \(dx={@difx@}\;dt\) while \(y={@M@}\) and so \(dy={@dify@}\;dt\). </p><p>Puting everything together we have&nbsp;</p><p>\[\textbf{Area}=&nbsp;\frac{1}{2}\int_{0}^{2\pi}({@integrand@})\;dt={@int@}\]</p><p></p><p></p><p></p><p></p><p></p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j,k);
+a: 3+rand(5);
+b: 1+ rand(6)
+c: 1+rand(3);
+d: c/4;
+M: b*sin(t);
+N: a*cos(t);
+difx: diff(N, t);
+dify: diff(M, t);
+integrand: -M*difx+N*dify;
+int: 1/2*integrate(integrand, t, 0, 2*%pi);
+ta: int;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>Calculations for the area of the ellipse \(x={@N@}\) and \(y={@M@}\) using Green's theorem is {@int@}.</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">NA</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">This Question requires the student to apply Green's theorem to find the area of an ellipse given its parameterized form.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check the formula for Green's theorem.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>639113151</deployedseed>
+    <deployedseed>1931424074</deployedseed>
+    <deployedseed>26503704</deployedseed>
+    <deployedseed>596293447</deployedseed>
+    <deployedseed>1906138790</deployedseed>
+    <deployedseed>724861255</deployedseed>
+    <deployedseed>968980998</deployedseed>
+    <deployedseed>643961411</deployedseed>
+    <deployedseed>1979650207</deployedseed>
+    <deployedseed>809832692</deployedseed>
+    <deployedseed>483088158</deployedseed>
+    <deployedseed>1494999855</deployedseed>
+    <deployedseed>1382674199</deployedseed>
+    <deployedseed>162100497</deployedseed>
+    <deployedseed>1214353660</deployedseed>
+    <deployedseed>691275168</deployedseed>
+    <deployedseed>282826626</deployedseed>
+    <deployedseed>1105819818</deployedseed>
+    <deployedseed>1646275111</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

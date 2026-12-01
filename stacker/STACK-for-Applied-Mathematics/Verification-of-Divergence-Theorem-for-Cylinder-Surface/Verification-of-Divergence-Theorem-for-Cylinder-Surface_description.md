@@ -1,0 +1,9 @@
+GOAL: The student checks the divergence theorem on a closed cylinder by computing the volume integral of div F and the flux through the base, the top and the curved side.
+DESCRIPTION: F = a x^l i + b y^2 j + c z^l k is given, with S the closed cylinder x^2 + y^2 = d^2, 0 ≤ z ≤ h. The student types the integrand div F of the triple integral and its value. Then, for the base z = 0, the top z = h and the curved side (integrand in x, y, z), F·n and the value of each surface integral. Finally, the total flux. Nine algebraic boxes, no decimals.
+STRUCTURE: Everything is on one page, with five trees. `prt1` marks the volume integrand and value, `prt2` the base, `prt3` the top, `prt4` the side, and `prt5` the total. `prt5` accepts the sum of the student's three surface values as follow-through.
+RANDOMIZATION: `a` is from 3 to 7, `b` from -1 to 4, `c` from 1 to 6, `l` from 1 to 3, `d` (the radius) from 1 to 8, and the height `zlim` from 1 to 4. `k` is drawn but never used.
+ANSWER TESTS: Every box uses AlgEquiv: div F, the triple integral, F·n on each face, each flux, and the total. `prt5` accepts either the true total or the student's own sum.
+FEEDBACK: A wrong divergence gets "Check the divergence". Wrong top or side integrands get a hint about the normal. A wrong total gets a hint about adding the three surfaces. The worked solution states the theorem, evaluates the triple integral step by step, then each face, using cos/sin for the side, and adds them. Penalty 0.1.
+KEYWORDS: divergence, triple integrals over a cylinder, outward unit normals, flux surface integrals, parametrising a cylinder with cos and sin, divergence theorem, divergence theorem, Gauss theorem, flux, surface integral, cylinder, triple integral, unit normal, verification
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

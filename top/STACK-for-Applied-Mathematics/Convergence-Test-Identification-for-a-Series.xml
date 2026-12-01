@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Convergence Test Identification for a Series</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[Determine which convergence test(s) is/are required to test the convergence of the following series?
+
+<table border="1" cellpadding="10", cellspacing="10">
+<tr>
+<td>1</td><td> \(\displaystyle {@mc[1][1]@}\)</td><td>[[input:ans1]]</td><td>[[feedback:prt1]]</td>
+</tr>
+
+<tr>
+<td>2</td><td> \(\displaystyle {@mc[2][1]@}\)</td><td>[[input:ans2]]</td><td>[[feedback:prt2]]</td>
+</tr>
+
+<tr>
+<td>3</td><td> \(\displaystyle {@mc[3][1]@}\)</td><td>[[input:ans3]]</td><td>[[feedback:prt3]]</td>
+</tr>
+</table>
+
+ [[validation:ans1]] [[validation:ans2]][[validation:ans3]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[aa:2+rand(10);
+bb:rand_with_prohib(-8,8,[0]);
+cc:2+rand(10);
+dd:rand_with_prohib(-8,8,[0]);
+
+simp:false;
+
+ansposs:[[1,false,"Divergence test"], [2,false,"Integral test"], [3,false,"Root test"], [4,false,"Alternating Series test"], [5,false,"Comparison test"], [6,false,"p-series test"], [7,false, "Geometric series"], [8,false,"Telescopic series test"],  [9,false,"Absolute Convergence test"]];
+
+/* series 1*/
+ser1:'sum((aa*n+bb)/(cc*n+dd),n,1,inf);
+mca1:copy(ansposs);
+mca1[1][2]:true;
+
+/* series 2*/
+ser2:'sum(aa/(aa+cc)^n-1/(n*(n+1)),n,1,inf);
+mca2:copy(ansposs);
+mca2[7][2]:true;
+mca2[8][2]:true;
+
+/* series 3*/
+ser3:'sum((aa/n)^(cc/2),n,1,inf);
+mca3:copy(ansposs);
+mca3[6][2]:true;
+
+/* series 4*/
+ser4:'sum(aa/(n*sqrt(log(n))),n,3,inf);
+mca4:copy(ansposs);
+mca4[2][2]:true;
+
+/* series 5*/
+ser5:'sum(log(n)/n^aa,n,3,inf);
+mca5:copy(ansposs);
+mca5[5][2]:true;
+
+/* series 6*/
+ser6:'sum(sqrt(n^3+aa)/(n^4+bb*n^2+cc),n,1,inf);
+mca6:copy(ansposs);
+mca6[5][2]:true;
+mca6[6][2]:true;
+
+/* series 7*/
+ser7:'sum((-1)^n*sqrt(n)/(aa*n^2+bb),n,1,inf);
+mca7:copy(ansposs);
+mca7[4][2]:true;
+
+
+/* series 8*/
+ser8:'sum(n/aa^n,n,1,inf);
+mca8:copy(ansposs);
+mca8[3][2]:true;
+
+/* series 9*/
+ser9:'sum(rand([sin(n),cos(n)])/sqrt(n^3+bb),n,1,inf);
+mca9:copy(ansposs);
+mca9[9][2]:true;
+
+mc:[[ser1,mca1],[ser2,mca2],[ser3,mca3],[ser4,mca4], [ser5,mca5], [ser6,mca6], [ser7,mca7], [ser8,mca8], [ser9,mca9]];
+
+/* choose 3 series */
+prob:[0,0,0];
+prob[1]:ev(1+rand(9),simp);
+prob[2]:rand_with_prohib(1,9,[prob[1]]);
+prob[3]:rand_with_prohib(1,9,[prob[1],prob[2]]);
+mc:[mc[prob[1]],mc[prob[2]],mc[prob[3]]];
+mc[1][2]:random_permutation(mc[1][2]);
+mc[2][2]:random_permutation(mc[2][2]);
+mc[3][2]:random_permutation(mc[3][2]);]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\[{@[mc[1][1],mc[2][1],mc[3][1]]@}\]</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>(</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>checkbox</type>
+      <tans>mc[1][2]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>checkbox</type>
+      <tans>mc[2][2]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>checkbox</type>
+      <tans>mc[3][2]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mcq_correct(mc[1][2])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mcq_correct(mc[2][2])</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>mcq_correct(mc[3][2])</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1893032863</deployedseed>
+    <deployedseed>1374466421</deployedseed>
+    <deployedseed>1898167612</deployedseed>
+    <deployedseed>817305361</deployedseed>
+    <deployedseed>2057036682</deployedseed>
+    <deployedseed>1320251900</deployedseed>
+    <deployedseed>1145109086</deployedseed>
+    <deployedseed>1628309968</deployedseed>
+    <deployedseed>391550038</deployedseed>
+    <deployedseed>1528326723</deployedseed>
+    <deployedseed>97102097</deployedseed>
+    <deployedseed>77732950</deployedseed>
+    <deployedseed>242544002</deployedseed>
+    <deployedseed>388053627</deployedseed>
+    <deployedseed>962561584</deployedseed>
+    <deployedseed>389831962</deployedseed>
+    <deployedseed>761428743</deployedseed>
+    <deployedseed>1556562223</deployedseed>
+    <deployedseed>265702638</deployedseed>
+    <deployedseed>433945626</deployedseed>
+    <deployedseed>149008553</deployedseed>
+    <deployedseed>1910065607</deployedseed>
+    <deployedseed>672304963</deployedseed>
+    <deployedseed>1354513584</deployedseed>
+    <deployedseed>2090246336</deployedseed>
+    <deployedseed>1565762481</deployedseed>
+    <deployedseed>1360770541</deployedseed>
+    <deployedseed>219768587</deployedseed>
+    <deployedseed>1346578891</deployedseed>
+    <deployedseed>302586182</deployedseed>
+    <deployedseed>1095938777</deployedseed>
+    <deployedseed>1245809447</deployedseed>
+    <deployedseed>180802630</deployedseed>
+    <deployedseed>616768739</deployedseed>
+    <deployedseed>1640443205</deployedseed>
+    <deployedseed>1996369224</deployedseed>
+    <deployedseed>533543383</deployedseed>
+    <deployedseed>1501150140</deployedseed>
+    <deployedseed>228724434</deployedseed>
+    <deployedseed>1237386426</deployedseed>
+    <deployedseed>1194957921</deployedseed>
+    <deployedseed>1603401948</deployedseed>
+    <deployedseed>1948123031</deployedseed>
+    <deployedseed>1130518657</deployedseed>
+    <deployedseed>1979120402</deployedseed>
+    <deployedseed>270771283</deployedseed>
+    <deployedseed>1190115724</deployedseed>
+    <deployedseed>238015656</deployedseed>
+    <deployedseed>1166265185</deployedseed>
+    <deployedseed>619932191</deployedseed>
+    <deployedseed>458382521</deployedseed>
+    <deployedseed>697326322</deployedseed>
+    <deployedseed>1733880545</deployedseed>
+    <deployedseed>1360788453</deployedseed>
+    <deployedseed>1490953352</deployedseed>
+    <deployedseed>812571016</deployedseed>
+    <deployedseed>1723220856</deployedseed>
+    <deployedseed>1960553646</deployedseed>
+    <deployedseed>862081967</deployedseed>
+    <deployedseed>1833972603</deployedseed>
+    <deployedseed>2100842988</deployedseed>
+    <deployedseed>337541159</deployedseed>
+    <deployedseed>1551306495</deployedseed>
+    <deployedseed>225593511</deployedseed>
+    <deployedseed>1532563455</deployedseed>
+    <deployedseed>812616741</deployedseed>
+    <deployedseed>716734960</deployedseed>
+    <deployedseed>1481485893</deployedseed>
+    <deployedseed>422086475</deployedseed>
+    <deployedseed>864982727</deployedseed>
+    <deployedseed>530198046</deployedseed>
+    <deployedseed>2134229234</deployedseed>
+    <deployedseed>1042959162</deployedseed>
+    <deployedseed>1088744802</deployedseed>
+    <deployedseed>86340538</deployedseed>
+    <deployedseed>1875281406</deployedseed>
+    <deployedseed>354029523</deployedseed>
+    <deployedseed>1202657874</deployedseed>
+    <deployedseed>1926795293</deployedseed>
+    <deployedseed>3674809</deployedseed>
+    <deployedseed>1800083171</deployedseed>
+    <deployedseed>1934613592</deployedseed>
+    <deployedseed>1467724566</deployedseed>
+    <deployedseed>222079641</deployedseed>
+    <deployedseed>1269286683</deployedseed>
+    <deployedseed>761136173</deployedseed>
+    <deployedseed>255162816</deployedseed>
+    <deployedseed>1830273970</deployedseed>
+    <deployedseed>371302982</deployedseed>
+    <deployedseed>684533781</deployedseed>
+    <deployedseed>1371717594</deployedseed>
+    <deployedseed>1230849189</deployedseed>
+    <deployedseed>815962104</deployedseed>
+    <deployedseed>185904988</deployedseed>
+    <deployedseed>892202617</deployedseed>
+    <deployedseed>1199058653</deployedseed>
+    <deployedseed>999479230</deployedseed>
+    <deployedseed>1444678127</deployedseed>
+    <deployedseed>1827282367</deployedseed>
+    <deployedseed>1889418805</deployedseed>
+  </question>
+</quiz>

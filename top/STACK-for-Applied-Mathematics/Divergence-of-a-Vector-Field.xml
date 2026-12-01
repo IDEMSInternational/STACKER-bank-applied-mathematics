@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Divergence of a Vector Field</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Give an example of a vector field \(\mathbf{F}\) that has divergence \({@aa@}\) at every point in space.</p><p>\(\mathbf{F} = \) [[input:ans1]] \(\mathbf{i} + \) [[input:ans2]] \(\mathbf{j} + \) [[input:ans3]]\(\mathbf{k}\).</p>
+<p>[[validation:ans1]] [[validation:ans2]] [[validation:ans3]]</p>
+<p>[[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>You need to have</span></p><p>\( \displaystyle \text{div}(\mathbf{F}) = \nabla.\mathbf{F}=\left( \frac{\partial }{\partial x}\mathbf{i}+ \frac{\partial }{\partial y}\mathbf{j} + \frac{\partial }{\partial z}\mathbf{k}\right) \cdot F = {@aa@}\)</p>
+<p>There are many solutions to this problem</p>
+<p>One example is</p>
+<p>\(\displaystyle \mathbf{F}={@f1[1]@}\mathbf{i} + {@f1[2]@}\mathbf{j} + {@f1[3]@}\mathbf{k}\) which has:</p>
+<p>\(\displaystyle \text{div}(\mathbf{F}) = \nabla.\mathbf{F}=\left( \frac{\partial }{\partial x}\mathbf{i}+ \frac{\partial }{\partial y}\mathbf{j} + \frac{\partial }{\partial z}\mathbf{k}\right) \cdot F = {@df1[1]@}&nbsp;+ {@df1[2]@} + {@df1[3]@} = {@aa@}\)</p>
+<p>Another example is \(\displaystyle \mathbf{F}={@f2[1]@}\mathbf{i} + {@f2[2]@}\mathbf{j} + {@f2[3]@}\mathbf{k}\) <p>which has: \[\text{div}(\mathbf{F}) = \nabla.\mathbf{F}=\left( \frac{\partial }{\partial x}\mathbf{i}+ \frac{\partial }{\partial y}\mathbf{j} + \frac{\partial }{\partial z}\mathbf{k}\right) \cdot F = {@df2[1]@}+ {@df2[2]@} + {@df2[3]@}={@aa@}\]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j,k);
+aa: rand_with_prohib(-15,15,[0])
+
+f1: [aa*x,aa*y,aa*z]/3;
+df1: [diff(f1[1],x),diff(f1[2],y),diff(f1[3],z)];
+f2: [y*z,x*z,aa*z]/3;
+df2: [diff(f2[1],x),diff(f2[2],y),diff(f2[3],z)];</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Given a example of a vector field \(\mathbf{F}\) that has divergence \({@aa@}\) at every point in space.</p>
+<p>\( \mathbf{F} ={@f1[1]@} \mathbf{i} +{@f1[2]@} \mathbf{j} +{@f1[3]@} \mathbf{k} \).</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">[Juma Zevick]</p>
+<p id="description">This question requires the student to provide an example of a vector field \(\mathbf{F}\) with specific components \(\mathbf{i}\), \(\mathbf{j}\), and \(\mathbf{k}\) such that its divergence is given by a constant value represented as '{@aa@}' at every point in space.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>f1[1]</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>f1[2]</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>f1[3]</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>dd: diff(ans1,x)+diff(ans2,y)+diff(ans3,z);
+/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>dd</sans>
+        <tans>aa</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>489219931</deployedseed>
+    <deployedseed>1734661549</deployedseed>
+    <deployedseed>1396220059</deployedseed>
+    <deployedseed>1075063892</deployedseed>
+    <deployedseed>1807911311</deployedseed>
+    <deployedseed>503615551</deployedseed>
+    <deployedseed>288888413</deployedseed>
+    <deployedseed>68077407</deployedseed>
+    <deployedseed>424771419</deployedseed>
+    <deployedseed>1829687529</deployedseed>
+    <deployedseed>2067031943</deployedseed>
+    <deployedseed>977459740</deployedseed>
+    <deployedseed>1164160931</deployedseed>
+    <deployedseed>396238249</deployedseed>
+    <deployedseed>463364651</deployedseed>
+    <deployedseed>1199693710</deployedseed>
+    <deployedseed>1332814687</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>f1[1]</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>f1[2]</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>f1[3]</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

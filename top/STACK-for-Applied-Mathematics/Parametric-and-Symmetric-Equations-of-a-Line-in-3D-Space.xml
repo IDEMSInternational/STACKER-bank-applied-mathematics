@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Parametric and Symmetric Equations of a Line in 3D Space</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br> (a) Find parametric equations and symmetric equations of the line that passes
+<br> through the points \( A({@ptA_x@}, {@ptA_y@}, {@ptA_z@}) \) and \( B({@ptB_x@}, {@ptB_y@}, {@ptB_z@}) \) 
+<br> We proceed as follows
+<br> <b>Step 1:</b> Give the parametric equations using the point \(B\), the vector \( \vec{BA} \), and the constant \({@par@} \in \mathbb{R} \).
+<br>  Hint: \( \alpha \) is typed as \( alpha \)
+<br> \(x=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
+<br> \(y=\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]
+<br> \(z=\) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]
+<br> <b>Step 2:</b> Find symmetric equations.
+<br> [[input:ans4]] \(=\) [[input:ans5]] \(=\) [[input:ans6]]  [[feedback:prtA]]
+<br>  [[validation:ans4]]   [[validation:ans5]]   [[validation:ans6]] 
+<br> (b) At what point does this line intersect the \(xy\)-plane ?
+<!---<br> <br>Hint: </b> For example a point \( (a, b) \) will be typed as a matrix([a],[b]).--->
+<br> So the line intersects the \(xy\)-plane at the point: [[input:ans7]] [[validation:ans7]] [[feedback:prt7]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3> Worked Solution </h3>
+<br> (a) Find parametric equations and symmetric equations of the line that passes
+<br> through the points \( \displaystyle A({@ptA_x@}, {@ptA_y@}, {@ptA_z@}) \) and \(\displaystyle B({@ptB_x@}, {@ptB_y@}, {@ptB_z@}) \) 
+<br> We proceed as follows
+<br> <b>Step 1:</b> Give the parametric equations using the point \(B\), \( \vec{BA} \), \({@par@} \in \mathbb{R} \).
+<br> \(\displaystyle x={@ta_1@}\)
+<br> \(\displaystyle y={@ta_2@}\)
+<br> \(\displaystyle z={@ta_3@}\) 
+<br> <b>Step 2:</b> Find symmetric equations.
+<br> \(\displaystyle  {@equation1@}={@equation2@} = {@equation3@} \)
+<br> (b) At what point does this line intersect the \(xy\)-plane?
+<br> The line intersects the \(xy\)-plane when \(z=0\).
+<br> We put \(z=0\) in the symmetric equations and get
+<br> \(\displaystyle {@equation1@}={@equation2@} = {@ta_6a@} \)
+<br> From \(\displaystyle {@equation1@} = {@ta_6a@} \), \(\displaystyle x={@x_intercept@} \)
+<br> From \(\displaystyle {@equation2@} = {@ta_6a@} \), \(\displaystyle y={@y_intercept@} \)
+<br> So the line intersects the \(xy\)-plane at the point \(\displaystyle  ({@x_intercept@}, {@y_intercept@}, {@0@}) \) or \(\displaystyle {@ta_7@}\)]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Define the point A*/
+ptA_x: rand_with_step(-5,5,1);
+ptA_y: rand_with_step(-6,5,1);
+ptA_z: rand_with_step(-5,5,1);
+/*Define the point B*/
+ptB_x: rand_with_prohib(-5,5,[ptA_x]);
+ptB_y: rand_with_prohib(-6,5,[ptA_y]);
+ptB_z:  rand_with_prohib(-5,5,[ptA_z]);
+
+/*Parameter t and alpha*/
+par: rand([t,alpha]);
+
+BA_x: ptA_x-ptB_x;
+BA_y: ptA_y-ptB_y;
+BA_z: ptA_z-ptB_z;
+
+xx: BA_x*par+ptB_x;
+yy: BA_y*par+ptB_y;
+zz: BA_z*par+ptB_z;
+
+/*Symmetric equations*/
+equation1:  (x-ptB_x)/BA_x;
+equation2:  (y-ptB_y)/BA_y;
+equation3:  (z-ptB_z)/BA_z;
+
+/*Find the intersection lines*/
+ta_6a: at(equation3, [z=0]);
+x_intercept: BA_x*ta_6a+ptB_x;
+y_intercept: BA_y*ta_6a+ptB_y;
+
+/*Model answers*/
+ta_1: xx;
+ta_2: yy;
+ta_3: zz;
+ta_4: equation1;
+ta_5: equation2;
+ta_6: equation3;
+ta_7: matrix([x_intercept],[y_intercept],[0]);
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br> (a) Parametric equations through \( A({@ptA_x@}, {@ptA_y@}, {@ptA_z@}) \) and \( B({@ptB_x@}, {@ptB_y@}, {@ptB_z@}) \) 
+<br>\(x={@ta_1@}\),  \(y={@ta_2@}\) \(z={@ta_3@}\) 
+<br> Symmetric equations: \( {@equation1@}={@equation2@} = {@equation3@} \)
+<br> (b) Line intersect the \(xy\)-plane:  \({@ta_7@}\)]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">[Reviewer 1 Name]</p>
+<p id="reviewer">Santiago Borio</p>
+<p id="description">"This question involves finding the parametric equations and symmetric equations of a line passing through two given points in 3D space. The student is asked to determine the equations using the point and direction vector, as well as find the point of intersection with the xy-plane. The question provides guidance and hints to assist the student in solving the problem.
+
+"</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>(</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta_3</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta_4</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta_5</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>ta_6</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>matrix</type>
+      <tans>ta_7</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/
+</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt7</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>ta_7</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt7-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtA</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>Sans:{ans4,ans5,ans6};
+Tans:{ta_4,ta_5,ta_6};</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>Sans</sans>
+        <tans>Tans</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2096496391</deployedseed>
+    <deployedseed>2036369180</deployedseed>
+    <deployedseed>226243314</deployedseed>
+    <deployedseed>452678307</deployedseed>
+    <deployedseed>1752274476</deployedseed>
+    <deployedseed>1496481771</deployedseed>
+    <deployedseed>1476086722</deployedseed>
+    <deployedseed>168795367</deployedseed>
+    <deployedseed>304170711</deployedseed>
+    <deployedseed>1261687229</deployedseed>
+    <deployedseed>704935384</deployedseed>
+    <deployedseed>234278760</deployedseed>
+    <deployedseed>1957433092</deployedseed>
+    <deployedseed>629561657</deployedseed>
+    <deployedseed>243262253</deployedseed>
+    <deployedseed>1443715507</deployedseed>
+    <deployedseed>2097793524</deployedseed>
+    <deployedseed>190100912</deployedseed>
+    <deployedseed>1030105446</deployedseed>
+    <deployedseed>680930822</deployedseed>
+    <deployedseed>1365005690</deployedseed>
+    <deployedseed>226105756</deployedseed>
+    <deployedseed>187711659</deployedseed>
+    <deployedseed>771173534</deployedseed>
+    <deployedseed>906056868</deployedseed>
+    <deployedseed>1293295654</deployedseed>
+    <deployedseed>928147846</deployedseed>
+    <deployedseed>1068457226</deployedseed>
+    <deployedseed>59440906</deployedseed>
+    <deployedseed>928982707</deployedseed>
+    <deployedseed>162800245</deployedseed>
+    <deployedseed>324896785</deployedseed>
+    <deployedseed>2013834263</deployedseed>
+    <deployedseed>2325530</deployedseed>
+    <deployedseed>1714780952</deployedseed>
+    <deployedseed>1062390065</deployedseed>
+    <deployedseed>828349535</deployedseed>
+    <deployedseed>1049041821</deployedseed>
+    <deployedseed>1746476226</deployedseed>
+    <deployedseed>379969341</deployedseed>
+    <deployedseed>1388512000</deployedseed>
+    <deployedseed>534856071</deployedseed>
+    <deployedseed>1320688769</deployedseed>
+    <deployedseed>1573222997</deployedseed>
+    <deployedseed>1805209845</deployedseed>
+    <deployedseed>377040432</deployedseed>
+    <deployedseed>257386587</deployedseed>
+    <deployedseed>1894534869</deployedseed>
+    <deployedseed>1854245366</deployedseed>
+    <deployedseed>1118449337</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Test case assuming the teacher's input gets full marks.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta_3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta_4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta_5</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>ta_6</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>ta_7</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt7-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtA</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtA-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

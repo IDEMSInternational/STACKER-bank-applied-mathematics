@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Parabola 3 (Master quiz)</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br> We want to find the parabola (c) with focus \(F({@Focus_x@},{@Focus_y@})\) and directrix \( (l): x={@directrix@} \)</p>
+<br> 1. a) What is the formula of the parabola (c) if \(F(x_{0}+p, y_{0})\) and directrix \((l): x= x_{0}-p\)?
+<br>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
+<br> b) What are values of \(x_{0}, y_{0}\) and \(p\)?
+<br> \(y_{0} =\) [[input:ans2]] [[validation:ans2]] , \(x_{0}=\) [[input:ans3]] [[validation:ans3]], \(p=\) [[input:ans4]] [[validation:ans4]] [[feedback:prtA]]
+<br> 2. Deduce the parabola (c).
+<br>[[input:ans5]] [[validation:ans5]] [[feedback:prt5]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<br><b>Worked solution</b>
+<br>Find the parabola (c) with focus \(F({@Focus_x@},{@Focus_y@})\) and directrix \( (l): x={@directrix@} \)
+<br>In general, for focus \(F(x_{0}+p, y_{0})\) and directrix \((l): x = x_{0}-p\) 
+<br>the corresponding parabola is \((c): (y-y_{0})^{2}= 4 p (x - x_{0}) \).
+<br> Then,
+<p>\(
+\left\{ \begin{array}{r}
+y_{0}= {@Focus_y@} \\ 
+x_{0} + p =   {@Focus_x@}\\
+x_{0} - p =   {@directrix@}
+\end{array}\right.
+\implies
+
+\left\{ \begin{array}{r}
+y_{0}= {@Focus_y@} \\ 
+x_{0} + p =   {@Focus_x@}\\
+x_{0} - p =   {@directrix@}
+\end{array}\right.
+\implies
+\left\{ \begin{array}{r}
+y_{0}= {@Focus_y@} \\ 
+x_{0}  =   {@expr6@}\\
+p =   {@expr8@}
+\end{array}\right.
+\)
+</p>
+<p> And it follows that after substituting values of \(x_{0}, y_{0}\) and \(p\) in the formula \((c)\), </p>
+<p> \( (c): {@expr_c@}\)
+<p> \( (c): {@expr_c1@}\)]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining randomizing focus F*/
+Focus_x: rand_with_step(-5,5,1);
+Focus_y: rand_with_step(-5,5,1);
+/*Defining randomizing directrix l*/
+directrix: 2*(rand(5)+1)-Focus_y;
+
+/*Solve the system*/
+expr1: x0+p=Focus_x;
+expr2: x0-p=directrix;
+expr3: solve([expr1,expr2],[x0,p]); /*solve expression 1 and 2 simultaneously*/
+expr4: expr3[1]; 
+expr5: expr4[1] /*to obtain y=b*/
+expr6: rhs(expr5); /*to obtain value b*/
+expr7: expr4[2]; /*to obtained p=a*/
+expr8: rhs(expr7); /*to obtained a*/
+expr_c: (y-Focus_y)^2=4*expr8*(x-expr6); /*parabola equation*/
+expr_c1: expand((y-Focus_y)^2-4*expr8*(x-expr6))=0; /*parabola equation expanded*/
+
+/*Model answers*/
+ta1: (y-y0)^2=4*p*(x-x0); /*Formula of the parabola (c) */
+ta2: Focus_y;
+ta3: expr6;
+ta4: expr8;
+ta5: expr_c1;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br> We want to find the parabola (c) with focus \(F({@Focus_x@},{@Focus_y@})\) and directrix \( (l): y={@directrix@} \)</p>
+<br> 1. a) What is the formula of the parabola (c) if \(F(x_{0}, y_{0}+p)\) and directrix \((l): y = y_{0}-p\)? {@ta1@}
+<br> b) What are values of \(x_{0}, y_{0}\) and \(p\)?
+<br> \(x_{0} ={@ta2@}\) [, \(y_{0}={@ta3@}\), \(p={@ta4@}\) 
+<br> 2. Deduce the parabola (c). {@ta5@}]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node1: Check correct*/
+/*Node 2: Forgot to multiply the term p(x-x0) by 4 in the formula*/
+mistake1: (y-y0)^2=p(x-x0);
+/*Node 3: Forgot to multiply the term 4(x-x0) by p in the formula*/
+mistake2: (y-y0)^2=4*(x-x0);
+/*Node 4: Interchanged x, x0 by y and y0 respectively in the formula*/
+mistake3: (x-x0)^2=4*p(y-y0);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You forgot to multiply the term \({@p*(x-x0)@}\)by \(4\) in your formula. Check the worked solution</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You forgot to multiply the term \(4(x-x_{0})\) by \(p\) in your formula.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You interchanged \(y, y_{0} \) by \(x\) and \(x_{0}\) respectively in your formula.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node1: Check correct*/
+/*Node 2: Forgot to multiply the term p(x-x0) by 4 in the formula*/
+mistake1: expand((y-Focus_y)^2-expr8*(x-expr6))=0;
+/*Node 3: Forgot to multiply the term 4(x-x0) by p in the formula*/
+mistake2: expand((y-Focus_y)^2-4*(x-expr6))=0;
+/*Node 4: Interchanged y, y0 by x and x0 respectively in the formula*/
+mistake3: expand((x-expr6)^2-4*expr8*(y-Focus_y))=0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>mistake1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You forgot to multiply by 4 in your formula. Check the worked solution</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You forgot to multiply by \({@p@}\) the term \(({@x-expr6@})\) in your computation.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt5-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>mistake3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You interchanged \(y, {@Focus_y@}\) by \(x, {@expr6@}\) respectively in the formula.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtA</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtA-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>Since \(F({@Focus_x@},{@Focus_y@})\), then \(y_{0}={@Focus_y@} \).</text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtA-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Since \(F({@Focus_x@},{@Focus_y@})\) and directrix \( (l): x={@directrix@} \), you need to solve the system \( \left\{ \begin{array}{r}
+y_{0}= {@Focus_y@} \\ 
+x_{0} + p =   {@Focus_x@}\\
+x_{0} - p =   {@directrix@}
+\end{array}\right.
+\)
+</p>
+and get \(x_{0} = {@expr6@} \)]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text>The correct value of \(p\) is \( {@expr8@} \)</text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1091348115</deployedseed>
+    <deployedseed>1798669762</deployedseed>
+    <deployedseed>1076685582</deployedseed>
+    <deployedseed>1076707995</deployedseed>
+    <deployedseed>55408238</deployedseed>
+    <deployedseed>1500131143</deployedseed>
+    <deployedseed>2134241381</deployedseed>
+    <deployedseed>1730157594</deployedseed>
+    <deployedseed>105742030</deployedseed>
+    <deployedseed>817172156</deployedseed>
+    <deployedseed>1762197263</deployedseed>
+    <deployedseed>295853238</deployedseed>
+    <deployedseed>452748519</deployedseed>
+    <deployedseed>742308685</deployedseed>
+    <deployedseed>1190201779</deployedseed>
+    <deployedseed>2121648656</deployedseed>
+    <deployedseed>946170998</deployedseed>
+    <deployedseed>793029475</deployedseed>
+    <deployedseed>1696449300</deployedseed>
+    <deployedseed>815314209</deployedseed>
+    <deployedseed>1196636190</deployedseed>
+    <deployedseed>124035117</deployedseed>
+    <deployedseed>925340700</deployedseed>
+    <deployedseed>1752915960</deployedseed>
+    <deployedseed>1835791168</deployedseed>
+    <deployedseed>1850906490</deployedseed>
+    <deployedseed>1612500446</deployedseed>
+    <deployedseed>700412585</deployedseed>
+    <deployedseed>1648633086</deployedseed>
+    <deployedseed>571631485</deployedseed>
+    <deployedseed>704219620</deployedseed>
+    <deployedseed>722901899</deployedseed>
+    <deployedseed>1598683319</deployedseed>
+    <deployedseed>1219605835</deployedseed>
+    <deployedseed>1846749601</deployedseed>
+    <deployedseed>79254599</deployedseed>
+    <deployedseed>376181937</deployedseed>
+    <deployedseed>296762355</deployedseed>
+    <deployedseed>1889836170</deployedseed>
+    <deployedseed>1901596790</deployedseed>
+    <deployedseed>1568633280</deployedseed>
+    <deployedseed>1422780033</deployedseed>
+    <deployedseed>1114046999</deployedseed>
+    <deployedseed>770490765</deployedseed>
+    <deployedseed>821453418</deployedseed>
+    <deployedseed>940069042</deployedseed>
+    <deployedseed>1099014876</deployedseed>
+    <deployedseed>599271915</deployedseed>
+    <deployedseed>90417244</deployedseed>
+    <deployedseed>167675097</deployedseed>
+    <deployedseed>1727614075</deployedseed>
+    <deployedseed>237119912</deployedseed>
+    <deployedseed>436687599</deployedseed>
+    <deployedseed>1546173313</deployedseed>
+    <deployedseed>524280551</deployedseed>
+    <deployedseed>1784344829</deployedseed>
+    <deployedseed>1362163713</deployedseed>
+    <deployedseed>1995361934</deployedseed>
+    <deployedseed>234005927</deployedseed>
+    <deployedseed>926466296</deployedseed>
+    <deployedseed>1585467265</deployedseed>
+    <deployedseed>1307692756</deployedseed>
+    <deployedseed>410493321</deployedseed>
+    <deployedseed>452537586</deployedseed>
+    <deployedseed>1677164511</deployedseed>
+    <deployedseed>21038100</deployedseed>
+    <deployedseed>1364933642</deployedseed>
+    <deployedseed>1883436540</deployedseed>
+    <deployedseed>107063333</deployedseed>
+    <deployedseed>944380944</deployedseed>
+    <deployedseed>1151324386</deployedseed>
+    <deployedseed>836985968</deployedseed>
+    <deployedseed>1065841325</deployedseed>
+    <deployedseed>130264876</deployedseed>
+    <deployedseed>1003816711</deployedseed>
+    <deployedseed>1942383796</deployedseed>
+    <deployedseed>448733605</deployedseed>
+    <deployedseed>165326590</deployedseed>
+    <deployedseed>2041357359</deployedseed>
+    <deployedseed>543413624</deployedseed>
+    <deployedseed>2026500184</deployedseed>
+    <deployedseed>457958254</deployedseed>
+    <deployedseed>695943958</deployedseed>
+    <deployedseed>1290512878</deployedseed>
+    <deployedseed>868902387</deployedseed>
+    <deployedseed>1797845807</deployedseed>
+    <deployedseed>1873103556</deployedseed>
+    <deployedseed>757700455</deployedseed>
+    <deployedseed>482263610</deployedseed>
+    <deployedseed>1737816365</deployedseed>
+    <deployedseed>572566703</deployedseed>
+    <deployedseed>691094065</deployedseed>
+  </question>
+</quiz>

@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Question 5</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br>Convert the following expressions to spherical coordinate
+<br> Hint:  \(x = {@rho*sin(phi)*cos(theta)@}, y= {@rho*sin(phi)*sin(theta)@}, z = {@rho*cos(phi)@}  \)
+<br> (i) \({@expr1_equ@}\)
+<br>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
+<br>(ii) \( {@expr2_equ@} \)
+<br>[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<br> <b>Worked solution</b>
+<br>Convert the following expressions to spherical coordinate
+<br> Hint:  \(x = {@rho*sin(phi)*cos(theta)@}, y= {@rho*sin(phi)*sin(theta)@}, z = {@rho*cos(phi)@}  \)
+<br> (i) \({@expr1_equ@}\)
+<br> \( \Leftrightarrow {@expr1@} \)
+<br> \( \Leftrightarrow  {@expr2@}\) 
+<br> \( \Leftrightarrow  {@ta1_a@}\) 
+<br> \( \Leftrightarrow  {@ta1@}\)
+<br>
+<br> (i) \({@expr2_equ@}\)
+<br> \( \Leftrightarrow {@expr3@} \)
+<br> \( \Leftrightarrow {@expr4@} \)
+<br> \( \Leftrightarrow {@cos(phi)=a*sin(phi)@} \), since \( {@cos(theta)^2+sin(theta)^2=1@}\) 
+<br> \( \Leftrightarrow {@expr5@} \)
+<br> \( \Leftrightarrow {@ta2@} \)]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining coefficient of first equation*/
+x0: rand_with_step(-5,5,1);
+y0: rand_with_step(-5,5,1);
+z0: rand_with_step(-5,5,1);
+R: sqrt((x0+y0+z0)^2);
+expr1_equ: (x-x0)^2+(y-y0)^2+(z-z0)^2=R^2; /*First equation*/
+
+/*Model answer*/
+ta1_a: rho^2=2*rho*sin(phi)*(cos(theta)*x0+sin(theta)*y0)+2*rho*cos(phi)*z0+R^2-x0^2-y0^2-z0^2;
+ta1:  rho=2*sin(phi)*(cos(theta)*x0+sin(theta)*y0)+2*cos(phi)*z0;
+
+a: rand([sqrt(3)/3,sqrt(3),1]);
+expr2_equ: z=sqrt(a^2*x^2+a^2*y^2);
+
+/*Worked solution*/
+expr1: expand(expr1_equ);
+expr2: at(expr1,[x=rho*sin(phi)*cos(theta),y=rho*sin(phi)*sin(theta),z=rho*cos(phi)]);
+expr3: at(expr2_equ,[x=rho*sin(phi)*cos(theta),y=rho*sin(phi)*sin(theta),z=rho*cos(phi)]);
+expr4: ev((1/rho)*expr3,simp);
+expr5: tan(phi)=a;
+ta2: phi=atan(a);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br>Convert the following expressions to spherical coordinate
+<br> (i) \( {@expr1_equ@}: {@ta1@} \)
+<br>(ii) \( {@expr2_equ@}: {@ta2@} \)]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check correct answer*/
+/*Node 2: Interchanged phi VS theta*/
+mistake1:  rho=2*sin(theta)*(cos(phi)*x0+sin(phi)*y0)+2*cos(theta)*z0;
+/*Node 3: Forgot to multiply RHS term by 2*/
+mistake2: rho=sin(theta)*(cos(phi)*x0+sin(phi)*y0)+cos(theta)*z0;
+/*Node4: Use addition variable rho in your response*/
+mistake3: rho=2*sin(phi)*rho*(cos(theta)*x0+sin(theta)*y0)+2*cos(phi)*z0;
+/*Node5: Use addition variable rho in your response*/
+mistake4: rho=2*sin(phi)*(cos(theta)*x0+sin(theta)*y0)+2*rho*cos(phi)*z0;
+/*Node6: Forgetting rho before to equate*/
+mistake5: 2*sin(phi)*(cos(theta)*x0+sin(theta)*y0)+2*cos(phi)*z0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You interchanged \({@phi@}\) by \({@theta@}\), vice-versa.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You failed to multiply by \( 2\). Check the worked solution.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You used additional \(\rho\) in your expression, which is incorrect. Check the worked solution</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You used additional \(\rho\) in your response after \cos, which is incorrect. Check the worked solution</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>mistake5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text>You forgot to mention \({@rho@}\) first before to equate it with your correct espression. Check the worked solution</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Check correct answer*/
+/*Node 2: Worked incomplete*/
+mistake1: cos(phi)=a*sin(phi);
+/*Node 3: Forgot to mention the variable phi*/
+mistake2: atan(a);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1/4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You did not complete the question. It remains two more steps ahead. Check the worked solution</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>mistake2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You forgot to mention the variable \({@phi@} \) before the value \({@atan(a)@}\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1037016652</deployedseed>
+    <deployedseed>1044793611</deployedseed>
+    <deployedseed>1941478011</deployedseed>
+    <deployedseed>796831204</deployedseed>
+    <deployedseed>1321725933</deployedseed>
+    <deployedseed>879276310</deployedseed>
+    <deployedseed>38464199</deployedseed>
+    <deployedseed>1399735647</deployedseed>
+    <deployedseed>633375149</deployedseed>
+    <deployedseed>1180508651</deployedseed>
+    <deployedseed>1168553033</deployedseed>
+    <deployedseed>1453016870</deployedseed>
+    <deployedseed>1263531640</deployedseed>
+    <deployedseed>1281963376</deployedseed>
+    <deployedseed>859252736</deployedseed>
+    <deployedseed>342078783</deployedseed>
+    <deployedseed>1423806537</deployedseed>
+    <deployedseed>1031297085</deployedseed>
+    <deployedseed>515649258</deployedseed>
+    <deployedseed>1512970828</deployedseed>
+    <deployedseed>227572879</deployedseed>
+    <deployedseed>625378193</deployedseed>
+    <deployedseed>1270295400</deployedseed>
+    <deployedseed>1594245997</deployedseed>
+    <deployedseed>1065959148</deployedseed>
+    <deployedseed>656341258</deployedseed>
+    <deployedseed>1718401751</deployedseed>
+    <deployedseed>706815262</deployedseed>
+    <deployedseed>650810916</deployedseed>
+    <deployedseed>639632394</deployedseed>
+    <deployedseed>1661908353</deployedseed>
+    <deployedseed>345811615</deployedseed>
+    <deployedseed>200290546</deployedseed>
+    <deployedseed>977012657</deployedseed>
+    <deployedseed>474752343</deployedseed>
+    <deployedseed>696219186</deployedseed>
+    <deployedseed>1727571204</deployedseed>
+    <deployedseed>2080897894</deployedseed>
+    <deployedseed>1451438334</deployedseed>
+    <deployedseed>1839246659</deployedseed>
+    <deployedseed>657849553</deployedseed>
+    <deployedseed>1284911857</deployedseed>
+    <deployedseed>625209396</deployedseed>
+    <deployedseed>1572025549</deployedseed>
+    <deployedseed>373149817</deployedseed>
+    <deployedseed>1304635104</deployedseed>
+    <deployedseed>1907937555</deployedseed>
+    <deployedseed>524325789</deployedseed>
+    <deployedseed>813978580</deployedseed>
+    <deployedseed>1378000167</deployedseed>
+    <deployedseed>597877364</deployedseed>
+    <deployedseed>2051692599</deployedseed>
+    <deployedseed>1731700954</deployedseed>
+    <deployedseed>494263769</deployedseed>
+    <deployedseed>1974672760</deployedseed>
+    <deployedseed>1304362870</deployedseed>
+    <deployedseed>1809122344</deployedseed>
+    <deployedseed>1022483593</deployedseed>
+    <deployedseed>1084686865</deployedseed>
+    <deployedseed>1453612958</deployedseed>
+    <deployedseed>842547276</deployedseed>
+    <deployedseed>851837937</deployedseed>
+    <deployedseed>1631678880</deployedseed>
+    <deployedseed>618742760</deployedseed>
+    <deployedseed>386819016</deployedseed>
+    <deployedseed>761847615</deployedseed>
+    <deployedseed>153406456</deployedseed>
+    <deployedseed>393315678</deployedseed>
+    <deployedseed>27723123</deployedseed>
+    <deployedseed>1085673929</deployedseed>
+    <deployedseed>969585117</deployedseed>
+    <deployedseed>457925887</deployedseed>
+    <deployedseed>1278619782</deployedseed>
+    <deployedseed>1585783994</deployedseed>
+    <deployedseed>1902357485</deployedseed>
+    <deployedseed>907196779</deployedseed>
+    <deployedseed>447363217</deployedseed>
+    <deployedseed>507553834</deployedseed>
+    <deployedseed>893633281</deployedseed>
+    <deployedseed>557250330</deployedseed>
+    <deployedseed>648079957</deployedseed>
+    <deployedseed>1691893345</deployedseed>
+    <deployedseed>415036949</deployedseed>
+    <deployedseed>403234749</deployedseed>
+    <deployedseed>2099844868</deployedseed>
+    <deployedseed>509544146</deployedseed>
+    <deployedseed>257519645</deployedseed>
+    <deployedseed>828804313</deployedseed>
+    <deployedseed>818807350</deployedseed>
+    <deployedseed>1277102007</deployedseed>
+    <deployedseed>187055748</deployedseed>
+    <deployedseed>295545419</deployedseed>
+    <deployedseed>1575899362</deployedseed>
+    <deployedseed>462714789</deployedseed>
+    <deployedseed>701259833</deployedseed>
+    <deployedseed>717235013</deployedseed>
+    <deployedseed>239685309</deployedseed>
+    <deployedseed>1468693363</deployedseed>
+    <deployedseed>2061014514</deployedseed>
+    <deployedseed>1728261735</deployedseed>
+  </question>
+</quiz>

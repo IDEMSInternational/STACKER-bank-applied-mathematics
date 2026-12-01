@@ -1,0 +1,9 @@
+GOAL: The student finds the area between a sideways parabola y^2 = ax + b and a line through its vertex and a second point on it, from the intersections through one integral.
+DESCRIPTION: The parabola y^2 = ax + b and a line are given. The student types the two intersection points (1x2 matrices), the integrand (curve minus line) and the limits of A = |int_l^mu (...) dx|, the antiderivative, the value of the definite integral, and the area. Eight boxes.
+STRUCTURE: Three trees shown together. `prt2` checks the points, `prt5` the integrand and limits, `prt8` the antiderivative, integral and area. All are marked against the teacher's values.
+RANDOMIZATION: a and b are integers -5..5, non-zero. The first point is the vertex (-b/a, 0). The second has y2 = ±(4..9) and x2 = (y2^2 - b)/a. The branch (sign of the square root) follows the sign of y2, and the parabola opens left or right with the sign of a.
+ANSWER TESTS: Points in either order, compared exactly (syntactic equality). The integrand ±(sqrt branch - line) and the antiderivative 2 pfun^3/(3a) - c x^2/2 - d x by algebraic equivalence, either sign accepted. Limits are the sorted x-values of the two points. The integral value is accepted up to sign. The area is its absolute value.
+FEEDBACK: Points: 1 if the first point is found (the second adds 0). Integrand: 0.6, plus 0.2 for each limit. Antiderivative: 0.5, value 0.4, area 0.1, and a negative area gets 0. Penalty 0.1. The worked solution shows the integral with its antiderivative and value, and a plot of both branches and the line.
+KEYWORDS: intersecting a line with a parabola; area between curves; antiderivative of sqrt(ax+b); definite integrals; area as an absolute value, area between curves, parabola, line, intersection points, definite integral, antiderivative, integration
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculating Gradient of Scalar Function and Deriving Gradient at a Specific Point</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>1. Find the gradient of the scalar function \( \phi (x,y,z)={@f(x,y,z)@} \) at the point \((x,y,z)\).</p>
+<p>Hint: \(\text{grad} (\phi)\) will be expressed if the form \(x \cdot i+y \cdot j+z \cdot k\)</p>
+
+<p>\(\text{grad} (\phi (x,y,z))= \nabla \phi (x,y,z) =\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
+<p><span style="font-size: 0.9375rem;">2. Deduce \( \nabla \phi (x,y,z)\) at the point ({@pt1@}, {@pt2@}, {@pt3@}).</span><br></p>
+<p><span style="font-size: 0.9375rem;">\(\text{grad} (\phi ({@pt1@}, {@pt2@}, {@pt3@}))= \nabla \phi ({@pt1@}, {@pt2@}, {@pt3@})=\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</span><br></p><br>
+<p></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>1. Recall that \( \text{grad} \phi=\nabla \phi = \frac{\partial \phi }{\partial x}\mathbf{i}+\frac{\partial \phi }{\partial y}\mathbf{j} +\frac{\partial \phi}{\partial z}\mathbf{k}\).</p>
+<p>Therefore,</p>
+<p>\(\text{grad}\; \phi=\nabla \phi = {@ta_1@} \)</p>
+<p>2. Deduce \( \text{grad} \phi ({@pt1@}, {@pt2@}, {@pt3@})\)</p>
+<p> \( \text{grad} \phi ({@pt1@}, {@pt2@}, {@pt3@})={@ta_2@}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j,k);
+n:rand(5)+1;
+m:rand(5)+1;
+f(x,y,z):=3*x^n*y-(y^m)*z;
+pt1:rand_with_step(-5,5,1);
+pt2:rand_with_step(-5,5,1);
+pt3:rand_with_step(-5,5,1);
+
+diff_fx: diff(f(x,y,z),x);
+diff_fy: diff(f(x,y,z),y);
+diff_fz: diff(f(x,y,z),z);
+
+xx:ev(diff_fx,x=pt1,y=pt2,z=pt3);
+yy:ev(diff_fy,x=pt1,y=pt2,z=pt3);
+zz:ev(diff_fz,x=pt1,y=pt2,z=pt3);
+
+
+
+
+grad_f:matrix([diff_fx],[diff_fy],[diff_fz]);
+val_gradf:matrix([xx],[yy],[zz]);
+ijk:matrix([i],[j],[k]);
+
+
+/*Model answers*/
+ta_1:ev(dotproduct(grad_f,ijk), simp);
+ta_2:ev(dotproduct(val_gradf,ijk),simp);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(\text{grad} (\phi (x,y,z))= \nabla \phi (x,y,z) ={@ta_1@}\)</p>
+<p>\(\text{grad} (\phi ({@pt1@}, {@pt2@}, {@pt3@}))= \nabla \phi ({@pt1@}, {@pt2@}, {@pt3@})={@ta2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">This question requires the student to calculate the gradient of the scalar function \( \phi (x,y,z) \) and then deduce the gradient at a specified point \((x,y,z)\). The hint suggests expressing the gradient in the form \(x \cdot i + y \cdot j + z \cdot k\).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1703735973</deployedseed>
+    <deployedseed>1946484456</deployedseed>
+    <deployedseed>100666101</deployedseed>
+    <deployedseed>1993787182</deployedseed>
+    <deployedseed>1953742797</deployedseed>
+    <deployedseed>923809576</deployedseed>
+    <deployedseed>725223695</deployedseed>
+    <deployedseed>1369062003</deployedseed>
+    <deployedseed>1013897341</deployedseed>
+    <deployedseed>53479990</deployedseed>
+    <deployedseed>627159053</deployedseed>
+    <deployedseed>1092819908</deployedseed>
+    <deployedseed>97430458</deployedseed>
+    <deployedseed>1242393208</deployedseed>
+    <deployedseed>1660360614</deployedseed>
+    <deployedseed>948454087</deployedseed>
+    <deployedseed>1592080655</deployedseed>
+    <deployedseed>429541582</deployedseed>
+    <deployedseed>1726353521</deployedseed>
+    <deployedseed>1476021110</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

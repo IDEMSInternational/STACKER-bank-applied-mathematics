@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Find forward difference operator of a mathematical expression</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Find \( \Delta ({@expr@})\) in terms of \(h\).</p>
+<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>Recall the forward difference operator formula given by \( \displaystyle  \Delta [f(x)] = f(x+h) - f(x)\), where \(h\) is constant.</p
+<p>Thus, \( \displaystyle \Delta ({@expr@}) = {@ta@}= {@expr@}({@aa^h@} -1)\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa: (rand(10)+2);
+expr: aa^x;
+ta: expr*(aa^h)-expr;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\( \displaystyle \Delta ({@expr@}) = {@ta@} \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Wastalas Motognon</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer"> Godfrey Wabwire </p>
+<p id="reviewer"> Juma Zevick </p>
+<p id="description">The question is to find the forward difference of a mathematical expression involving exponential</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions>h</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>268664374</deployedseed>
+    <deployedseed>976458699</deployedseed>
+    <deployedseed>9568677</deployedseed>
+    <deployedseed>1150958477</deployedseed>
+    <deployedseed>901986398</deployedseed>
+    <deployedseed>780727268</deployedseed>
+    <deployedseed>1682027910</deployedseed>
+    <deployedseed>1615484230</deployedseed>
+    <deployedseed>1947340493</deployedseed>
+    <deployedseed>174534030</deployedseed>
+    <deployedseed>1029800696</deployedseed>
+    <deployedseed>1494726291</deployedseed>
+    <deployedseed>321554532</deployedseed>
+    <deployedseed>773103488</deployedseed>
+    <deployedseed>222418940</deployedseed>
+    <deployedseed>159797345</deployedseed>
+    <deployedseed>1526931350</deployedseed>
+    <deployedseed>2062812587</deployedseed>
+    <deployedseed>1404370130</deployedseed>
+    <deployedseed>659330431</deployedseed>
+    <deployedseed>515028270</deployedseed>
+    <deployedseed>1881335582</deployedseed>
+    <deployedseed>1635202012</deployedseed>
+    <deployedseed>1077803887</deployedseed>
+    <deployedseed>2088632562</deployedseed>
+    <deployedseed>794485031</deployedseed>
+    <deployedseed>274554090</deployedseed>
+    <deployedseed>1575452334</deployedseed>
+    <deployedseed>1021885593</deployedseed>
+    <deployedseed>1578311143</deployedseed>
+    <deployedseed>36541445</deployedseed>
+    <deployedseed>1205027537</deployedseed>
+    <deployedseed>759245225</deployedseed>
+    <deployedseed>503837158</deployedseed>
+    <deployedseed>1236936379</deployedseed>
+    <deployedseed>808963077</deployedseed>
+    <deployedseed>1520350614</deployedseed>
+    <deployedseed>1564313636</deployedseed>
+    <deployedseed>1667560166</deployedseed>
+    <deployedseed>1652023272</deployedseed>
+    <deployedseed>1030816918</deployedseed>
+    <deployedseed>130306687</deployedseed>
+    <deployedseed>775675745</deployedseed>
+    <deployedseed>695397098</deployedseed>
+    <deployedseed>1519362257</deployedseed>
+    <deployedseed>1102086879</deployedseed>
+    <deployedseed>150785917</deployedseed>
+    <deployedseed>1196260484</deployedseed>
+    <deployedseed>681912750</deployedseed>
+    <deployedseed>1477812257</deployedseed>
+    <deployedseed>219990867</deployedseed>
+    <deployedseed>2114469956</deployedseed>
+    <deployedseed>455488090</deployedseed>
+    <deployedseed>1075031060</deployedseed>
+    <deployedseed>1220368312</deployedseed>
+    <deployedseed>1541096803</deployedseed>
+    <deployedseed>1286791756</deployedseed>
+    <deployedseed>1484351123</deployedseed>
+    <deployedseed>1318326304</deployedseed>
+    <deployedseed>768340604</deployedseed>
+    <deployedseed>10439112</deployedseed>
+    <deployedseed>368010593</deployedseed>
+    <deployedseed>1723752895</deployedseed>
+    <deployedseed>1982224171</deployedseed>
+    <deployedseed>2134019595</deployedseed>
+    <deployedseed>94085440</deployedseed>
+    <deployedseed>51086853</deployedseed>
+    <deployedseed>2080147581</deployedseed>
+    <deployedseed>1188298752</deployedseed>
+    <deployedseed>1785951513</deployedseed>
+    <deployedseed>365173989</deployedseed>
+    <deployedseed>2100222713</deployedseed>
+    <deployedseed>1276268208</deployedseed>
+    <deployedseed>292633844</deployedseed>
+    <deployedseed>1752632933</deployedseed>
+    <deployedseed>334429366</deployedseed>
+    <deployedseed>364242722</deployedseed>
+    <deployedseed>1336212142</deployedseed>
+    <deployedseed>449947225</deployedseed>
+    <deployedseed>1337880045</deployedseed>
+    <deployedseed>1799753810</deployedseed>
+    <deployedseed>697262601</deployedseed>
+    <deployedseed>1940827597</deployedseed>
+    <deployedseed>213020329</deployedseed>
+    <deployedseed>770475033</deployedseed>
+    <deployedseed>259524345</deployedseed>
+    <deployedseed>284210751</deployedseed>
+    <deployedseed>750471361</deployedseed>
+    <deployedseed>736683137</deployedseed>
+    <deployedseed>40401842</deployedseed>
+    <deployedseed>2140267917</deployedseed>
+    <deployedseed>473907043</deployedseed>
+    <deployedseed>1843220219</deployedseed>
+    <deployedseed>507798684</deployedseed>
+    <deployedseed>571832504</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

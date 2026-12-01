@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Conversion to Polar Coordinates and Solving for \(r\) in a Hyperbola Equation</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<br> Find the polar equation(s) corresponding to the hyperbola \({@hyper@}\).
+
+<br> We proceed as follows:
+<p>  <b>Step 1: </b> Converting the equation to polar coordinates.<br> 
+Hint: Use \(\theta\) typed as theta in your solution.<br>
+ [[input:ans1]] [[validation:ans1]]</p><p> [[feedback:prt1]]</p>
+<p>  <b>Step 2: </b> Solving for \(r\).<br> 
+Hint: \({@#pm#a*sqrt(sec(b*theta))@}\) can be typed as <code>+-a*sqrt(sec(b*theta))</code>.<br>
+ \( r =\) [[input:ans2]] [[validation:ans2]] </p><p>[[feedback:prt2]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3> <b>Worked solution</b></h3>
+<br> Find the polar equation(s) corresponding to the hyperbola \({@hyper@}\).
+<br> We know that \(x=r\cdot \cos(\theta) \) and \(y=r \cdot \sin(\theta) \) . Then
+<br>  \({@hyper@}\) becomes:
+<br>\({@ta_1@}\)
+<br> \({@cc@}  = {@hyper1@} \, \, \text{Using the trigonometric identity} \, \cos^2(\theta) - \sin^2(\theta) = \cos(2\theta): \)
+<br> \( {@cc@} = r^{2} (\cos(2 \theta)) \)
+<br> Solving for \(r\), we get
+<br> \[ r^{2} = \frac{@cc@}{@cos(2*theta)@} = {@cc@} \cdot {@sec(2*theta)@}\]
+<br> So that \[ r = {@rr@}\]]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining the hyperbola equation*/
+aa: rand_with_step(2,6,1);
+bb: rand_with_step(2,12,1);
+cc: bb^2;
+hyper: expand(aa*(x^2-y^2))=aa*cc;
+/*Substituting x=r cos(theta) and y = r sin(theta)*/
+hyper1: at(x^2-y^2, [x=r*cos(theta), y=r*sin(theta)]);
+/*Value of r*/
+rr: +-sqrt(cc*sec(2*theta));
+
+/*Model answers*/ 
+ta_1: at(hyper, [x=r*cos(theta), y=r*sin(theta)]);
+ta_2: rr; 
+alt_ta2:  +-sqrt(cc/(cos(2*theta)));
+alt_ta3:  +-sqrt(cc/(1-2*sin(theta)^2)); /*For r in terms of sin⁡(θ) using sin^2+cos^2=1*/
+alt_ta4:  +-sqrt(cc/(2*cos(theta)^2-1));/*For r in terms of cos⁡(θ) using sin^2+cos^2=1*/</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br> Find the polar equation(s) corresponding to \({@hyper@}\).
+<br> We have \( {@ta_1@} \implies r={@ta_2@} \)
+<br>Alternative solutions:
+<br>{@alt_ta2@}<br>{@alt_ta3@}<br>{@alt_ta4@}]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">N/Ap>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Santiago Borio</p>
+<p id="description">This question involves finding the polar equation(s) corresponding to a given hyperbola. The student is guided through the steps of converting the equation to polar coordinates and solving for \(r\). The question provides hints and prompts to help the student arrive at the correct answers.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>?*r*cos(theta)-?*r*sin(theta)= ?</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint>+-?*sqrt(sec(?*theta))</syntaxhint>
+      <syntaxattribute>1</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*checks for either positive or negative root only*/
+node_test_positive_root:[sqrt(cc*sec(2*theta)),sqrt(cc/(cos(2*theta))),sqrt(cc/(1-2*sin(theta)^2)),sqrt(cc/(2*cos(theta)^2-1))];
+node_test_negative_root:-1*node_test_positive_root;
+
+true_positive_root:if member(ans2,node_test_positive_root) then 1 else 0;
+true_negative_root:if member(ans2,node_test_negative_root) then 1 else 0;</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer in terms of sec(2theta)</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Well done for giving your answer in terms of \(\sec(2\theta)\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct alternative ta answer in terms of cos(2theta)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>alt_ta2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Well done for giving your answer in terms of \(\cos(2\theta)\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>checks for correct alternative ta answer in terms of sin(theta)^2</description>
+        <answertest>EqualComAss</answertest>
+        <sans>ans2</sans>
+        <tans>alt_ta3</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Well done for giving your answer in terms of \(\sin^2(\theta)\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>checks for correct alternative ta answer in terms of cos(theta)^2</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>alt_ta4</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Well done for giving your answer in terms of \(\cos^2(\theta)\)</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt2-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>checks for the positive root only</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>true_positive_root</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You managed to get some partial marks for correctly computing the positive root</p>
+<p>Remember, in polar equations, it's important to include both the positive and negative roots. So, the correct representation would be \(r = {@ta_2@}\). </p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt2-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description>checks for the negative root only</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>true_negative_root</sans>
+        <tans>1</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You managed to get some partial marks for correctly computing the negative root</p>
+<p>Remember, in polar equations, it's important to include both the positive and negative roots. So, the correct representation would be \(r = {@ta_2@}\). </p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1037406574</deployedseed>
+    <deployedseed>670152249</deployedseed>
+    <deployedseed>411919003</deployedseed>
+    <deployedseed>1546631824</deployedseed>
+    <deployedseed>1827801777</deployedseed>
+    <deployedseed>974806466</deployedseed>
+    <deployedseed>2008265300</deployedseed>
+    <deployedseed>1814129826</deployedseed>
+    <deployedseed>2057114998</deployedseed>
+    <deployedseed>387940935</deployedseed>
+    <deployedseed>1290117944</deployedseed>
+    <deployedseed>1460984319</deployedseed>
+    <deployedseed>1558202546</deployedseed>
+    <deployedseed>1332527404</deployedseed>
+    <deployedseed>1065149489</deployedseed>
+    <deployedseed>1338926672</deployedseed>
+    <deployedseed>1280747393</deployedseed>
+    <deployedseed>538965440</deployedseed>
+    <deployedseed>625058190</deployedseed>
+    <deployedseed>2005118658</deployedseed>
+    <deployedseed>983006913</deployedseed>
+    <deployedseed>904664246</deployedseed>
+    <deployedseed>914312288</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

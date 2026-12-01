@@ -1,0 +1,767 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Spherical Coordinates and Unit Vectors</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>1. We recall that the coordinates (x, y, z) of any point are expressed in spherical Coordinates \((r, \Theta, \Phi) \) as follows:</p>
+<p>\(x={@xx@}, \; y={@yy@}\) and \(z={@zz@}\) where \( r \geq 0\), \(0 \leq \Phi &lt; 2 \cdot \pi \), \(0 \leq \Theta \leq \pi \)</p>
+<p>Find the unit vectors \(e_{r}\), \(e_{\Theta}\) and \(e_{\Phi}\) of a spherical coordinate system in terms of \(i, j, k\).</p>
+<p>Note: \(\Theta\) is entered <b>Theta</b>&nbsp;and \( \Phi \) as <b>Phi</b></p>
+<p>\( e_{r}=\) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>
+<p>\( e_{\Theta}=\) [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</p>
+<p>\( e_{\phi}=\) [[input:ans3]] [[validation:ans3]][[feedback:prt3]]</p>
+<p>2. Express the vector \(\vec{A}={@vec_A@}\) in spherical coordinates and determine \(A_{r}\), \(A_{\Theta}\), \(A_{\Phi}\)</p>
+<p>\(\vec{A}=\) [[input:ans4]]\(e_{r}\) + [[input:ans5]]\(e_{\Theta}\) + [[input:ans6]]\(e_{\Phi}\).
+    [[validation:ans4]] [[validation:ans5]] [[validation:ans6]] [[feedback:prtA]]</p>
+<p>\( A_{r}=\)  [[input:ans7]] [[validation:ans7]] [[feedback:prt7]]</p>
+<p>\( A_{\Theta}=\) [[input:ans8]] [[validation:ans8]] [[feedback:prt8]]</p>
+<p>\( A_{\phi}=\) [[input:ans9]] [[validation:ans9]] [[feedback:prt9]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>We recall that the coordinates (x, y, z) are expressed in spherical Coordinates \((r, \Theta, \Phi) \) as follows.</p>
+<p>\(x={@xx@}\)</p>
+<p>\(y={@yy@}\)</p>
+<p>\(z={@zz@}\)</p>
+<p> where \( r \geq 0\), \(0 \leq \Phi &lt; 2 \cdot \pi \) , \(0 \leq \Theta \leq \pi \) </p>
+<p>The position vector of any point \(u\) in spherical coordinates is</p>
+<p>\(u = x \cdot i + y \cdot j + z \cdot k = {@xx@}\cdot i + {@yy@} \cdot j + {@zz@} \cdot k \)</p>
+<p>The tangent vectors to the \((r, \Theta, \phi) \) curves are given respectively by:</p>
+<p>\( \displaystyle  \frac{\partial u}{\partial r}= {@partial_u_r@}\)</p>
+<p>\( \displaystyle  \frac{\partial u}{\partial \Theta}= {@partial_u_theta@}\)</p>
+<p>\(\displaystyle   \frac{\partial u}{\partial \phi}= {@partial_u_phi@}\)</p>
+
+<p>Let \(e_{r}, e_{\Theta}, e_{\Phi}\) be the unit vectors such that</p>
+<p>\( \displaystyle  e_{r}=\frac{\frac{\partial u}{\partial r}}{||\frac{\partial u}{\partial r}||} \implies e_{r}={@unit_u_r@}={@partial_u_r@} \qquad \qquad (1) \)</p>
+
+<p>\( \displaystyle  e_{\Theta}=\frac{\frac{\partial u}{\partial \Theta}}{||\frac{\partial u}{\partial \Theta}||} \implies e_{\Theta}={@unit_u_theta@}={@unit_u_theta_1@} \qquad \qquad (2) \)</p>
+
+<p>\(\displaystyle   e_{\Phi}=\frac{\frac{\partial u}{\partial \Phi}}{||\frac{\partial u}{\partial \Phi}||} \implies e_{\Phi}={@unit_u_phi@}={@unit_u_phi_1@} \qquad \qquad (3) \)</p>
+<p>Therefore</p>
+<p>\(\displaystyle   e_{r}={@partial_u_r@} \)</p>
+<p>\( \displaystyle  e_{\Theta}={@unit_u_theta_1@} \)</p>
+<p>\( \displaystyle  e_{\Phi}={@unit_u_phi@}={@unit_u_phi_1@} \)</p>
+<p>Solving (1), (2) and (3) simultaneously, we get</p>
+<p>\(\displaystyle  i = {@expr_i_r@}\cdot e_{r} + {@expr_i_theta@} \cdot e_{\Theta} {@expr_i_phi@} \cdot e_{\Phi}\)</p>
+<p>\(\displaystyle  j = \sin(\Theta) \cdot \sin(\Phi) \cdot e_{r} + \cos(\Theta) \cdot \sin(\Phi) \cdot e_{\Theta}+ \cos(\Phi) \cdot e_{\Phi}\) </p>
+<p>\(\displaystyle  k = \cos(\Theta) \cdot e_{r} - \sin(\Phi) \cdot e_{\Theta} \)</p>
+<p> Since \( \vec{A}={@vec_A_1@} \)</p>
+<p>Therefore</p>
+<p> \(\displaystyle   \vec{A} =({@vec_A_r@}) e_{r} + ({@vec_A_theta@}) e_{\Theta} + ({@vec_A_r@}) e_{\Phi} \)</p>
+<p>\(\displaystyle  A_{r}= {@vec_A_r@} \)</p>
+<p>\(\displaystyle  A_{\Theta}= {@vec_A_theta@} \)</p>
+<p>\(\displaystyle  A_{\Phi}= {@vec_A_phi@} \)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[a:rand_with_prohib(-5,5,[0]);
+b:rand_with_prohib(-5,5,[0]);
+c:rand_with_prohib(-5,5,[0]);
+/*Spherical Coordinates (r, theta, phi).*/
+xx:r*sin(Theta)*cos(Phi);
+yy:r*sin(Theta)*sin(Phi);
+zz:r*cos(Theta);
+
+/*Expression of the vector A*/
+ax:ev(a*y),simp;
+ay: ev(b*z),simp;
+az: ev(c*x),simp;
+vec_A: ax*i+ay*j+az*k;
+
+/*First substituting coordinates x, y and z of the vector A in spherical coordinates*/
+ax_sph:ev(ax,y=yy);
+ay_sph:ev(ay,z=zz);
+az_sph:ev(az,x=xx);
+vec_A_1:ax_sph*i+ay_sph*j+az_sph*k;
+
+
+/*Partial derivative of u with respect to r*/
+u:xx*i+yy*j+zz*k;
+partial_u_r: diff(u,r);
+partial_u_theta: diff(u,Theta); 
+partial_u_phi: diff(u, Phi);
+
+
+/*Norm of partial u wrt r*/
+dif_xx_r:diff(xx,r),simp;
+dif_yy_r:diff(yy,r),simp;
+dif_zz_r:diff(zz,r),simp;
+norm_r:sqrt(dif_xx_r^2+dif_yy_r^2+dif_zz_r^2);
+
+/*Norm of partial u wrt theta*/
+dif_xx_theta:diff(xx,Theta),simp;
+dif_yy_theta:diff(yy,Theta),simp;
+dif_zz_theta:diff(zz,Theta),simp;
+norm_theta:sqrt(dif_xx_theta^2+dif_yy_theta^2+dif_zz_theta^2);
+
+/*Norm of partial u wrt phi*/
+assume(0<= Theta and Theta <= %pi);
+assume(0<= Phi and Phi < 2*%pi);
+dif_xx_phi:diff(xx,Phi),simp;
+dif_yy_phi:diff(yy,Phi),simp;
+dif_zz_phi:diff(zz,Phi),simp;
+norm_phi:sqrt(dif_xx_phi^2+dif_yy_phi^2+dif_zz_phi^2);
+
+
+
+/*Unit vectors*/
+unit_u_r: ev(partial_u_r/norm_r),simp;
+unit_u_theta: ev(partial_u_theta/norm_theta),simp;
+unit_u_theta_1: ratsimp(partial_u_theta/r);
+unit_u_phi: ev(partial_u_phi/norm_phi),simp;
+unit_u_phi_1: ratsimp(partial_u_phi/(r*sin(Theta)));
+
+/*Coordinates of i in spherical coordinates*/
+expr_i_r: sin(Theta)*cos(Phi); 
+expr_i_theta: cos(Theta)*cos(Phi); 
+expr_i_phi: -sin(Phi);
+
+/*Coordinates of j in spherical coordinates*/
+expr_j_r: sin(Theta)* sin(Phi); 
+expr_j_theta: cos(Theta)*sin(Phi);  
+expr_j_phi: cos(Phi);
+
+/*Coordinates of k in spherical coordinates*/
+expr_k_r: cos(Theta); 
+expr_k_theta: -sin(Phi); 
+expr_k_phi: 0;
+
+/*Coordinate A_r in spherical coordinates*/
+vec_A_r: ax_sph*expr_i_r+ay_sph*expr_j_r+az_sph*expr_k_r;
+vec_A_theta: ax_sph*expr_i_theta+ay_sph*expr_j_theta+az_sph*expr_k_theta;
+vec_A_phi: ax_sph*expr_i_phi+ay_sph*expr_j_phi+az_sph*expr_k_phi;
+
+/*Model answers*/
+
+ta_1: partial_u_r;
+ta_2: unit_u_theta_1;
+ta_3: unit_u_phi_1;
+
+ta_4: vec_A_r;
+ta_5: vec_A_theta;
+ta_6: vec_A_phi;
+
+ta_7: vec_A_r;
+ta_8: vec_A_theta;
+ta_9: vec_A_phi;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(x={@xx@}\), \(y={@yy@}\) and \(z={@zz@}\) </p>
+<p>\( A_{r}={@ta_7@}\)</p>
+<p>\( A_{\Theta}={@ta_8@}\)</p>
+<p>\( A_{\phi}={@ta_9@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">[Godfrey Wabwire]</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">Wastalas</p>
+<p id="description"> This question requires the student to find the unit vectors \(e_r\), \(e_\Theta\), and \(e_\Phi\) of a spherical coordinate system in terms of \(i, j, k\), and express a vector \(\vec{A}\) in spherical coordinates, determining its components \(A_r\), \(A_\Theta\), and \(A_\Phi\).</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta_3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta_4</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta_5</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>ta_6</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>ta_7</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans8</name>
+      <type>algebraic</type>
+      <tans>ta_8</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans9</name>
+      <type>algebraic</type>
+      <tans>ta_9</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt7</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>ta_7</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt7-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt8</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans8</sans>
+        <tans>ta_8</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt8-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt9</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans9</sans>
+        <tans>ta_9</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt9-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt9-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtA</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta_4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prtA-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>ta_5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prtA-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>ta_6</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtA-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtA-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1432324665</deployedseed>
+    <deployedseed>148843474</deployedseed>
+    <deployedseed>276451625</deployedseed>
+    <deployedseed>294138744</deployedseed>
+    <deployedseed>155305669</deployedseed>
+    <deployedseed>1092444452</deployedseed>
+    <deployedseed>1707870585</deployedseed>
+    <deployedseed>548161810</deployedseed>
+    <deployedseed>1925806931</deployedseed>
+    <deployedseed>69951075</deployedseed>
+    <deployedseed>1647284801</deployedseed>
+    <deployedseed>114537369</deployedseed>
+    <deployedseed>822742676</deployedseed>
+    <deployedseed>1937664864</deployedseed>
+    <deployedseed>836663816</deployedseed>
+    <deployedseed>2004026513</deployedseed>
+    <deployedseed>1658153412</deployedseed>
+    <deployedseed>1129014557</deployedseed>
+    <deployedseed>38469990</deployedseed>
+    <deployedseed>1502188531</deployedseed>
+    <deployedseed>86893449</deployedseed>
+    <deployedseed>1537017218</deployedseed>
+    <deployedseed>449699862</deployedseed>
+    <deployedseed>1114485255</deployedseed>
+    <deployedseed>1699112657</deployedseed>
+    <deployedseed>450116414</deployedseed>
+    <deployedseed>332802484</deployedseed>
+    <deployedseed>1528792958</deployedseed>
+    <deployedseed>666426356</deployedseed>
+    <deployedseed>229525632</deployedseed>
+    <deployedseed>1064662983</deployedseed>
+    <deployedseed>1035565191</deployedseed>
+    <deployedseed>1704526745</deployedseed>
+    <deployedseed>1008470124</deployedseed>
+    <deployedseed>1599723863</deployedseed>
+    <deployedseed>1771820936</deployedseed>
+    <deployedseed>1328238759</deployedseed>
+    <deployedseed>1059555878</deployedseed>
+    <deployedseed>414668511</deployedseed>
+    <deployedseed>1553841320</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta_3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta_4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta_5</value>
+      </testinput>
+      <testinput>
+        <name>ans6</name>
+        <value>ta_6</value>
+      </testinput>
+      <testinput>
+        <name>ans7</name>
+        <value>ta_7</value>
+      </testinput>
+      <testinput>
+        <name>ans8</name>
+        <value>ta_8</value>
+      </testinput>
+      <testinput>
+        <name>ans9</name>
+        <value>ta_9</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt7-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt8-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt9</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt9-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtA</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtA-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

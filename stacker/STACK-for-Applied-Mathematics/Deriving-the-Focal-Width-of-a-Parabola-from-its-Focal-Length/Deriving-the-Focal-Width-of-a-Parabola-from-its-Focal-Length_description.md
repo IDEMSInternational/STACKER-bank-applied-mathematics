@@ -1,0 +1,9 @@
+GOAL: The student works through a guided proof that a parabola's latus rectum (focal width) is four times its focal length p.
+DESCRIPTION: Section A asks for the meaning of focal length and of latus rectum (two radio choices), the right side of the standard equation y^2 = ... (4px), and the formula for the latus rectum L = ... (4p). Section B takes a point P(x, y) and the focus F(0, p): the student types the distance FP, then y^2 when x = p (4p^2), the positive y value (2p), the two endpoints A and B as lists [x, y], and the length AB (4p). The answers are expressions in p, x, y.
+STRUCTURE: One long fill-in sequence shown at once. Each box is marked on its own, except the two endpoints `ans8` and `ans9`, which share `prt8` and can be given in either order. No part is marked from an earlier answer.
+RANDOMIZATION: None: the values are fixed. Only the order of the radio options in `ta1` and `ta2` is shuffled.
+ANSWER TESTS: The radio boxes need the right option. `ans3` (4*p*x), `ans4` (4*p), `ans5` (sqrt(x^2+(y-p)^2)), `ans6` (4*p^2), `ans7` (2*p) and `ans10` (4*p) are tested by algebraic equivalence. `prt8` checks the endpoints [p, 2*p] and [p, -2*p] by exact equality, in either order.
+FEEDBACK: `prt8` gives 0.5 when only one endpoint is right, with a message naming the wrong one. `prt10` gives full marks for 4p, and also full marks when `ans10` equals `ta9`, the list [p, -2*p]. Penalty 0.1. The worked solution gives the definitions, the standard equation and the full derivation ending with AB = sqrt(0 + 16p^2) = 4p.
+KEYWORDS: parabola, focus, vertex, focal length, latus rectum, standard form y^2 = 4px, distance formula, parabola, latus rectum, focal width, focal length, focus, conic, proof
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

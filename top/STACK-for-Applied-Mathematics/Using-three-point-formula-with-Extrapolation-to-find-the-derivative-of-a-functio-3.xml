@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Using three-point formula with Extrapolation to find the derivative of a function at a point (polynimial)</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Find the derivative of the function \(  \displaystyle f(x) = {@fx@}\) at \( \displaystyle x = {@xx@}\) using the three-point formula with extrapolation to the limit. Take \(  \displaystyle h = {@float(h)@}\).</p>
+<p><b>Note:</b> Recall, The central difference formula for the first derivative:</p>
+<caption>\[ \displaystyle f'(x) \approx \frac{-f(x+2h) + 8f(x+h) - 8f(x-h) + f(x-2h)}{12h}\]</caption>
+<p> \( \displaystyle f'\left({@xx@}\right) \approx \)  [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To calculate the derivative of the function \( \displaystyle f(x) = {@f(x)@}\) at \( \displaystyle x = {@x0@}\), Taking \( \displaystyle h = {@float(h)@}\).</p>
+<p>Using the three-point formula with extrapolation to the limit, we'll start by expressing the three-point formula:</p>
+
+<p>\( \displaystyle f'(x) \approx \frac{-f(x+2h) + 8f(x+h) - 8f(x-h) + f(x-2h)}{12h}\)</p>
+
+<p>In this formula, \(h\) is the step size, and we're going to use \( \displaystyle h = {@h@}\), and we want to find \( \displaystyle  f'\left({@x0@}\right) \)</p>
+
+<p>Now, plug in the values:</p>
+
+<p>\( \displaystyle x = {@x0@}\)</p>
+<p>\( \displaystyle h ={@h@}\)</p>
+
+<p>We need to calculate \( \displaystyle f \left({@x0@} + 2h\right)\), \( \displaystyle f\left({@x0@} + h\right)\), \( \displaystyle f\left({@x0@} - h\right)\), and \( \displaystyle f\left({@x0@} - 2h\right)\):</p>
+
+<ol>
+  <li>\(  \displaystyle f\left({@x0@} + 2h\right) = {@trig@}\left({@x0@} + 2\cdot{@h@}\right)  = {@f1@}\).</li>
+  <li>\( \displaystyle f\left({@x0@} + h\right) = {@trig@}\left({@x0@} + {@h@}\right) = {@f2@}\).</li>
+  <li>\( \displaystyle f\left({@x0@}-h\right) = {@trig@}\left({@x0@} - {@h@}\right) = {@f3@}\).</li>
+  <li>\( \displaystyle f\left({@x0@} -2h\right) = {@trig@}\left({@x0@}-2\cdot{@h@}\right)  = {@f4@}\).</li>
+</ol>
+
+<p>Now, plug these values into the three-point formula:</p>
+
+<p>\( \displaystyle
+\begin{align*}
+f' \left({@x0@}\right) & = \frac{-{@f1@} + 8\cdot{@f2@}- 8\cdot{@f3@}+ {@f4@}}{12\cdot{@h@}} \\
+                 & = {@derivative_approximation@} \\
+       & = {@derivative_simplified@} \\
+ & \approx {@decimalplaces(ta,2)@}
+ \end{align*}
+\)</p>
+<p>So, the derivative  \( \displaystyle f' \left({@x0@}\right) \) is approximately {@decimalplaces(ta,2)@}.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Define the function */ 
+/*Step 1: Central Difference*/
+c1:rand(6)+2;/*should be <10*/
+c2:c1-1;
+c3:c1+2;
+c4:rand_with_prohib(1,8,[5]);
+pwr1:rand(4)+2;
+pwr2:rand(3)+1;
+fx: c1*x^pwr1 - c3*x + c4;
+f(x) := fx;
+fx: f(x);
+even_numbers: makelist(2 * i, i, 1, 16);
+/* Define the point of interest and the step size */ 
+den1:rand(even_numbers);
+den2:den1*2;
+x0 : rand(4)+2;
+xx:x0;
+h : c4/10;
+/* Calculate the derivative using the three-point formula */ 
+derivative_approximation : (-f(x0 + 2*h) + 8*f(x0 + h) - 8*f(x0 - h) + f(x0 - 2*h)) / (12*h); 
+/* Simplify the expression */ 
+derivative_simplified : ratsimp(derivative_approximation);  
+
+/*Worked Solution*/
+f1:(f(x0 + 2*h));
+f2:f(x0 + h);
+f3:f(x0 - h);
+f4:f(x0 - 2*h);
+num:-f1+8*f2+-8*f3+f4;
+den:(12*h);
+sol_limit:num/den;
+df:diff(fx,x);
+dfx:at(df,[x=xx]);
+
+ta:derivative_simplified;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Find the derivative of the function \(  \displaystyle f(x) = {@fx@}\) at \( \displaystyle x = {@xx@}\) using the three-point formula with extrapolation to the limit. Take \(  \displaystyle h = {@(h)@}\).</p>
+<p> \( \displaystyle f'\left({@xx@}\right) \approx {@ta@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Mary Sayuni</p>
+<p id="reviewer">[2]</p>
+<p id="description">Using Three-Point Formula with Extrapo- lation to find the derivative of a function at a point with a given step size.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for exact derivative </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>dfx</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.7</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style="color:blue">Well done for giving your answer as the exact derivative evaluated at the point \({@xx@}\) but that's not necessarily what the question requires, but you still managed to get partial marks.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks for correct 2dp</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style="color:blue">Well done for giving your answer correct to \(2\) decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>196114344</deployedseed>
+    <deployedseed>1060342191</deployedseed>
+    <deployedseed>1307588524</deployedseed>
+    <deployedseed>48270544</deployedseed>
+    <deployedseed>1286864862</deployedseed>
+    <deployedseed>1202693479</deployedseed>
+    <deployedseed>1015037857</deployedseed>
+    <deployedseed>2124131769</deployedseed>
+    <deployedseed>1825770378</deployedseed>
+    <deployedseed>1627095081</deployedseed>
+    <deployedseed>1714121373</deployedseed>
+    <deployedseed>1688855191</deployedseed>
+    <deployedseed>667517953</deployedseed>
+    <deployedseed>157941682</deployedseed>
+    <deployedseed>2138977419</deployedseed>
+    <deployedseed>355387977</deployedseed>
+    <deployedseed>1026009619</deployedseed>
+    <deployedseed>1729191600</deployedseed>
+    <deployedseed>1743684443</deployedseed>
+    <deployedseed>837592246</deployedseed>
+    <deployedseed>1454531899</deployedseed>
+    <deployedseed>92674723</deployedseed>
+    <deployedseed>1897046706</deployedseed>
+    <deployedseed>1800273135</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>dfx</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.7000000</expectedscore>
+        <expectedpenalty></expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

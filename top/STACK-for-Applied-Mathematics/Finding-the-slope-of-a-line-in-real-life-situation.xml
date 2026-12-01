@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the slope of a line in real life situation</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>The federal government conducts a nationwide census every 10 years to determine the population.</p>
+<p>Population data for several recent decades are shown in the accompanying table.</p>
+<div>
+    <table width="250" cellspacing="1" cellpadding="0" border="1">
+ <colgroup>
+            <col>
+            <col>
+    </colgroup>
+        <tbody>
+  <tr>
+    <th>Year</th>
+    <th>U.S Population</th>
+  </tr>
+  <tr>
+    <td>1960</td>
+    <td>{@pop1@}</td>
+  </tr>
+  <tr>
+    <td>1970</td>
+    <td>{@pop2@}</td>
+  </tr>
+  <tr>
+    <td>1980</td>
+    <td>{@pop3@}</td>
+  </tr>
+  <tr>
+    <td>1990</td>
+    <td>{@pop4@}</td>
+  </tr>
+ </tbody>
+</table>
+</div>
+<p> One difficulty with analyzing these data is that the numbers are so large. This problem is remedied </p>
+<p>by transforming the data. We can simplify the year data by defining \(x\) to be the number of years  </p>
+<p>since 1960, so that 1960 corresponds to \(x = 0\), 1970 corresponds to \(x = 10\) and so on. </p>
+<p> The population data can be simplified by rounding the numbers to the nearest million. </p>
+<p> The transformed data are shown in the accompanying table below.<p>
+<div>
+    <table width="100" cellspacing="1" cellpadding="0" border="1">
+ <colgroup>
+            <col>
+            <col>
+    </colgroup>
+        <tbody>
+  <tr>
+    <th> \( \quad x \quad \)</th>
+    <th>\( \quad  y  \quad \)</th>
+  </tr>
+  <tr>
+    <td>\( \quad  0 \quad \)</td>
+    <td>{@trans1@}</td>
+  </tr>
+  <tr>
+    <td>\( \quad  10 \quad \)</td>
+    <td>{@trans2@}</td>
+  </tr>
+  <tr>
+    <td>\( \quad  20 \quad \)</td>
+    <td>{@trans3@}</td>
+  </tr>
+  <tr>
+    <td>\( \quad  30 \quad \)</td>
+    <td>{@trans4@}</td>
+  </tr>
+ </tbody>
+</table>
+</div>
+<p> Given the population data for the census years 1960, 1970, 1980 and 1990, predict the population for the year 2000.</p>
+<p> We proceed as follows: </p>
+
+<br> <b>Step 1: </b>Find the slope of the line joining the last two data points.
+<br>  \( m = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]
+
+<p> <b>Step 2: </b> Find equation of the line.
+<br>  [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]
+
+<br> <b>Step 3: </b> Determine the predicted population for the year 2000.
+<br> What is the abscissa of point corresponding for year 2000? \(x = \). [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]
+<br> The predicted population for the year 2000 is  [[input:ans4]] million people.[[validation:ans4]] [[feedback:prt4]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<p><b>Worked solution</b></p>
+<p> Given the population data for the census years 1960, 1970, 1980 and 1990 predict the population for the year 2000.</p>
+<p> We proceed as follows: </p>
+
+<br> <b>Step 1: </b>Find the slope of the line joining the last two data points.
+<br>  \( m = \frac{{@pt3_y@}-{@pt2_y@}}{{@pt3_x@}-{@pt2_x@}} = {@ta_1@} \)
+
+<p> <b>Step 2: </b> Find equation of the line.
+<br> \({@ta_2@}\)
+
+<br> <b>Step 3: </b> Determine the predicted population for the year 2000.
+<br> The abscissa of point corresponding for year 2000 is \(x = {@ta_3@} \).
+<br> The predicted population for the year 2000 is \( {@ta_4@} \) million people.]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Defining the actual population of the US at different year*/
+aa: rand_with_step(170,180,1);
+bb: rand_with_step(200,205,1);
+cc: rand_with_step(222,227,1);
+dd: rand_with_step(245,250,1);
+pop1: aa*10^6+323179;
+pop2: bb*10^6+302031;
+pop3: cc*10^6+542203;
+pop4: dd*10^6+709873;
+/*Defining the transformation data*/
+trans1: aa;
+trans2: bb;
+trans3: cc;
+trans4: dd;
+/*Find slope joining second and third points*/
+pt2_x: 20;
+pt3_x: 30;
+pt2_y: cc;
+pt3_y: dd;
+m: (pt3_y-pt2_y)/(pt3_x-pt2_x);
+ta_1: m;
+ta_2: y=expand(m*(x-pt3_x)+pt3_y);
+ta_3: 40;
+ta_4: at(m*(x-pt3_x)+pt3_y, [x=40]);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>  Slope: \( m =  {@ta_1@} \); Equation of line: \({@ta_2@}\) </p>
+<p> For \(x = {@ta_3@} \), the predicted population is \( {@ta_4@} \) million people. </p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta_1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta_2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta_3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta_4</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta_1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta_2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta_3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta_4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+  </question>
+</quiz>

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Rounding and Chopping a*pi to given number of decimal places</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[Give \(\displaystyle {@k@}\pi\) to \({@dp@}\) decimals using:
+<table cellpadding="5" cellspacing="5">
+<tr>
+<td> (a) Chopping </td> <td>[[input:ans1]][[validation:ans1]][[feedback:prt1]] </td>
+</tr>
+<tr>
+<td> (b) Rounding </td> <td>[[input:ans2]][[validation:ans2]][[feedback:prt2]]</td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To represent the value of \(\displaystyle {@val@}\) to {@dp@} decimal places using chopping and rounding:</p>
+
+<p>(a) <strong>Chopping</strong> means simply truncating or cutting off the decimal part to the desired number of decimal places.</p>
+
+<p>\(\displaystyle {@val@}\) is approximately equal to \(\displaystyle {@float(val)@}\), so if you want to truncate it to {@dp@}  decimal places, you would get:</p>
+
+<p>\({@val@} \approx {@ta1@}\)</p>
+
+<p>(b) <strong>Rounding</strong> means rounding the number to the desired number of decimal places.</p>
+
+<p>\({@val@}\) is approximately equal to \({@float(val)@}\), so if you want to round it to {@dp@}  decimal places, you would get:</p>
+
+<p>\({@val@} \approx {@ta2@}\) </p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* value = pi */
+k:rand([3/2,2,5/2,3,7/2,4,9/2,5,11/2,6,13/2,7,15/2,8,17/2,9,19/2]);
+val:k*pi
+
+/* Number of decimal places */
+dp:rand([3,4,5,6,7,8]);
+
+/* Round the input into desired decimal places for part (b) */
+ta2:decimalplaces(val,dp)
+
+/* Adjust the rounded value for chopping value for part (a) */
+ta1:if (ta2-val > 0) then decimalplaces(ta2-10^(-dp),dp) else ta2;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[\(\displaystyle {@k@}\pi\) to \({@dp@}\) decimals using:
+<p> (a) Chopping \( \displaystyle {@ta1@} \) </p>
+<p> (b) Rounding \( \displaystyle {@ta2@} \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">[Godfrey Wabwire]</p>
+<p id="concept">[N/A]</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">[Rounding and Chopping a*pi to given number of decimal places]</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer by choping</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions>dp</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p style="color:red">Chopping: Take the first {@dp@} places after the point</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer by Rounding</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions>dp</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p style="color:red">Rounding: Take the first {@dp-1@} places after the point, ajdust the {@dp@}th only if the {@dp+1@}th is greater or equal 5</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>375100025</deployedseed>
+    <deployedseed>882099590</deployedseed>
+    <deployedseed>864983743</deployedseed>
+    <deployedseed>1697766334</deployedseed>
+    <deployedseed>1891007383</deployedseed>
+    <deployedseed>1700174780</deployedseed>
+    <deployedseed>654366548</deployedseed>
+    <deployedseed>592182590</deployedseed>
+    <deployedseed>310924534</deployedseed>
+    <deployedseed>1376259643</deployedseed>
+    <deployedseed>65439610</deployedseed>
+    <deployedseed>238473359</deployedseed>
+    <deployedseed>92718566</deployedseed>
+    <deployedseed>813705062</deployedseed>
+    <deployedseed>104551000</deployedseed>
+    <deployedseed>88823518</deployedseed>
+    <deployedseed>2032636056</deployedseed>
+    <deployedseed>1397866542</deployedseed>
+    <deployedseed>56866649</deployedseed>
+    <deployedseed>960007992</deployedseed>
+    <deployedseed>45592808</deployedseed>
+    <deployedseed>964981585</deployedseed>
+    <deployedseed>331901981</deployedseed>
+    <deployedseed>1840407116</deployedseed>
+    <deployedseed>223741273</deployedseed>
+    <deployedseed>1639787404</deployedseed>
+    <deployedseed>49318003</deployedseed>
+    <deployedseed>945281366</deployedseed>
+    <deployedseed>130084751</deployedseed>
+    <deployedseed>2128950625</deployedseed>
+    <deployedseed>405644052</deployedseed>
+    <deployedseed>1702251351</deployedseed>
+    <deployedseed>1972363394</deployedseed>
+    <deployedseed>779440309</deployedseed>
+    <deployedseed>911321826</deployedseed>
+    <deployedseed>14762997</deployedseed>
+    <deployedseed>1066676626</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

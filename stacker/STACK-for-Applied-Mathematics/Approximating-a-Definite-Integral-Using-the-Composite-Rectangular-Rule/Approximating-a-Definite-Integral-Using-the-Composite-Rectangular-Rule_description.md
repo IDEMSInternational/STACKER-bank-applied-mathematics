@@ -1,0 +1,9 @@
+GOAL: The student approximates a definite integral with the composite rectangular (midpoint) rule, building the table of nodes, midpoints and function values.
+DESCRIPTION: An integral of a random function from x0 to xn with n slices is given, with function values to dp decimal places and x values as exact fractions; the text recalls the rule. The student types x0, xn and h; one matrix with columns i, x_i, x_i* (midpoint) and f(x_i*), with 0 where there is no value (row 0); then h times the sum of f(x_i*) equals the estimate, three boxes.
+STRUCTURE: `prt1` (weight 2) checks the limits and the step. `prt2` (weight 8) checks the table columns, then h, the sum and the estimate, in a chain: if the f column, h or the sum is wrong, nothing after it is checked.
+RANDOMIZATION: dp is 5 to 7. n is 8 to 12. x0 is 0 to 2, and xn is x0 plus 1 to 4. a is 1 or 2 and b is 1 to 3. The integrand is one of ten families (e^(ax) sin(bx), x^a atan(bx), log(ax)(b + x^3), ...). A variable `c` is drawn but not used.
+ANSWER TESTS: Algebraic equivalence throughout. x0 and xn are exact. h is exact or its full float. The x column is exact. The midpoint column is compared as floats, so a fraction or an exact decimal works. f values are rounded to dp. The sum and the estimate are rounded to dp from the rounded values.
+FEEDBACK: `prt1`: 0.2, 0.2, 0.6 for the step. `prt2`: 0.2 each for the x, midpoint and f columns, 0.1 for h, 0.2 for the sum, 0.1 for the estimate. Ticks and crosses show the entries. Penalty 0.1. No worked solution.
+KEYWORDS: composite midpoint rule; step size (b-a)/n; midpoints of subintervals; tabulating function values; rounding to decimal places, rectangular rule, midpoint rule, composite rule, numerical integration, quadrature, definite integral, step size
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

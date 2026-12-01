@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding Direction of Maximum Directional Derivative</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In what direction from the point {@pt@} is the directional derivative of</p>
+<p>\( \displaystyle  f = {@f@}\)</p>
+<p>maximum?</p>
+<p></p>
+<p>[[input:ans1]] \(\mathbf{i} + \) [[input:ans2]] \(\mathbf{j} + \) [[input:ans3]]\(\mathbf{k}\).</p>
+<p>[[validation:ans1]] [[validation:ans2]] [[validation:ans3]]</p>
+<p>[[feedback:prt1]]</p>
+<p>What is the magnitude of this maximum?</p>
+<p>[[input:ans4]]</p>
+<p>[[validation:ans4]]</p>
+<p><span style="font-size: 0.9375rem;">[[feedback:prt2]]</span></p>
+<p><br></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked  Solution</h3>
+<p>To find the direction in which the directional derivative of the function \( \displaystyle f(x, y, z) = {@f@}\) is a maximum at the point \({@pt@}\),</p><p> we need to find the gradient of the function and then determine the direction in which it is maximized.</p>
+
+<p>The gradient of \(f\) is a vector that points in the direction of the maximum rate of change of \(f\) at a given point \((x, y, z)\). The gradient vector is given by:</p>
+
+<p>\( \displaystyle \nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z}\right)\)</p>
+
+<p>Let's calculate the partial derivatives of \(f\) with respect to \(x\), \(y\), and \(z\):</p>
+
+<p>\(  \displaystyle  \frac{\partial f}{\partial x} = {@x1@}\)</p>
+<p>\(  \displaystyle   \frac{\partial f}{\partial y} = {@y1@}\)</p>
+<p>\(  \displaystyle  \frac{\partial f}{\partial z} = {@z1@}\)</p>
+<p>Now, we can evaluate the gradient at the point \({@pt@}\):</p>
+
+<p>\(  \displaystyle \nabla f = \left({@x1@}, {@y1@},{@z1@}\right) \) at \({@pt@}\) we get \( \left({@x11@}, {@y11@}, {@z11@}\right)={@x11@}\mathbf{i}+{@y11@}\mathbf{j} +{@z11@}\mathbf{k}\)</p>
+
+<p>The direction in which the directional derivative of \(f\) is a maximum is the direction of the gradient vector \(\nabla f={@x11@}\mathbf{i}+{@y11@}\mathbf{j} +{@z11@}\mathbf{k}\). </p>
+<p>To find the magnitude of this maximum directional derivative, we need to calculate the magnitude (norm) of the gradient vector:</p>
+
+<p>\(|\nabla f| = \sqrt{({@x11@})^2 + \left({@y11@}\right)^2 + ({@z11@})^2} = \sqrt{{@x11^2@} + {@y11^2@} + {@z11^2@}} = \sqrt{{@grad_f.grad_f@}} =  {@mag_grad_f@}\)</p>
+
+<p>So, the magnitude of the maximum directional derivative is \( {@mag_grad_f@}\), and it occurs in the direction of the gradient vector \(\nabla f\), which is the vector \({@x11@}\mathbf{i}+{@y11@}\mathbf{j} +{@z11@}\mathbf{k}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>ordergreat(i,j,k);
+a: rand([-5,-4,-3,-2,-1,1]);
+b: 1+rand(2);
+c:  -1-rand(2)
+d: rand([-2,-1,1,2])
+f: a*x^b*y^d*z^c;
+pt: [c,a,b];
+x1: diff(f,x);
+y1: diff(f,y);
+z1: diff(f,z);
+grad_f1: [x1, y1, z1];
+
+
+x11: at(x1, [x=c,y=a,z=b]);
+y11: at(y1, [x=c,y=a,z=b]);
+z11: at(z1, [x=c,y=a,z=b]);
+
+grad_f:  [x11, y11, z11];
+ta1: grad_f;
+
+mag_grad_f: sqrt(grad_f.grad_f);
+ta2: mag_grad_f;
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<br>Calculations for tangent plane to a surface {@f@} at the point {@pt@}.
+<br>{@ta1@}
+<br>{@ta2@}]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description"> This question requires the student to determine the direction in which the directional derivative of the function \(f\) is maximized at a given point \(@pt@\), represented as \(\mathbf{i} + \mathbf{j} + \mathbf{k}\), and calculate the magnitude of this maximum.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1[1]</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta1[2]</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta1[3]</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>s_vec: [ans1, ans2, ans3];</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>s_vec</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>s_vec: [ans1, ans2, ans3];
+s_mag: sqrt(s_vec.s_vec);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>This is the correct magnitude of the maximum you entered above.<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for correct magnitude but the maximum is not</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>s_mag</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p></p>
+<p> The magnitude of the maximum is correct but the maximum is not. You typed something wrong.</p>
+<p>However, you still managed to score some marks to the correct input of your  answer above.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1237185683</deployedseed>
+    <deployedseed>438625538</deployedseed>
+    <deployedseed>1479887367</deployedseed>
+    <deployedseed>2087840058</deployedseed>
+    <deployedseed>1283044366</deployedseed>
+    <deployedseed>2082200157</deployedseed>
+    <deployedseed>983818949</deployedseed>
+    <deployedseed>1681718757</deployedseed>
+    <deployedseed>1439338212</deployedseed>
+    <deployedseed>117335057</deployedseed>
+    <deployedseed>270693750</deployedseed>
+    <deployedseed>1249924517</deployedseed>
+    <deployedseed>1668984489</deployedseed>
+    <deployedseed>110440929</deployedseed>
+    <deployedseed>1588311419</deployedseed>
+    <deployedseed>1247963</deployedseed>
+    <deployedseed>753208052</deployedseed>
+    <deployedseed>1025097134</deployedseed>
+    <deployedseed>1479002352</deployedseed>
+    <deployedseed>242552826</deployedseed>
+    <deployedseed>1882930365</deployedseed>
+    <deployedseed>649105998</deployedseed>
+    <deployedseed>1577555412</deployedseed>
+    <deployedseed>381237038</deployedseed>
+    <deployedseed>1228936208</deployedseed>
+    <deployedseed>1574846828</deployedseed>
+    <deployedseed>1739852620</deployedseed>
+    <deployedseed>172446932</deployedseed>
+    <deployedseed>1553986504</deployedseed>
+    <deployedseed>2032845183</deployedseed>
+    <deployedseed>2128484441</deployedseed>
+    <deployedseed>780280326</deployedseed>
+    <deployedseed>937900404</deployedseed>
+    <deployedseed>1015771717</deployedseed>
+    <deployedseed>2128563460</deployedseed>
+    <deployedseed>1800138693</deployedseed>
+    <deployedseed>1289363169</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1[1]</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1[2]</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta1[3]</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the relative error in calculating the volume 𝑉 of the sphere.</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>The relative error in a measurement of the radius of a sphere is known to be \({@error_1@}\)%. Find the relative error in calculating the volume \(V\) of the sphere. </p>
+<table>
+<tr>
+<td>Relative Error in \(V = \) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>To find the relative error in calculating the volume \(V\) of a sphere, we can use the concept of error propagation. The formula for the volume of a sphere is:</p>
+
+<p>\[V = \frac{4}{3}\pi r^3\]</p>
+
+<p>Where \(r\) is the radius of the sphere. We are given that the relative error in the measurement of the radius \(\Delta r\) is 9%. Relative error is usually expressed as a fraction, so we can represent it as:</p>
+
+<p>\[\frac{\Delta r}{r} ={@error_2@}\]</p>
+
+<p>Now, we want to find the relative error in the volume \(\Delta V\) in terms of \(\Delta r\). We can use differential calculus to approximate this relative error:</p>
+
+<p>\[\Delta V \approx \frac{dV}{dr} \cdot \Delta r\]</p>
+
+<p>First, we find the derivative \(\displaystyle \frac{dV}{dr}\):</p>
+
+<p>\[V = \frac{4}{3}\pi r^3\]</p>
+<p>\[\frac{dV}{dr} = 4\pi r^2\]</p>
+
+<p>Now, we can calculate \(\Delta V\):</p>
+
+<p>\[\Delta V = (4\pi r^2) \cdot \Delta r\]</p>
+
+<p>Next, we express \(\Delta V\) as a fraction of \(V\) by dividing both sides by \(V\):</p>
+
+<p>\[\frac{\Delta V}{V} = \frac{(4\pi r^2) \cdot \Delta r}{\frac{4}{3}\pi r^3}\]</p>
+
+<p>Now, we can simplify this expression:</p>
+
+<p>\[\frac{\Delta V}{V} = \frac{4\pi r^2 \cdot \Delta r}{\frac{4}{3}\pi r^3}\]</p>
+
+<p>Notice that the \(\pi\) and the 4 in the numerator and the denominator cancel out:</p>
+
+<p>\[\frac{\Delta V}{V} = \frac{3\cdot r^2 \cdot \Delta r}{r^3}\]</p>
+
+<p>Simplifying further:</p>
+
+<p>\[\frac{\Delta V}{V} = \frac{3 \cdot \Delta r}{r}\]</p>
+
+<p>Now, we can substitute the given value of \(\Delta r/r\) (which is ={@error_2@}):</p>
+
+<p>\[\frac{\Delta V}{V} = \frac{3 \times {@error_2@}}{1} = {@error_2*3@} \]</p>
+
+<p>So, the relative error in calculating the volume \(V\) of the sphere is \({@error_2*3@}\), which can be expressed as the fraction as \({@ta@}\). Therefore, the relative error in \(V\) is \({@ta@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>error_1:2+rand(8);
+error_2:float(error_1/100);
+
+/* anticipated wrong answer, forgetting to divide by 100 */
+wa:3*error_1;
+
+/* teacher's answer */
+ta:wa/100;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>radius of a sphere relative error: \({@error_1@}\)%</p>
+<p>volume: \({@ta@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">NA</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">The relative error in a measurement of the radius of a sphere is known to be \(a\%\), the student should find the relative error in calculating the volume 𝑉 of the sphere.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>failing to divide the realtive error by 100</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>wa</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The relative error is a fractional or decimal value between 0 and 1. It can also be expressed as a percentage. You missed dividing by 100.<br></p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1776219618</deployedseed>
+    <deployedseed>780406053</deployedseed>
+    <deployedseed>154965698</deployedseed>
+    <deployedseed>276223150</deployedseed>
+    <deployedseed>1954249050</deployedseed>
+    <deployedseed>738941814</deployedseed>
+    <deployedseed>730525700</deployedseed>
+    <deployedseed>234773737</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

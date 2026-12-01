@@ -1,0 +1,9 @@
+GOAL: Find one pair of polar coordinates (r, θ) for a point given in rectangular coordinates, including points on the y-axis and on the x-axis.
+DESCRIPTION: The conversion theorem is restated. Part a gives a point (x, y) with x = ±1 and y in {−1, 0, 1}, described as lying in a named quadrant, and asks for one set of polar coordinates. Part b gives a point (0, y) on the y-axis and part c a point (x, 0) on the x-axis, each asking for one set of polar coordinates. Each part has two algebraic boxes, r and θ, six boxes in all; decimals are refused.
+STRUCTURE: Three parts shown together, each with its own tree (`prtA`, `prtB`, `prtC`) marking its r box and θ box independently; no part uses another's answer.
+RANDOMIZATION: `xa` is −1 or 1 and `ya` is 0, −1 or 1. `quad` is drawn from "first quadrant", "second quadrant", "third quadrant" independently of the point. `yb` is a nonzero whole number from −5 to 5 (with `xb` = 0), and `xc` a nonzero whole number from −5 to 5 (with `yc` = 0).
+ANSWER TESTS: Part a: r = `r1` = sqrt(`xa`^2 + `ya`^2) and θ = `theta_quad`, the reference angle |atan(`ya`/`xa`)| placed in the named quadrant (θ, π − θ or π + θ). Part b: r = |`yb`| and θ = π/2 if `yb` > 0, otherwise −π/2. Part c: r = |`xc`| and θ = `theta_c`. Every box is checked by algebraic equivalence against that single value, 0.5 marks each.
+FEEDBACK: No mistakes are recognised and no messages are given; each box earns 0.5 or nothing. The worked solution computes tan θ = y/x, lists the angle for each of the three quadrants, computes r, and states the chosen pairs; for b and c it explains that the point lies on an axis.
+KEYWORDS: polar coordinates, r as the square root of x^2 + y^2, tan theta = y/x, choosing the angle by quadrant, points on the coordinate axes, polar coordinates, rectangular to polar, coordinate conversion, quadrant, angle, radius, axes
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

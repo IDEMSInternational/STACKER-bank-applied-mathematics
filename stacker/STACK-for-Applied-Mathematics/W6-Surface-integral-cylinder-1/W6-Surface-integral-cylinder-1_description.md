@@ -1,0 +1,9 @@
+GOAL: The student finds the unit normal to a cylinder and uses it, projecting onto the xz-plane, to compute the flux of a vector field through the part of the cylinder in the first octant.
+DESCRIPTION: F = b z^m i + a x y^p j + c y^p z k is given, with S the part of the cylinder a^2 x^2 + a^2 y^2 = d^2 in the first octant between z = 0 and z = h. The student is told to project onto the xz-plane. They type the i, j and k components of the unit normal n, then the value of the flux integral, with dS = dx dz / |n·j|. Four algebraic boxes, no decimals.
+STRUCTURE: `prt1` marks the normal as a vector, all or nothing. `prt2` marks the flux, with follow-through: a flux computed correctly from the student's own normal earns credit.
+RANDOMIZATION: `b` is from -4 to 4 (0 possible), `ba` (the power of z) from 0 to 2, `a` from 1 to 5, `c` from 0 to -5, `d` from 1 to 7, `aa` (the power of y) 2 or 4, and the height `pt` from 1 to 4.
+ANSWER TESTS: Normal: AlgEquiv of [ans1, ans2, ans3] against (a x/d, a y/d, 0), the outward normal simplified using the cylinder's equation. Flux: AlgEquiv against the exact value `ta2`. Otherwise, AlgEquiv against the flux computed with the student's own normal, for full marks.
+FEEDBACK: A wrong normal gets "Check your calculations for the unit normal". A flux consistent with a wrong normal gets full marks, with a message saying "some points". Any other flux gets "Check the evaluation of your integral". The worked solution finds the gradient, the unit normal, dS = dx dz/|n·j| with y = sqrt(d^2 - a^2x^2)/a, and evaluates the double integral.
+KEYWORDS: gradient as a normal vector, unit normal, flux surface integral, projection of a surface onto a coordinate plane, dS = dx dz over the absolute value of n dot j, double integrals, surface integral, flux, cylinder, unit normal, gradient, projection, xz-plane, first octant
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

@@ -1,0 +1,9 @@
+GOAL: The student finds the Fourier series of a square-wave voltage of period 2l that is 0 on the first half-period and a constant on the second.
+DESCRIPTION: The student is told V(t) = 0 on (c, c+l) and k on (c+l, c+2l), with period 2l ms. They type the general Fourier series in t (a_0 + sum(a[n] cos(n pi t/l) + b[n] sin(n pi t/l), n, 1, inf)), the integral formula and value of a_0, a_n and b_n (six boxes; values to be left in terms of sin(n pi), cos(n pi)), and the series to the third harmonic. Eight algebraic boxes.
+STRUCTURE: One tree `prt1` runs through the eight boxes in order, as in the companion piecewise question: series form, each formula then its value (a wrong formula skips its value), the truncated series, then messages on which values are wrong.
+RANDOMIZATION: k = p/q with `p` 1 to 6 and `q` 1 to 9; half-period `l` 2 to 7; start `c` from -8 to -2.
+ANSWER TESTS: All by algebraic equivalence: the general series; a_0 = k/2; a_n and b_n = (1/l) times the integrals of k cos(n pi t/l), k sin(n pi t/l) over (c+l, c+2l), as unevaluated integrals and as values; the third-harmonic sum from the key's values.
+FEEDBACK: Scores 0.05 for the series form, 0.03 for each formula, 0.17 for each value and 0.35 for the third-harmonic sum, given only when all three values are identical to the key. Messages "Fourier series is correct but ... is wrong" point at wrong values. The general feedback is the same generic theorem as the companion question, written in x, not a worked solution.
+KEYWORDS: Fourier series; Fourier coefficients; period 2l; definite integrals; periodic functions; square wave, Fourier series, square wave, voltage, period, Fourier coefficients, harmonics, signal
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

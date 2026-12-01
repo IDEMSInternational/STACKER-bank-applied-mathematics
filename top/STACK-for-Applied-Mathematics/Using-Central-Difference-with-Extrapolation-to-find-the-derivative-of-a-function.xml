@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Using Central Difference with Extrapolation to find the derivative of a function at a point</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Find the derivative of the function \(f(x) = {@fx@}\) at \(x = {@xx@}\) using the central difference method with extrapolation to the limit. Take \(h = {@float(h)@}\).
+</p>
+<p><b>Note: Give your answer correct to \(2\) decimal places</b></p>
+<p> \(f'({@xx@}) \approx \)  [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>To find the derivative of the function \(f(x) = {@fx@}\) at \(x = {@xx@}\) using the central difference method with extrapolation to the limit, will first calculate the central difference for a small value of \(h={@float(h)@}\) and then use Richardson extrapolation to improve the accuracy.</p>
+<p><strong>Step 1: Central Difference</strong></p>
+<p>The Central Difference formula is given by:</p>
+<p>
+\(\displaystyle
+\begin{align*}
+f'(x) & \approx \frac{f(x + h) - f(x - h)}{2h} \\
+& \approx \frac{f({@float(xxh)@}) - f({@float(x_h)@})}{{@float(h2)@}} \\
+& \approx \frac{{@float(n2)@} - {@float(n3)@}}{{@float(h2)@}} \\
+& \approx {@float(sol1)@}.
+\end{align*}
+\)
+</p>
+
+<p><strong>Step 2: Extrapolation to the Limit</strong></p>
+<p>Now, let's double the step size, \(h = {@float(h2)@}\), and apply the central difference method again.</p>
+<p>
+\(\displaystyle
+\begin{align*}
+f'(x) & \approx \frac{f({@float(xxh2)@}) - f({@float(x_hh)@})}{{@float(h3)@}} \\
+& \approx \frac{{@float(n4)@} - {@float(n5)@}}{{@float(h3)@}} \\
+& \approx {@float(sol2)@}.
+\end{align*}
+\)
+</p>
+
+<p>Now, we can extrapolate to the limit:</p>
+<p>
+\(\displaystyle
+\begin{align*}
+f'(x) & \approx \frac{2h\cdot f'\left(\frac{h}{2}\right) - f(h)}{2h-1},
+\end{align*}
+\)
+</p>
+<p>where \(\displaystyle f'\left(\frac{h}{2}\right) = {@float(sol1)@}\) (from the first step), and \(f(h) = {@float(sol2)@}\) (from the second step).</p>
+<p>
+\(\displaystyle
+\begin{align*}
+f'(x) & \approx \frac{2({@float(h)@}) \big(  {@float(sol1)@} \big)- {@float(sol2)@}}{2({@float(h)@}) - 1} \\
+f'(x) & \approx \frac{{@float(2*h*(sol1))@} - {@float(sol2)@} }{{@float(h2)@} - 1} \\ 
+f'(x) & \approx \frac{{@float(num)@}}{{@float(den)@}} \\
+f'(x) & \approx {@decimalplaces(sol_limit,2)@}
+\end{align*}
+\)
+</p>
+
+<p>So, the derivative at \(x = {@xx@}\) is approximately {@decimalplaces(sol_limit,2)@}.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/*Step 1: Central Difference*/
+c1:rand(6)+2;/*should be <10*/
+c2:c1-1;
+c3:c1+2;
+c4:rand_with_prohib(1,8,[5]);
+pwr1:rand(4)+2;
+pwr2:rand(3)+1;
+fx: c1*x^pwr1 - c3*x + c4;
+xx:rand(3)+1;
+h:c4/10;/*step size*/
+xxh:xx+h;
+x_h:xx-h;
+h2:h*2;
+n1:at(fx,[x=xx]);
+n2:at(fx,[x=xxh]);
+n3:at(fx,[x=x_h]);
+sol1:(n2-n3)/h2;
+/*Step 2: Extrapolation to the Limit*/
+h3:h2*2;
+xxh2:xx+h2;
+x_hh:h*3;
+n4:at(fx,[x=xxh2]);
+n5:at(fx,[x=x_hh]);
+sol2:(n4-n5)/h3;
+num:2*h*(sol1)-sol2;
+den:2*h-1;
+sol_limit:num/den;
+ta:decimalplaces(sol_limit,2);
+
+
+df:diff(fx,x);
+dfx:at(df,[x=xx]);
+]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> Central Difference with Extrapolation:  \(f(x) = {@fx@}\) at \(x = {@xx@}\) and \(h = {@h@}\).</p>
+
+<p> \(f'(x)={@float(ta)@}\) </p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Godfrey Wabwire</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Nixson Kiplagat</p>
+<p id="reviewer">[Juma Zevick]</p>
+<p id="description">Using Central Difference with Extrapolation to find the derivative of a function at a point with given step size.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks for exact derivative </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>dfx</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.7</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style="color:blue">Well done for giving your answer as the exact derivative but that's not necessarily what the question requires, but you still managed to get partial marks.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks for correct 2dp</description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p style="color:blue">Well done for giving your answer correct to \(2\) decimal places.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2098413120</deployedseed>
+    <deployedseed>373653621</deployedseed>
+    <deployedseed>624982819</deployedseed>
+    <deployedseed>522622631</deployedseed>
+    <deployedseed>1106554138</deployedseed>
+    <deployedseed>1027225604</deployedseed>
+    <deployedseed>1321145127</deployedseed>
+    <deployedseed>1434791854</deployedseed>
+    <deployedseed>1120853870</deployedseed>
+    <deployedseed>837072376</deployedseed>
+    <deployedseed>1546919000</deployedseed>
+    <deployedseed>616974093</deployedseed>
+    <deployedseed>1964400298</deployedseed>
+    <deployedseed>899099968</deployedseed>
+    <deployedseed>1144364723</deployedseed>
+    <deployedseed>2069628341</deployedseed>
+    <deployedseed>144385266</deployedseed>
+    <deployedseed>86538845</deployedseed>
+    <deployedseed>65940644</deployedseed>
+    <deployedseed>1436249191</deployedseed>
+    <deployedseed>1375773971</deployedseed>
+    <deployedseed>2001895477</deployedseed>
+    <deployedseed>1504621464</deployedseed>
+    <deployedseed>473560613</deployedseed>
+    <deployedseed>512393946</deployedseed>
+    <deployedseed>909974876</deployedseed>
+    <deployedseed>783605726</deployedseed>
+    <deployedseed>2005566872</deployedseed>
+    <deployedseed>1282709178</deployedseed>
+    <deployedseed>1575284091</deployedseed>
+    <deployedseed>1009347191</deployedseed>
+    <deployedseed>241341739</deployedseed>
+    <deployedseed>1587731554</deployedseed>
+    <deployedseed>1337164435</deployedseed>
+    <deployedseed>1760205047</deployedseed>
+    <deployedseed>1012345666</deployedseed>
+    <deployedseed>480282589</deployedseed>
+    <deployedseed>1459665400</deployedseed>
+    <deployedseed>840087057</deployedseed>
+    <deployedseed>1454940540</deployedseed>
+    <deployedseed>627700301</deployedseed>
+    <deployedseed>1314165191</deployedseed>
+    <deployedseed>1754477938</deployedseed>
+    <deployedseed>1564109621</deployedseed>
+    <deployedseed>1751251780</deployedseed>
+    <deployedseed>805110679</deployedseed>
+    <deployedseed>2021855722</deployedseed>
+    <deployedseed>1457118934</deployedseed>
+    <deployedseed>1313437046</deployedseed>
+    <deployedseed>170058526</deployedseed>
+    <deployedseed>833836995</deployedseed>
+    <deployedseed>1837582009</deployedseed>
+    <deployedseed>1572543938</deployedseed>
+    <deployedseed>93877208</deployedseed>
+    <deployedseed>1106759515</deployedseed>
+    <deployedseed>33286357</deployedseed>
+    <deployedseed>1540151594</deployedseed>
+    <deployedseed>1492132577</deployedseed>
+    <deployedseed>2094808240</deployedseed>
+    <deployedseed>1785193702</deployedseed>
+    <deployedseed>703458672</deployedseed>
+    <deployedseed>257528833</deployedseed>
+    <deployedseed>1747584012</deployedseed>
+    <deployedseed>1967450704</deployedseed>
+    <deployedseed>1986470118</deployedseed>
+    <deployedseed>1483324919</deployedseed>
+    <deployedseed>1349922926</deployedseed>
+    <deployedseed>293072154</deployedseed>
+    <deployedseed>1929584152</deployedseed>
+    <deployedseed>216346674</deployedseed>
+    <deployedseed>1603663087</deployedseed>
+    <deployedseed>1248453094</deployedseed>
+    <deployedseed>1402577108</deployedseed>
+    <deployedseed>472334798</deployedseed>
+    <deployedseed>1089119041</deployedseed>
+    <deployedseed>655806136</deployedseed>
+    <deployedseed>252909206</deployedseed>
+    <deployedseed>262490410</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

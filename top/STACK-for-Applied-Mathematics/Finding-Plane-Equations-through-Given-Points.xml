@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding Plane Equations through Given Points</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Find the vector and Cartesian equations of the plane through the points \(A({@a1@},{@a2@},{@a3@}), \, B({@b1@},{@b2@},{@b3@}),\, C({@c1@},{@c2@},{@c3@}). \)</p>
+<p>Vector equation: [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>
+<p>Cartesian equation: [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Set \(\vec{a}={@a1@} \textbf{i} {@if a2<0 then "-" else "+"@} {@abs(a2)@} \textbf{j} {@if a3<0 then "-" else "+"@} {@abs(a3)@} \textbf{k}, \, \vec{b}={@b1@} \textbf{i} {@if b2<0 then "-" else "+"@} {@abs(b2)@} \textbf{j} {@if b3<0 then "-" else "+"@} {@abs(b3)@}\textbf{k} \) and \(\vec{c}={@c1@} \textbf{i} {@if c2<0 then "-" else "+"@} {@abs(c2)@} \textbf{j} {@if c3<0 then "-" else "+"@} {@abs(c3)@} \textbf{k}.\) Then \(\vec{a}-\vec{b}={@(a1-b1)@} \textbf{i} {@if (a2-b2)<0 then "-" else "+"@}{@abs(a2-b2)@} \textbf{j}{@if (a3-b3)<0 then "-" else "+"@}{@abs(a3-b3)@}\textbf{k}, \, \vec{a}-\vec{c}={@(a1-c1)@} \textbf{i} {@if (a2-c2)<0 then "-" else "+"@}{@abs(a2-c2)@} \textbf{j} {@if (a3-c3)<0 then "-" else "+"@}{@abs(a3-c3)@} \textbf{i}\) and </p>
+<p>\(m=(\vec{a}-\vec{b}) \times (\vec{a}-\vec{c}) = \begin{vmatrix} \textbf{i} & \textbf{j} & \textbf{k}\\ {@a1-b1@} & {@a2-b2@} & {@a3-b3@} \\ {@a1-c1@} & {@a2-c2@} & {@a3-c3@} \end{vmatrix} ={@(((a2-b2)*(a3-c3))-((a2-c2)*(a3-b3)))@} \textbf{i} {@if (((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3)))<0 then "-" else "+"@}{@abs(((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3)))@} \textbf{j} {@if (((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2)))<0 then "-" else "+" @}{@abs(((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2)))@}\textbf{k}.\)</p>
+<p>Thus the vector equation of the plane is </p>
+<p>\( (\vec{r}-\vec{a} ) \cdot m=0 , \)</p>
+<p>with \(\vec{a}={@a1@} \textbf{i} {@if a2<0 then "-" else "+"@} {@abs(a2)@} \textbf{j} {@if a3<0 then "-" else "+"@} {@abs(a3)@} \textbf{k} \) and \(m={@(((a2-b2)*(a3-c3))-((a2-c2)*(a3-b3)))@} \textbf{i} {@if (((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3)))<0 then "-" else "+"@}{@abs(((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3)))@} \textbf{j} {@if (((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2)))<0 then "-" else "+" @}{@abs(((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2)))@}\textbf{k}.\) When expanded, this shows the Cartesian equation to be</p>
+<p>\({@(((a2-b2)*(a3-c3))-((a2-c2)*(a3-b3)))*x@}{@if (((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3)))<0 then "-" else "+"@}{@abs(((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3)))*y@}{@if (((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2)))<0 then "-" else "+" @}{@abs(((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2)))*z@}={@-(-a1*(((a2-b2)*(a3-c3))-((a2-c2)*(a3-b3))))-(-a2*(((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3))))-(-a3*(((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2))))@}.\)</p>
+<p>We could equally well have chosen \(\vec{a}\) or \(\vec{c}\) to be the given point on the plane, when we would have obtained the respective vector equations</p>
+<p>\((\vec{r}-\vec{b}) \cdot m=0 \) and \((\vec{r}-\vec{c})\cdot m=0. \)</p>
+<p>Both of these results are equivalent to \((\vec{r}-\vec{a}) \cdot m=0,\) and they yield the same Cartesian equation </p>
+<p>\({@(((a2-b2)*(a3-c3))-((a2-c2)*(a3-b3)))*x@}{@if (((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3)))<0 then "-" else "+"@}{@abs(((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3)))*y@}{@if (((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2)))<0 then "-" else "+" @}{@abs(((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2)))*z@}={@-(-a1*(((a2-b2)*(a3-c3))-((a2-c2)*(a3-b3))))-(-a2*(((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3))))-(-a3*(((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2))))@}.\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>a1:rand_with_prohib(-3,3,[0,1,-1]);
+a2:rand_with_prohib(-3,3,[0,1,-1]);
+a3:rand_with_prohib(-3,3,[0,1,-1]);
+b1:rand_with_prohib(-3,3,[0,1,-1]);
+b2:rand_with_prohib(-3,3,[0,1,-1]);
+b3:rand_with_prohib(-3,3,[0,1,-1]);
+c1:rand_with_prohib(-3,3,[0,1,-1]);
+c2:rand_with_prohib(-3,3,[0,1,-1]);
+c3:rand_with_prohib(-3,3,[0,1,-1]);
+
+ta1:(r-a)*m=0;
+ta2:(((a2-b2)*(a3-c3))-((a2-c2)*(a3-b3)))*x+(((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3)))*y+(((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2)))*z=-(-a1*(((a2-b2)*(a3-c3))-((a2-c2)*(a3-b3))))-(-a2*(((a1-b1)*(a3-c3))-((a1-c1)*(a3-b3))))-(-a3*(((a1-b1)*(a2-c2))-((a1-c1)*(a2-b2))));</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>Find the vector and Cartesian equations of the plane through the points \(A({@a1@},{@a2@},{@a3@}), \, B({@b1@},{@b2@},{@b3@}),\, C({@c1@},{@c2@},{@c3@}). \)</p>
+<p>Vector equation: \({@ta1@}\)</p>
+<p>Cartesian equation: \({@ta2@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">[Reviewer 1 Name]</p>
+<p id="reviewer">[Reviewer 2 Name]</p>
+<p id="description">This question requires the student to determine the vector and Cartesian equations of planes that pass through the specified points</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description> Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1527544686</deployedseed>
+    <deployedseed>1388365465</deployedseed>
+    <deployedseed>195356255</deployedseed>
+    <deployedseed>1874569544</deployedseed>
+    <deployedseed>47615650</deployedseed>
+    <deployedseed>1574114320</deployedseed>
+    <deployedseed>1380553911</deployedseed>
+    <deployedseed>983170419</deployedseed>
+    <deployedseed>1436157856</deployedseed>
+    <deployedseed>920064415</deployedseed>
+    <deployedseed>1099156673</deployedseed>
+    <deployedseed>730187033</deployedseed>
+    <deployedseed>80954903</deployedseed>
+    <deployedseed>1471257240</deployedseed>
+    <deployedseed>1025669134</deployedseed>
+    <deployedseed>67576578</deployedseed>
+    <deployedseed>1652400648</deployedseed>
+    <deployedseed>1980288607</deployedseed>
+    <deployedseed>1668641462</deployedseed>
+    <deployedseed>1697441259</deployedseed>
+    <deployedseed>268270446</deployedseed>
+    <deployedseed>1290382565</deployedseed>
+    <deployedseed>1203228825</deployedseed>
+    <deployedseed>1941677077</deployedseed>
+    <deployedseed>1370509573</deployedseed>
+    <deployedseed>50140347</deployedseed>
+    <deployedseed>1273997192</deployedseed>
+    <deployedseed>598912589</deployedseed>
+    <deployedseed>855803241</deployedseed>
+    <deployedseed>1960347328</deployedseed>
+    <deployedseed>1297015415</deployedseed>
+    <deployedseed>986838039</deployedseed>
+    <deployedseed>1754946728</deployedseed>
+    <deployedseed>1188858768</deployedseed>
+    <deployedseed>660527177</deployedseed>
+    <deployedseed>52939094</deployedseed>
+    <deployedseed>1568729840</deployedseed>
+    <deployedseed>804908615</deployedseed>
+    <deployedseed>899367372</deployedseed>
+    <deployedseed>1601341171</deployedseed>
+    <deployedseed>126416740</deployedseed>
+    <deployedseed>1986547792</deployedseed>
+    <deployedseed>512813211</deployedseed>
+    <deployedseed>2120809995</deployedseed>
+    <deployedseed>2018678643</deployedseed>
+    <deployedseed>659723049</deployedseed>
+    <deployedseed>1041756445</deployedseed>
+    <deployedseed>2097320551</deployedseed>
+    <deployedseed>1114602386</deployedseed>
+    <deployedseed>1881404513</deployedseed>
+    <deployedseed>633531100</deployedseed>
+    <deployedseed>1932759105</deployedseed>
+    <deployedseed>1979404866</deployedseed>
+    <deployedseed>1508727878</deployedseed>
+    <deployedseed>1373965164</deployedseed>
+    <deployedseed>2136360857</deployedseed>
+    <deployedseed>269280118</deployedseed>
+    <deployedseed>1237017835</deployedseed>
+    <deployedseed>2124384630</deployedseed>
+    <deployedseed>1941296298</deployedseed>
+    <deployedseed>176441528</deployedseed>
+    <deployedseed>316850660</deployedseed>
+    <deployedseed>479697144</deployedseed>
+    <deployedseed>143347107</deployedseed>
+    <deployedseed>1421636380</deployedseed>
+    <deployedseed>2049525953</deployedseed>
+    <deployedseed>426055875</deployedseed>
+    <deployedseed>1491817183</deployedseed>
+    <deployedseed>4318385</deployedseed>
+    <deployedseed>1278975809</deployedseed>
+    <deployedseed>1226889607</deployedseed>
+    <deployedseed>1119703223</deployedseed>
+    <deployedseed>899343151</deployedseed>
+    <deployedseed>1307461116</deployedseed>
+    <deployedseed>2053823561</deployedseed>
+    <deployedseed>1962055567</deployedseed>
+    <deployedseed>717569625</deployedseed>
+    <deployedseed>612830455</deployedseed>
+    <deployedseed>992764691</deployedseed>
+    <deployedseed>490698588</deployedseed>
+    <deployedseed>1563630441</deployedseed>
+    <deployedseed>573383176</deployedseed>
+    <deployedseed>1312567874</deployedseed>
+    <deployedseed>538561038</deployedseed>
+    <deployedseed>676470128</deployedseed>
+    <deployedseed>833534219</deployedseed>
+    <deployedseed>1112172967</deployedseed>
+    <deployedseed>1147704465</deployedseed>
+    <deployedseed>620237579</deployedseed>
+    <deployedseed>1456042317</deployedseed>
+    <deployedseed>1321553647</deployedseed>
+    <deployedseed>471696828</deployedseed>
+    <deployedseed>1479007718</deployedseed>
+    <deployedseed>650526343</deployedseed>
+    <deployedseed>1554175790</deployedseed>
+    <deployedseed>2129463819</deployedseed>
+    <deployedseed>325869366</deployedseed>
+    <deployedseed>793201266</deployedseed>
+    <deployedseed>1388757797</deployedseed>
+    <deployedseed>1743508241</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the largest interval in which 𝑝 must lie to approximate 𝑝 with relative error at most 10^(-a)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[Find the largest interval in which \(p^*\) must lie to approximate \(p\) with relative error at most \(10^{-{@n@}}\) for each of the values, rounded to \({@nsf@}\) significant figures. (Write your answer as an interval, for example \(\text{pmin}\leq p\leq \text{pmax}\)).<br><br>
+<table border="1" cellpadding="15" cellspacing="15">
+<tr>
+           <td>\(\text{Value}\)</td>
+           <td align="center"> \(\text{Interval}\)</td>
+</tr>
+<tr>
+            <td valign="top"> \(p={@p1@}\)</td>
+            <td>  [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</td>
+</tr>
+<tr>
+             <td valign="top"> \(p={@p2@}\)</td>
+             <td>  [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</td>
+</tr>
+<tr>
+            <td valign="top"> \(p={@p3@}\)</td>
+            <td>  [[input:ans3]] [[validation:ans3]][[feedback:prt3]]</td>
+</tr>
+<tr>
+             <td valign="top"> \(p={@p4@}\)</td>
+             <td> [[input:ans4]] [[validation:ans4]][[feedback:prt4]]</td>
+</tr>
+<tr>
+             <td valign="top"> \(p={@k11@}{@p50@}\)</td>
+             <td> [[input:ans5]] [[validation:ans5]][[feedback:prt5]]</td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>For  \(\text{p minimum}\) we have</p>
+<p>\(\text{Relative Error} \, R.E=\frac{|P-P^*|}{P^*}\)</p>
+<p>and for \(\text{p maximum}\) we have</p>
+<p>\(\text{Relative Error} R.E=\frac{-|P-P^*|}{P^*}\)</p>
+<p>Therefore</p>
+<p>for \(p={@p1@} , \text{p minimum} \) will be</p>
+<p>\[10^{-{@n@}}=\frac{|{@p1@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*={@p1@}-P^*\]</p>
+<p>\[10^{-{@n@}}P^*+P^*={@p1@}\]</p>
+<p>\[P^*(10^{-{@n@}}+1)={@p1@}\]</p>
+<p>\[P^*=\frac{{@p1@}}{10^{-{@n@}}+1}={@significantfigures(float((p1)/(10^(-n)+1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \leq {@significantfigures(float((p1)/(10^(-n)+1)),nsf)@}\]</p>
+<p>and \(\text{p maximum}\) will be</p>
+<p>\[10^{-{@n@}}=\frac{-|{@p1@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*={@-p1@}+P^*\]</p>
+<p>\[10^{-{@n@}}P^*-P^*={@-p1@}\]</p>
+<p>\[P^*(10^{-{@n@}}-1)={@-p1@}\]</p>
+<p>\[P^*=\frac{{@-p1@}}{10^{-{@n@}}-1}={@significantfigures(float((-p1)/(10^(-n)-1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \ge {@significantfigures(float((-p1)/(10^(-n)-1)),nsf)@}\]</p>
+<p>for \(p={@p2@} , \text{p minimum} \) will be</p>
+<p>\[10^{-{@n@}}=\frac{|{@p2@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*={@p2@}-P^*\]</p>
+<p>\[10^{-{@n@}}P^*+P^*={@p2@}\]</p>
+<p>\[P^*(10^{-{@n@}}+1)={@p2@}\]</p>
+<p>\[P^*=\frac{{@p2@}}{10^{-{@n@}}+1}={@significantfigures(float((p2)/(10^(-n)+1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \leq {@significantfigures(float((p2)/(10^(-n)+1)),nsf)@}\]</p>
+<p>and \(\text{p maximum}\) will be</p>
+<p>\[10^{-{@n@}}=\frac{-|{@p2@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*={@-p2@}+P^*\]</p>
+<p>\[10^{-{@n@}}P^*-P^*={@-p2@}\]</p>
+<p>\[P^*(10^{-{@n@}}-1)={@-p2@}\]</p>
+<p>\[P^*=\frac{{@-p2@}}{10^{-{@n@}}-1}={@significantfigures(float((-p2)/(10^(-n)-1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \ge {@significantfigures(float((-p2)/(10^(-n)-1)),nsf)@}\]</p>
+<p>for \(p={@p1@} , \text{p minimum} \) will be</p>
+<p>\[10^{-{@n@}}=\frac{|{@p3@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*={@p3@}-P^*\]</p>
+<p>\[10^{-{@n@}}P^*+P^*={@p3@}\]</p>
+<p>\[P^*(10^{-{@n@}}+1)={@p3@}\]</p>
+<p>\[P^*=\frac{{@p3@}}{10^{-{@n@}}+1}={@significantfigures(float((p3)/(10^(-n)+1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \leq {@significantfigures(float((p1)/(10^(-n)+1)),nsf)@}\]</p>
+<p>and \(\text{p maximum}\) will be</p>
+<p>\[10^{-{@n@}}=\frac{-|{@p3@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*={@-p3@}+P^*\]</p>
+<p>\[10^{-{@n@}}P^*-P^*={@-p3@}\]</p>
+<p>\[P^*(10^{-{@n@}}-1)={@-p3@}\]</p>
+<p>\[P^*=\frac{{@-p3@}}{10^{-{@n@}}-1}={@significantfigures(float((-p3)/(10^(-n)-1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \ge {@significantfigures(float((-p3)/(10^(-n)-1)),nsf)@}\]</p>
+<p>for \(p={@p4@} , \text{p minimum} \) will be</p>
+<p>\[10^{-{@n@}}=\frac{|{@p4@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*={@p4@}-P^*\]</p>
+<p>\[10^{-{@n@}}P^*+P^*={@p4@}\]</p>
+<p>\[P^*(10^{-{@n@}}+1)={@p4@}\]</p>
+<p>\[P^*=\frac{{@p1@}}{10^{-{@n@}}+1}={@significantfigures(float((p4)/(10^(-n)+1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \leq {@significantfigures(float((p4)/(10^(-n)+1)),nsf)@}\]</p>
+<p>and \(\text{p maximum}\) will be</p>
+<p>\[10^{-{@n@}}=\frac{-|{@p4@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*={@-p4@}+P^*\]</p>
+<p>\[10^{-{@n@}}P^*-P^*={@-p4@}\]</p>
+<p>\[P^*(10^{-{@n@}}-1)={@-p4@}\]</p>
+<p>\[P^*=\frac{{@-p4@}}{10^{-{@n@}}-1}={@significantfigures(float((-p4)/(10^(-n)-1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \ge {@significantfigures(float((-p4)/(10^(-n)-1)),nsf)@}\]</p>
+<p>for \(p={@k11@}{@p50@} , \text{p minimum} \) will be</p>
+<p>\[10^{-{@n@}}=\frac{|{@k11@}{@p50@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*={@k11@}{@p50@}-P^*\]</p>
+<p>\[10^{-{@n@}}P^*+P^*={@k11@}{@p50@}\]</p>
+<p>\[P^*(10^{-{@n@}}+1)={@k11@}{@p50@}\]</p>
+<p>\[P^*=\frac{{@k11@}{@p50@}}{10^{-{@n@}}+1}={@significantfigures(float((k11*p50)/(10^(-n)+1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \leq {@significantfigures(float((k11*p50)/(10^(-n)+1)),nsf)@}\]</p>
+<p>and \(\text{p maximum}\) will be</p>
+<p>\[10^{-{@n@}}=\frac{-|{@k11@}{@p50@}-P^*|}{P^*}\]</p>
+<p>\[10^{-{@n@}}P^*=-{@k11@}{@p50@}+P^*\]</p>
+<p>\[10^{-{@n@}}P^*-P^*=-{@k11@}{@p50@}\]</p>
+<p>\[P^*(10^{-{@n@}}-1)=-{@k11@}{@p50@}\]</p>
+<p>\[P^*=\frac{-{@k11@}{@p50@}}{10^{-{@n@}}-1}={@significantfigures(float(-(k11*p50)/(10^(-n)-1)),nsf)@}\]</p>
+<p>\[\text{Therefore} \,\, P \ge {@significantfigures(float((-(k11*p50))/(10^(-n)-1)),nsf)@}\]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* The tolerance value */
+n:rand([3,4,5,6])
+eps:10^(-n)
+
+/* Number of significant figures to keep */
+nsf:n+1+rand(8-n)
+
+coffs:[1,3/2,2,5/2,3,7/2,4,9/2,5,11/2,6,13/2,7,15/2,8,17/2,9,19/2]
+/* Value to compute its range */
+p1:rand(coffs)*%pi
+
+/* Change in the value p = p1 */
+deltap:abs(p1*eps)
+
+/* minimum value of the range */
+pmin:significantfigures(p1-deltap,nsf)
+
+/* maximum value of the range */
+pmax:significantfigures(p1+deltap,nsf)
+
+/* Expression is given as inequality describing the range as teacher's answer */
+ta1:if abs(pmin-pmax) >= eps then p>=pmin and p<=pmax else p=pmin
+/* ------------------------------------------------------------------------------------------------------*/
+/* value p = e */
+p2:rand(coffs)*%e
+
+/* Change in the value p=p2*/
+deltap:abs(p2*eps)
+
+/* minimum value of the range */
+pmin:significantfigures(p2-deltap,nsf)
+
+/* maximum value of the range */
+pmax:significantfigures(p2+deltap,nsf)
+
+/* Expression is given as inequality describing the range as teacher's answer */
+ta2:if abs(pmin-pmax) >= eps then p>=pmin and p<=pmax else p=pmin
+/* ------------------------------------------------------------------------------------------------------*/
+
+/* value p = 900 */
+p3:rand([1,2,3,4,5,6,7,8])*900
+
+/* Change in the value in p=p3 */
+deltap:abs(p3*eps)
+
+/* minimum value of the range */
+pmin:significantfigures(p3-deltap,nsf)
+
+/* maximum value of the range */
+pmax:significantfigures(p3+deltap,nsf)
+
+/* Expression is given as inequality describing the range as teacher's answer */
+ta3:if abs(pmin-pmax) >= eps then p>=pmin and p<=pmax else p=pmin
+/* ------------------------------------------------------------------------------------------------------*/
+
+/* value p = 1500 */
+p4:rand([1,2,3,4,5,6,7,8])*1500
+
+/* Change in the value in p=p4 */
+deltap:abs(p4*eps)
+
+/* minimum value of the range */
+pmin:significantfigures(p4-deltap,nsf)
+
+/* maximum value of the range */
+pmax:significantfigures(p4+deltap,nsf)
+
+/* Expression is given as inequality describing the range as teacher's answer */
+ta4:if abs(pmin-pmax) >= eps then p>=pmin and p<=pmax else p=pmin
+/* ------------------------------------------------------------------------------------------------------*/
+
+/* value p = n*sqrt(2) */
+k1:rand(coffs)
+if is(k1=1) then k11:"" else k11:k1
+p50:sqrt(2)
+p5:k1*p50
+
+/* Change in the value p=p5 */
+deltap:abs(p5*eps)
+
+/* minimum value of the range */
+pmin:significantfigures(p5-deltap,nsf)
+
+/* maximum value of the range */
+pmax:significantfigures(p5+deltap,nsf)
+
+/* Expression is given as inequality describing the range as teacher's answer */
+ta5:if abs(pmin-pmax) >= eps then p>=pmin and p<=pmax else p=pmin]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>The largest interval in which \(p^*\) must lie to approximate \(p\) with relative error at most \(10^{-{@n@}}\) for each of the values, rounded to \({@nsf@}\) significant figures.</p>.
+<p>for \(p={@p1@}\) , \({@significantfigures(float((-p1)/(10^(-n)-1)),nsf)@} \leq P \leq {@significantfigures(float((p1)/(10^(-n)+1)),nsf)@}\)</p>
+<p>for \(p={@p2@}\) , \({@significantfigures(float((-p2)/(10^(-n)-1)),nsf)@} \leq P \leq {@significantfigures(float((p2)/(10^(-n)+1)),nsf)@}\)</p>
+<p>for \(p={@p3@}\) , \({@significantfigures(float((-p3)/(10^(-n)-1)),nsf)@} \leq P \leq {@significantfigures(float((p3)/(10^(-n)+1)),nsf)@}\)</p>
+<p>for \(p={@p4@}\) , \({@significantfigures(float((-p4)/(10^(-n)-1)),nsf)@} \leq P \leq {@significantfigures(float((p4)/(10^(-n)+1)),nsf)@}\)</p>
+<p>for \(p={@p5@}\) , \({@significantfigures(float(-(k11*p50)/(10^(-n)-1)),nsf)@} \leq P \leq {@significantfigures(float((k11*p50)/(10^(-n)+1)),nsf)@}\)</p>
+]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Wastalas Motognon</p>
+<p id="description">Finding the largest interval in which 𝑝∗ must lie to approximate 𝑝 with relative error at most 10^(-a) for each of the values, rounded to given significant figures.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>ta4</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer */</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>ta5</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>116172670</deployedseed>
+    <deployedseed>251257294</deployedseed>
+    <deployedseed>365337872</deployedseed>
+    <deployedseed>213814920</deployedseed>
+    <deployedseed>1450446162</deployedseed>
+    <deployedseed>625881714</deployedseed>
+    <deployedseed>1747724170</deployedseed>
+    <deployedseed>2081073178</deployedseed>
+    <deployedseed>1304266012</deployedseed>
+    <deployedseed>1425393409</deployedseed>
+    <deployedseed>2138484803</deployedseed>
+    <deployedseed>2063990868</deployedseed>
+    <deployedseed>1032794198</deployedseed>
+    <deployedseed>1912988387</deployedseed>
+    <deployedseed>667616036</deployedseed>
+    <deployedseed>411216235</deployedseed>
+    <deployedseed>1212999415</deployedseed>
+    <deployedseed>1577377531</deployedseed>
+    <deployedseed>1542977456</deployedseed>
+    <deployedseed>718778788</deployedseed>
+    <deployedseed>553724991</deployedseed>
+    <deployedseed>1444263874</deployedseed>
+    <deployedseed>1468915122</deployedseed>
+    <deployedseed>2049925374</deployedseed>
+    <deployedseed>1409628239</deployedseed>
+    <deployedseed>295198925</deployedseed>
+    <deployedseed>878274612</deployedseed>
+    <deployedseed>1330464001</deployedseed>
+    <deployedseed>2049680221</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

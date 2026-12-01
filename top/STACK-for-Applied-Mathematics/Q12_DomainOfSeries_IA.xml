@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Q12_DomainOfSeries_IA</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[Find the domain of the function \(f\) defined by \[f(x)={@ser@}\]
+
+<table>
+<tr>
+<td>The domain of \(f(x)\) is  \(x:~\) </td><td>[[input:ans6]] </td>
+</tr>
+
+<tr>
+<td> [[validation:ans6]]</td><td>[[feedback:prt1]]</td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2018080600</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* series problem */
+aa:rand_with_prohib(-8,8,[0]);
+bb:2+rand(8);
+cc:2+rand(8);
+
+/* The series */
+/* nthterm:(x+aa)^n/((n+bb)*cc^n) */ 
+nthterm:(x+aa)^n/(n^bb*cc^n);
+ser:intosum('sum(nthterm,n,1,inf));
+
+/* test:[[1,true,"Absolute convegence test"], [2,false,"Integral test"], [3,false,"Comparison test"], [4,false,"Comparison test"], [5,false,"Root test"],[6,false,"nth term test"],[7,false,"Alternating series test"],[8,false,"Ratio test"]]; */
+/* test:random_permutation(test); */
+
+/* Comparison expression */
+/* absconv:abs(a[n+1]/a[n])=ratsimp(abs(ev(nthterm,n=n+1)/nthterm)); */
+
+/* definite integral value */
+/* intval:limit(rhs(absconv),n,inf); */
+
+/* interval of convergence */
+intconv: x > -cc-aa and x < cc-aa]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@nthterm@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> <b style="color:#996515">well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> <b style="color:#996515">partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>intconv</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>5</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>intconv</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1.0000000</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1687196795</deployedseed>
+    <deployedseed>1274401176</deployedseed>
+    <deployedseed>312695300</deployedseed>
+    <deployedseed>1775249908</deployedseed>
+    <deployedseed>1451430822</deployedseed>
+    <deployedseed>1837423750</deployedseed>
+    <deployedseed>1337418822</deployedseed>
+    <deployedseed>1357081714</deployedseed>
+    <deployedseed>1462953534</deployedseed>
+    <deployedseed>59627792</deployedseed>
+    <deployedseed>993156655</deployedseed>
+    <deployedseed>1974341062</deployedseed>
+    <deployedseed>1760604211</deployedseed>
+    <deployedseed>1064921990</deployedseed>
+    <deployedseed>1087111552</deployedseed>
+    <deployedseed>33432587</deployedseed>
+    <deployedseed>2082637346</deployedseed>
+    <deployedseed>1429305113</deployedseed>
+    <deployedseed>2094177944</deployedseed>
+    <deployedseed>2082433057</deployedseed>
+    <deployedseed>680850198</deployedseed>
+    <deployedseed>1751152598</deployedseed>
+    <deployedseed>1509393134</deployedseed>
+    <deployedseed>1385802398</deployedseed>
+    <deployedseed>784979715</deployedseed>
+    <deployedseed>1668936326</deployedseed>
+    <deployedseed>1550299607</deployedseed>
+    <deployedseed>1302122219</deployedseed>
+    <deployedseed>2118752375</deployedseed>
+    <deployedseed>596299399</deployedseed>
+    <deployedseed>1777193990</deployedseed>
+    <deployedseed>666628969</deployedseed>
+    <deployedseed>130621043</deployedseed>
+    <deployedseed>683773142</deployedseed>
+    <deployedseed>362500694</deployedseed>
+    <deployedseed>1048744260</deployedseed>
+    <deployedseed>485406590</deployedseed>
+    <deployedseed>1359226246</deployedseed>
+    <deployedseed>517823883</deployedseed>
+    <deployedseed>1028583318</deployedseed>
+    <deployedseed>1659241448</deployedseed>
+    <deployedseed>679904284</deployedseed>
+    <deployedseed>659480504</deployedseed>
+    <deployedseed>1527358168</deployedseed>
+    <deployedseed>2014530017</deployedseed>
+    <deployedseed>1052205374</deployedseed>
+    <deployedseed>1743054141</deployedseed>
+    <deployedseed>942119854</deployedseed>
+    <deployedseed>1927776768</deployedseed>
+    <deployedseed>396818720</deployedseed>
+    <deployedseed>285846154</deployedseed>
+    <deployedseed>1397034987</deployedseed>
+    <deployedseed>1608205566</deployedseed>
+    <deployedseed>1859917812</deployedseed>
+    <deployedseed>244744556</deployedseed>
+    <deployedseed>1870606046</deployedseed>
+    <deployedseed>23178763</deployedseed>
+    <deployedseed>1380114851</deployedseed>
+    <deployedseed>1266355741</deployedseed>
+    <deployedseed>1792586140</deployedseed>
+    <deployedseed>980962947</deployedseed>
+    <deployedseed>1298206298</deployedseed>
+    <deployedseed>1906436127</deployedseed>
+    <deployedseed>728047848</deployedseed>
+    <deployedseed>823362145</deployedseed>
+    <deployedseed>519064308</deployedseed>
+    <deployedseed>1842150614</deployedseed>
+    <deployedseed>1193831194</deployedseed>
+    <deployedseed>2146629058</deployedseed>
+    <deployedseed>1996856216</deployedseed>
+    <deployedseed>298077933</deployedseed>
+    <deployedseed>1129851009</deployedseed>
+    <deployedseed>857686196</deployedseed>
+    <deployedseed>1713586994</deployedseed>
+    <deployedseed>1819282391</deployedseed>
+    <deployedseed>1553776932</deployedseed>
+    <deployedseed>924221063</deployedseed>
+    <deployedseed>1387784789</deployedseed>
+    <deployedseed>1651036081</deployedseed>
+    <deployedseed>641938669</deployedseed>
+    <deployedseed>1179970995</deployedseed>
+    <deployedseed>2067467768</deployedseed>
+    <deployedseed>931789345</deployedseed>
+    <deployedseed>1631993531</deployedseed>
+    <deployedseed>566705903</deployedseed>
+    <deployedseed>1800929365</deployedseed>
+    <deployedseed>630231906</deployedseed>
+    <deployedseed>725116054</deployedseed>
+    <deployedseed>1527995731</deployedseed>
+    <deployedseed>1853898132</deployedseed>
+    <deployedseed>794010228</deployedseed>
+    <deployedseed>588363031</deployedseed>
+    <deployedseed>1878190231</deployedseed>
+    <deployedseed>1562745100</deployedseed>
+    <deployedseed>19758371</deployedseed>
+    <deployedseed>263496579</deployedseed>
+    <deployedseed>335763275</deployedseed>
+    <deployedseed>143544513</deployedseed>
+    <deployedseed>888978959</deployedseed>
+    <deployedseed>1959623674</deployedseed>
+    <deployedseed>1126674860</deployedseed>
+  </question>
+</quiz>

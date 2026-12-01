@@ -1,0 +1,9 @@
+GOAL: The student differentiates a vector function component by component, including a constant k-component, then gives the simplified magnitude of the derivative.
+DESCRIPTION: F(t) = (cos(at) or sin(at)) i + (t^b or b t) j - e^c k is given. Part a: the student types the i, j and k components of dF/dt in three boxes. Part b: the magnitude of F'(t), "simplifying as much as possible". Four algebraic boxes, no decimals.
+STRUCTURE: `prt1` marks the three components together. `prt2` marks the magnitude against the length of the student's own vector from part a (follow-through).
+RANDOMIZATION: `a` is from 1 to 5, `b` from 2 to 10 and `c` from 1 to 9. The i component is cos or sin and the j component is t^b or b t, each chosen at random.
+ANSWER TESTS: Part a: the vector of three answers, AlgEquiv against `ta1` (all or nothing). Part b: EqualComAss against the simplified length of the student's own vector gives 1. Otherwise, AlgEquiv to that length gives 0.5. Otherwise, AlgEquiv to the true magnitude `ta2` gives 1.
+FEEDBACK: If the k component was differentiated as though it were -e^(ct), a message says the component is constant (0 marks). An unsimplified magnitude earns 0.5 with the simplified form shown. A magnitude that is right while the vector is wrong earns full marks, with a message that says "some marks". The worked solution differentiates each component, notes that the constant gives 0, and computes the magnitude. Penalty 0.1.
+KEYWORDS: vector-valued functions, componentwise differentiation, derivatives of sin, cos and powers, derivative of a constant, magnitude of a vector, simplifying square roots, vector function, derivative, magnitude, norm, velocity vector, i j k components, differentiation, speed
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

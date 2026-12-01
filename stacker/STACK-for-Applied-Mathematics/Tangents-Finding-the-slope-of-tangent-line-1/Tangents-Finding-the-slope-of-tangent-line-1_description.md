@@ -1,0 +1,9 @@
+GOAL: The student finds the slope of the tangent to the polar curve r = a sin(theta) at a given angle, via the parametric form and dy/dx = (dy/dtheta)/(dx/dtheta).
+DESCRIPTION: For r = a sin(theta) at theta = pi/6, pi/3 or pi/2, the student types x and y in terms of theta, dy/dtheta, dx/dtheta, dy/dx as a quotient in theta, dy/dx at the given angle, and finally the slope. There are 7 algebraic boxes. For example, at pi/6 the slope is sqrt(3).
+STRUCTURE: The steps are shown together in order, with one tree for each box. `prt6` looks at the dy/dx box (`ans5`) only to choose its message. Its mark comes from the evaluated value alone.
+RANDOMIZATION: `a` is 2, 3 or 4. `bd` is pi/3, pi/2 or pi/6. At pi/2 the slope is 0, and dx/dtheta = a cos(2theta) is never 0 for these angles.
+ANSWER TESTS: Every box is tested for algebraic equivalence with its key, in any equivalent form. x = a sin(theta)cos(theta), y = a sin(theta)^2, dy/dtheta and dx/dtheta are the raw derivatives, dy/dx is their quotient, and the value and the slope are both `dif_yx`. Decimals are refused.
+FEEDBACK: The trees recognise x and y swapped (`prt1`, `prt2`) and dy/dtheta and dx/dtheta swapped (`prt3`, `prt4`), each with 0 marks and a message. In `prt6`, a wrong value gets "You have not computed well dy/dx" or "computed dy/dx correctly, but fail to evaluate it", depending on the dy/dx box. Penalty 0.1. The worked solution goes through each step.
+KEYWORDS: polar curves; parametric form x = r cos(theta), y = r sin(theta); product rule; dy/dx as (dy/dtheta)/(dx/dtheta); exact trigonometric values, polar curve, slope of tangent, parametric form, dy/dx, derivative with respect to theta, polar coordinates, tangent line
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

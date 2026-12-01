@@ -1,0 +1,9 @@
+GOAL: The student names a quadric surface from its equation and, for x^2 + y^2 = z, finds its traces in the coordinate planes, names the curves and then the surface.
+DESCRIPTION: Part 1 shows an ellipsoid x^2/a^2 + y^2/b^2 + z^2/c^2 = 1 with random a, b, c, and the student picks its type from a dropdown (elliptic cone, elliptic paraboloid, parabola, ellipsoid). Part 2 takes the fixed surface x^2 + y^2 = z. The student types the equation of its trace in the xy-plane (z = 0; the text says it is a point at the origin), the trace in the xz-plane (y = 0) with its curve type from a dropdown, the trace in the yz-plane (x = 0) with its curve type, and finally the surface type from a dropdown.
+STRUCTURE: Seven boxes in two parts shown together. `prt1` marks the first surface. `prt2` the xy trace, `prtA` the xz trace and its type, `prtB` the yz trace and its type, `prt7` the second surface. None is marked from another's answer.
+RANDOMIZATION: `a` is an integer 1..5, `b` the square root of an integer 1..5 (so b^2 is an integer), `c` an integer 3..8. Part 2 is fixed. The options of every dropdown are shuffled.
+ANSWER TESTS: The dropdowns need the right option: ellipsoid, parabola, parabola, paraboloid. The trace equations are compared by algebraic equivalence with x^2+y^2=0, x^2=z and y^2=z.
+FEEDBACK: In `prtA` and `prtB` the equation and the curve type are worth 0.5 each, with a message for a wrong equation ("equation of the plane") and for a wrong choice. The other trees give 1 or 0. Penalty 0.1. The worked solution takes traces z = k, y = k, x = k of the ellipsoid to show it is bounded, then the three traces of x^2 + y^2 = z.
+KEYWORDS: quadric surfaces, ellipsoid, paraboloid, traces in coordinate planes, parabolas, quadric surface, ellipsoid, paraboloid, traces, cross sections, parabola, 3D surfaces
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

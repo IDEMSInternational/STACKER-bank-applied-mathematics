@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Calculating Perpendicular Vector using Cross Product in 3D Space</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p> Given the vectors \(a\) and \(b\) such that \(a={@a_vector@}\) and \(b={@b_vector@}\).</p>
+<p> Use the cross product to find a non-zero vector \(u\) that is perpendicular to both \(a\) and \(b\).</p>
+
+<p> \(u=\) [[input:ans1]] \( \textbf{i}\) + [[input:ans2]]\( \textbf{j}\) + [[input:ans3]] \( \textbf{k}\)  [[validation:ans1]] [[validation:ans2]] [[validation:ans3]] [[feedback:ans1]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+
+<p> Given the vectors \(a\) and \(b\) such that \(a={@a_vector@}\) and \(b={@b_vector@}\). </p>
+<p> \( \begin{align} \displaystyle \vec{a} \times \vec{b} =\begin{vmatrix}\overset{+}i & \overset{-}j & \overset{+}k \\ {@a_x@} & {@a_y@} & {@a_z@} \\ {@b_x@} & {@b_y@} &{@b_z@}\end{vmatrix} &= i \begin{vmatrix}  {@a_y@} & {@a_z@} \\ {@b_y@} &{@b_z@}\end{vmatrix}-j \begin{vmatrix} {@a_x@} & {@a_z@} \\ {@b_x@}&{@b_z@}\end{vmatrix}+k \begin{vmatrix} {@a_x@} & {@a_y@}  \\ {@b_x@} & {@b_y@} \end{vmatrix} \\ &=i({@a_y*b_z@}{@if (b_y*a_z)<0 then "+" else "-"@}{@abs(b_y*a_z)@})-j({@a_x*b_z@}{@if (b_x*a_z)<0 then "+" else "-"@}{@abs(b_x*a_z)@})+k({@a_x*b_y@}{@if (b_x*a_y)<0 then "+" else "-"@}{@abs(b_x*a_y)@})\\ &= {@(a_y*b_z)-(b_y*a_z)@}i{@if ((a_x*b_z)-(b_x*a_z))<0 then "+" else "-"@}{@abs((a_x*b_z)-(b_x*a_z))@}j{@if ((a_x*b_y)-(b_x*a_y))<0 then "-" else "+"@}{@abs((a_x*b_y)-(b_x*a_y))@}k \end{align}\)<p>
+<p>This vector is perpendicular to both \(a\) and \(b\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>/*Coordinates of a vector a*/
+a_x: rand_with_prohib(-5,5,[0]);
+a_y: rand_with_prohib(-6,5,[0]);
+a_z: rand_with_prohib(-4,7,[0]);
+
+/*Coordinates of a vector b*/
+b_x: rand_with_prohib(-5,5,[0,a_x]);
+b_y: rand_with_prohib(-4,5,[0,a_y]);
+b_z: rand_with_prohib(-9,9,[0,a_z]);
+
+/*Coordinates of a vector c*/
+c_x: rand_with_prohib(-8,5,[0,a_x,b_x]);
+c_y: rand_with_prohib(-5,5,[0,a_y,b_y]);
+c_3:b_z*c_y/b_y;
+c1_3:b_z*c_x/b_x;
+c_z: rand_with_prohib(-6,7,[0,c_3, c1_3,a_z,b_z]);
+
+/*Precise the vectors a, b and c*/
+/*Definition of function to compute cross_product*/
+cross(u, v) := [u[2] * v[3] - v[2] * u[3], v[1] * u[3] - u[1] * v[3], u[1] * v[2] - v[1] * u[2]];
+ordergreat(i,j,k);
+a_mat: [a_x,a_y,a_z];
+b_mat: [b_x,b_y,b_z];
+
+c_mat:matrix([c_x],[c_y],[c_z]);
+ijk:matrix([i],[j],[k]);
+
+/*Constructionof vector*/
+a_vector: a_x*i+a_y*j+a_z*k;
+b_vector: b_x*i+b_y*j+b_z*k;
+u: x*i+y*j+z*k;
+/*Worked solution*/
+
+
+u_matrix: ev(cross(a_mat,b_mat),simp);
+ta1:u_matrix[1];
+ta2:u_matrix[2];
+ta3:u_matrix[3];</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> \(a={@a_vector@}\) and \(b={@b_vector@}\).</p>
+<p> \(u={@(a_y*b_z)-(b_y*a_z)@}i{@if ((a_x*b_z)-(b_x*a_z))<0 then "+" else "-"@}{@abs((a_x*b_z)-(b_x*a_z))@}j{@if ((a_x*b_y)-(b_x*a_y))<0 then "-" else "+"@}{@abs((a_x*b_y)-(b_x*a_y))@}k\)]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Emmaculate Odhiambo</p>
+<p id="concept">N/A</p>
+<p id="reviewer"></p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">This question requires the student to determine the volume of a parallelepiped using the provided edge vectors a,b and c, which represent the three coterminous edges of the parallelepiped.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>symi</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta3</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>ans1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>is_zero:is(ans1=0 and ans2=0 and ans3=0);
+
+/*Node 1: Checks for the correct answer*/
+dot_product_with_a: ratsimp((a_x*ans1)+(a_y*ans2)+(a_z*ans3));
+dot_product_with_b: ratsimp((b_x*ans1)+(b_y*ans2)+(b_z*ans3));
+is_correct:is(dot_product_with_a=0 and dot_product_with_b=0);
+
+/*Node 2:Checks if the answer is  orthogonal to vector a*/
+is_orthogonal_to_a:is(dot_product_with_a=0);
+/*Node 3:Checks if the answer is  orthogonal to vector b*/
+is_orthogonal_to_b:is(dot_product_with_b=0);</text>
+      </feedbackvariables>
+      <node>
+        <name>3</name>
+        <description>Checks that answer is non-zero</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_zero</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>ans1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text>Your vector is 0, but you were meant to give a non-zero vector.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>0</falsenextnode>
+        <falseanswernote>ans1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_correct</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>ans1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>ans1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks if the answer is  orthogonal to vector a</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthogonal_to_a</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>ans1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>ans1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your input is not orthogonal to vector \(a\) </p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Checks if the answer is  orthogonal to vector b</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>is_orthogonal_to_b</sans>
+        <tans>true</tans>
+        <testoptions></testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>ans1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>ans1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Your input is not orthogonal to vector \(b\) </p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1827275556</deployedseed>
+    <deployedseed>521972454</deployedseed>
+    <deployedseed>1134604171</deployedseed>
+    <deployedseed>675749237</deployedseed>
+    <deployedseed>1065362904</deployedseed>
+    <deployedseed>1083510658</deployedseed>
+    <deployedseed>896534405</deployedseed>
+    <deployedseed>645727092</deployedseed>
+    <deployedseed>1341540140</deployedseed>
+    <deployedseed>460724512</deployedseed>
+    <deployedseed>1558111497</deployedseed>
+    <deployedseed>1010261821</deployedseed>
+    <deployedseed>2142497360</deployedseed>
+    <deployedseed>1317192495</deployedseed>
+    <deployedseed>293933576</deployedseed>
+    <deployedseed>700445650</deployedseed>
+    <deployedseed>1971778027</deployedseed>
+    <deployedseed>714300691</deployedseed>
+    <deployedseed>2073605543</deployedseed>
+    <deployedseed>1484136090</deployedseed>
+    <deployedseed>2011612268</deployedseed>
+    <deployedseed>1835299776</deployedseed>
+    <deployedseed>748497683</deployedseed>
+    <deployedseed>581489336</deployedseed>
+    <deployedseed>649646469</deployedseed>
+    <deployedseed>1195024244</deployedseed>
+    <deployedseed>1144799571</deployedseed>
+    <deployedseed>1837628476</deployedseed>
+    <deployedseed>951394115</deployedseed>
+    <deployedseed>1165506903</deployedseed>
+    <deployedseed>770144273</deployedseed>
+    <deployedseed>288393341</deployedseed>
+    <deployedseed>640889885</deployedseed>
+    <deployedseed>1106932329</deployedseed>
+    <deployedseed>760329368</deployedseed>
+    <deployedseed>1287849563</deployedseed>
+    <deployedseed>2006414891</deployedseed>
+    <deployedseed>1429463267</deployedseed>
+    <deployedseed>2101111679</deployedseed>
+    <deployedseed>1748353498</deployedseed>
+    <deployedseed>143391610</deployedseed>
+    <deployedseed>278071611</deployedseed>
+    <deployedseed>2062092414</deployedseed>
+    <deployedseed>893064540</deployedseed>
+    <deployedseed>288741829</deployedseed>
+    <deployedseed>27658841</deployedseed>
+    <deployedseed>586299269</deployedseed>
+    <deployedseed>1426659264</deployedseed>
+    <deployedseed>1830474680</deployedseed>
+    <deployedseed>1289968075</deployedseed>
+    <deployedseed>879484666</deployedseed>
+    <deployedseed>1007747266</deployedseed>
+    <deployedseed>439789010</deployedseed>
+    <deployedseed>1104448115</deployedseed>
+    <deployedseed>1558543915</deployedseed>
+    <deployedseed>44500102</deployedseed>
+    <deployedseed>974364576</deployedseed>
+    <deployedseed>725123783</deployedseed>
+    <deployedseed>1355495807</deployedseed>
+    <deployedseed>2122592848</deployedseed>
+    <deployedseed>2098598088</deployedseed>
+    <deployedseed>1808593703</deployedseed>
+    <deployedseed>1970576731</deployedseed>
+    <deployedseed>1169544801</deployedseed>
+    <deployedseed>1968808333</deployedseed>
+    <deployedseed>858838853</deployedseed>
+    <deployedseed>1724152450</deployedseed>
+    <deployedseed>649342709</deployedseed>
+    <deployedseed>1457807926</deployedseed>
+    <deployedseed>1396512296</deployedseed>
+    <deployedseed>1313900594</deployedseed>
+    <deployedseed>1095869954</deployedseed>
+    <deployedseed>269172585</deployedseed>
+    <deployedseed>56990773</deployedseed>
+    <deployedseed>1289162589</deployedseed>
+    <deployedseed>822724702</deployedseed>
+    <deployedseed>1595295389</deployedseed>
+    <deployedseed>1630591473</deployedseed>
+    <deployedseed>711660257</deployedseed>
+    <deployedseed>1181726258</deployedseed>
+    <deployedseed>655973910</deployedseed>
+    <deployedseed>1048867486</deployedseed>
+    <deployedseed>1684938108</deployedseed>
+    <deployedseed>1720888046</deployedseed>
+    <deployedseed>2058668440</deployedseed>
+    <deployedseed>288834976</deployedseed>
+    <deployedseed>1679266291</deployedseed>
+    <deployedseed>2035962836</deployedseed>
+    <deployedseed>1821309390</deployedseed>
+    <deployedseed>1265300284</deployedseed>
+    <deployedseed>1893970617</deployedseed>
+    <deployedseed>1307600436</deployedseed>
+    <deployedseed>903160264</deployedseed>
+    <deployedseed>985578643</deployedseed>
+    <deployedseed>200982694</deployedseed>
+    <deployedseed>1108602256</deployedseed>
+    <deployedseed>1315643762</deployedseed>
+    <deployedseed>1829606451</deployedseed>
+    <deployedseed>976015498</deployedseed>
+    <deployedseed>599497992</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+    </qtest>
+  </question>
+</quiz>

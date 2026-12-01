@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Apply Gauss forward interpolation formula</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Apply Gauss forward interpolation formula to find \( y({@x_val@})\) for the following data.</p>
+<div>
+
+<style>
+     table, th, td {
+        text-align: center;
+    }
+</style>
+
+ <table cellspacing="1" cellpadding="8" border="1">
+
+        <colgroup>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+            <col>
+        </colgroup>
+        <tbody>
+            <tr>
+                <td>\( x \)</td>
+                <td>\( {@x_0@} \)</td>
+                <td>{@x_1@}</td>
+                <td>\( {@x_2@} \)</td>
+                <td>{@x_3@}</td>
+            </tr>
+            <tr>
+                <td>\( y \)</td>
+                <td>\( {@y_0@} \)</td>
+                <td>{@y_1@}</td>
+                <td>\( {@y_2@} \)</td>
+                <td>{@y_3@}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<br>
+<p><em>Note: Round your answer if possible. </em><p>
+ <br> \( y({@x_val@})=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+Apply Gauss forward interpolation formula to find \( y({@x_val@})\)
+<div>
+<style>
+     table, th, td {
+        text-align: center;
+    }
+</style>
+ <table cellspacing="1" cellpadding="8" border="1">
+ <colgroup>
+            <col>
+            <col>
+             <col>
+            <col>
+             <col>
+               <col>
+           </colgroup>
+        <tbody>
+   <tr>
+    <td> \( x \)</td>
+    <td>\( {@x_0@} \)</td>
+    <td> {@x_1@}</td>
+   <td>\( {@x_2@} \)</td>
+    <td> {@x_3@}</td>
+      </tr>
+  <tr>
+          <td> \( y \)</td>
+    <td>\( {@y_0@} \)</td>
+    <td> {@y_1@}</td>
+   <td>\( {@y_2@} \)</td>
+    <td> {@y_3@}</td>
+  </tr>
+ </tbody>
+</table>
+</div>
+<br>
+<p> Here \(h=4\). To find \( y({@x_val@}) \) take the origin \(x_{0}={@x_val0@}\).</p>
+<p> At \( \displaystyle x={@x_val@}, p=\frac{x-x_{0}}{h}={@p@}\)</p>
+<p>Apply Gauss forward formula,</p>
+<p>\(\displaystyle y_{p} = y_{0} + \begin{pmatrix} p \\ 1\\	\end{pmatrix} \Delta y_{0} + \begin{pmatrix} p \\ 2\\	\end{pmatrix} \Delta^{2} y_{-1} + \begin{pmatrix} p+1 \\ 3\\	\end{pmatrix} \Delta^{3} y_{-1}+ \cdots\)</p>
+<p>Central difference table</p>
+<div>
+    <table width="500" cellspacing="1" cellpadding="5" border="1">
+ <colgroup>
+            <col>
+            <col>
+             <col>
+            <col>
+             <col>
+            <col>
+    </colgroup>
+        <tbody>
+  <tr>
+    <th>\( x\)</th>
+    <th>\(\displaystyle p= \frac{x-{@x_val0@}}{4} \)</th>
+    <th>\( y \)</th>
+    <th>\( \Delta y\)</th>
+    <th>\( \Delta y^2 \)</th>
+    <th>\( \Delta y^3\)</th>
+  </tr>
+  <tr>
+    <td>\( {@x_0@} \)</td>
+    <td>\( {@p_0@} \)</td>
+    <td> \( {@y_0@} \)</td>
+    <td></td>
+    <td></td>
+     <td></td>
+  </tr>
+  <tr>
+         <td></td>
+        <td></td>
+        <td></td>
+        <td>\( {@delta_1_y0@}\)</td>
+        <td></td>
+        <td></td>
+  </tr>
+  <tr>
+         <td>\( {@x_1@} \)</td>
+    <td> \( {@p_1@} \)</td>
+    <td> \( {@y_1@} \)</td>
+    <td></td>
+     <td >\({@delta_2_y0@}\)</td>
+     <td></td>
+  </tr>
+<tr>
+         <td></td>
+        <td></td>
+        <td></td>
+        <td>\( {@delta_1_y1@} \)</td>
+        <td></td>
+     <td>\({@delta_3_y0@}\)</td>
+  </tr>
+  <tr>
+   <td>\( {@x_2@} \)</td>
+    <td> \( {@p_2@} \)</td>
+    <td> \( {@y_2@} \)</td>
+    <td></td>
+     <td>\({@delta_2_y1@}\)</td>
+     <td></td>
+  </tr>
+<tr>
+         <td></td>
+        <td></td>
+        <td></td>
+     <td>\({@delta_1_y2@}\)</td>
+        <td></td>
+     <td></td>
+  </tr>
+<tr>
+    <td>\( {@x_3@} \)</td>
+    <td>\( {@p_3@} \)</td>
+    <td> \( {@y_3@} \)</td>
+    <td></td>
+    <td> </td>
+     <td></td>
+  </tr>
+ </tbody>
+</table>
+</div>
+<p>\(
+\begin{align}
+\displaystyle y_{p} & = y_0 + p ({@delta_1_y1@}) + \frac{p(p-1)}{2!} ({@delta_2_y0@}) +  \frac{(p+1)p(p-1)}{3!}({@delta_3_y0@})\\
+y_{@p@} & = {@y_1@} + \left( {@coef_p_1@} ({@delta_1_y1@}) \right) + \left( {@coef_p_2@} ({@delta_2_y0@}) \right) + \left( {@coef_p_3@} ({@delta_3_y0@}) \right)\\
+& = {@float(ta)@}\\
+& = {@round_ta@}
+\end{align}\)</p>
+Therefore, \( y({@x_val@})={@round_ta@} \).]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>xx: rand_with_step(0,10,1);
+x_0: 20+xx;
+x_1: rand_with_step(21,24,1)+xx;
+x_2: rand_with_step(28,30,1)+xx;
+x_3: 32+xx;
+
+yy: rand_with_step(0,357,3);
+y_0: 2854+yy;
+y_1: 3162+yy;
+y_2: 3544+yy;
+y_3: 3992+yy;
+
+/*Value to be determine y(x_val)*/
+x_val: 25+xx;
+x_val0: x_1;
+p: (x_val-x_val0)/4;
+p_0: (x_0-x_val0)/4;
+p_1: (x_1-x_val0)/4;
+p_2: (x_2-x_val0)/4;
+p_3: (x_3-x_val0)/4;
+
+/*Define binomial coefficients*/
+coef_p_1: p;
+coef_p_2: p*(p-1)/2;
+coef_p_3: (p+1)*p*(p-1)/6;
+
+/*Compute forward difference of order 1*/
+delta_1_y0: y_1-y_0;
+delta_1_y1: y_2-y_1;
+delta_1_y2: y_3-y_2;
+delta_1_y3: y_4-y_3;
+
+/*Compute forward difference of order 2*/
+delta_2_y0: delta_1_y1-delta_1_y0;
+delta_2_y1: delta_1_y2-delta_1_y1;
+delta_2_y2: delta_1_y3-delta_1_y2;
+
+/*Compute forward difference of order 3*/
+delta_3_y0: delta_2_y1-delta_2_y0;
+delta_3_y1: delta_2_y2-delta_2_y1;
+
+ta: y_1+coef_p_1*delta_1_y1+coef_p_2*delta_2_y0+coef_p_3*delta_3_y0;
+round_ta: round(ta);
+</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\( y({@x_val@})={@round_ta@} \)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Wastalas Motognon</p>
+<p id="concept">a design document, not public (its link removed by STACKER, 2026-11-27)</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Juma Zevick</p>
+<p id="description">The question is to apply Gauss forward interpolation to find the value y(x), given the value of x  by using a data.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>(</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>round_ta</tans>
+      <boxsize>10</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Check the correct answer </description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>round_ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Student gives the answer in term of float correctly</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1701545718</deployedseed>
+    <deployedseed>1045088795</deployedseed>
+    <deployedseed>762994006</deployedseed>
+    <deployedseed>1052427003</deployedseed>
+    <deployedseed>1847334566</deployedseed>
+    <deployedseed>1503439479</deployedseed>
+    <deployedseed>384341031</deployedseed>
+    <deployedseed>1528390897</deployedseed>
+    <deployedseed>2072686888</deployedseed>
+    <deployedseed>2076543122</deployedseed>
+    <deployedseed>1553054719</deployedseed>
+    <deployedseed>756641791</deployedseed>
+    <deployedseed>1492194063</deployedseed>
+    <deployedseed>43870102</deployedseed>
+    <deployedseed>2139118158</deployedseed>
+    <deployedseed>842851736</deployedseed>
+    <deployedseed>1075542845</deployedseed>
+    <deployedseed>2141724556</deployedseed>
+    <deployedseed>97308755</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>round_ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

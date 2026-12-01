@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Vector Operations and Angle Calculation</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p> The vectors \(a\) and \(b\) are such that \(a={@a_vector@}\) and \(b={@b_vector@}\),&nbsp;</p>
+<p> a) Compute the following dot products:</p>
+<p> \(a \cdot b =\) [[input:ans1a]] [[validation:ans1a]]</p>
+<p> \(a^2 =\) [[input:ans1b]] [[validation:ans1b]]</p>
+<p> \(b^2=\) [[input:ans1c]] [[validation:ans1c]]</p>
+<p> [[feedback:prt1]]</p>
+<p> b) Deduce the exact value corresponding to the angle between the vectors \(a\) and \(b\).</p>
+<p>Note: You can type \(\arcsin x, \arccos x\), ... as <tt>asin(x)</tt>, <tt>acos(x)</tt>, ... and \(\sqrt{x}\) as <tt>sqrt(x)</tt>.</p>
+<p><span style="font-size: 0.9375rem;">\( \theta = \)[[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</span></p>
+<p> c) Give an approximation of <strong>θ</strong> in radian (between 0 and \(\pi\)).</p>
+<p><span style="font-size: 0.9375rem;"><strong>θ</strong>&nbsp;=&nbsp; [[input:ans3]] [[validation:ans3]] (round off at 2 decimal places)&nbsp;</span> [[feedback:prt3]] </span></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p dir="ltr" style="text-align: left;"></p>
+<h3><b>Worked solution</b></h3>
+<p>Let the vectors \(a\) and \(b\) are such that \(a={@a_vector@}\) and \(b={@b_vector@}\), </p>
+<p>a) Compute the following dot products:</p>
+<p>\( \begin{align}
+a \cdot b & = ({@a_x@})({@b_x@})+ ({@a_y@})({@b_y@})+ ({@a_z@})({@b_z@}) \\
+& = {@ta_ab@}
+\end{align}\)</p>
+<p>\(  \begin{align}
+a^2 & =  ({@a_x@})({@a_x@})+ ({@a_y@})({@a_y@})+ ({@a_z@})({@a_z@})\\
+& = {@ta_aa@} 
+\end{align}\)</p>
+<p>\(  \begin{align}
+b^2 & =  ({@b_x@})({@b_x@})+ ({@b_y@})({@b_y@})+ ({@b_z@})({@b_z@})\\
+& = {@ta_bb@} 
+\end{align}\)</p>
+<p>b) Deduce the angle \(\theta\) between the vectors \(a\) and \(b\).</p>
+<p>We recall that:</p>
+<p>\[a \cdot b = ||a|| \cdot ||b|| \cdot \cos  \theta \qquad \qquad (1)\]</p>
+<p> From the results obtained in  a), we have: \( \displaystyle ||a||=  \sqrt{a^2}={@ta_a@}\) and \(  \displaystyle ||b||= \sqrt{b^2}={@ta_b@}\)  </p>
+<p> The equation (1) becomes:</p>
+<p>\[ \begin{align}
+ ||a|| \cdot ||b|| \cdot \cos \, \theta & = {@ta_ab@} \\
+\iff   {@ta_a@} \cdot {@ta_b@} \cdot \cos \theta &=  {@ta_ab@} \\
+\iff \qquad  \qquad \qquad \cos \theta & = {@value_cosine@} 
+\end{align}\]</p>
+<p>Hence,</p>
+<p>\[ \theta= {@ta@}\]</p><br>
+<p> c) The approximation of \( \theta \) in 2 decimal places is \({@ta1@}\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>a_x: rand_with_prohib(-15,15,[0,1]);
+a_y: rand_with_prohib(-15,15,[0,1]);
+a_z: rand_with_prohib(-15,15,[0,1]);
+
+b_x: rand_with_prohib(-15,15,[0,1]);
+b_y: rand_with_prohib(-15,15,[0,1]);
+b_z: rand_with_prohib(-15,15,[0,1]);
+
+/*Precise the vectors a and b*/
+simp: false;
+a_vector: a_x*i+a_y*j+a_z*k;
+b_vector: b_x*i+b_y*j+b_z*k;
+
+/*Worked solution*/
+ta_ab: ev((a_x*b_x)+(a_y*b_y)+(a_z*b_z), simp);
+ta_aa: ev(a_x^2+a_y^2+a_z^2, simp);
+ta_bb: ev(b_x^2+b_y^2+b_z^2, simp);
+ta_a: ev(sqrt(ta_aa),simp);
+ta_b: ev(sqrt(ta_bb),simp);
+
+value_cosine: ev((ta_ab/(ta_a*ta_b)), simp);
+ta: acos(value_cosine);
+ta1: decimalplaces(ev(ta), 2);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(a={@a_vector@}\) and \(b={@b_vector@}\)</p>
+<p> \(a \cdot b ={@ta_ab@}\) </p>
+<p> \(a^2 ={@ta_aa@}\)</p>
+<p> \(b^2={@ta_bb@}\) </p>
+<p>\( \theta ={@ta@} \)</p>
+<p> Approximation of <strong>θ</strong> in radian.</p>
+<p><strong>θ</strong> \(= {@ta1@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Nixson Kiplagat</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Emmaculate Odhiambo</p>
+<p id="reviewer">Georg Osang</p>
+<p id="description">This question requires the student to perform dot product computations for given vectors, determine the angle between them, and provide an approximate value of the angle in radians.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1a</name>
+      <type>algebraic</type>
+      <tans>ta_ab</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans1b</name>
+      <type>algebraic</type>
+      <tans>ta_aa</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans1c</name>
+      <type>algebraic</type>
+      <tans>ta_bb</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Node 3: Checks if the dot product is correct */
+/* Node 4: Checks if the square of a is correct */
+/* Node 5: Checks if the square of b is correct */</text>
+      </feedbackvariables>
+      <node>
+        <name>2</name>
+        <description>Checks if the dot product is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1a</sans>
+        <tans>ta_ab</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Checks if the square of a is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1b</sans>
+        <tans>ta_aa</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Checks if the square of b is correct</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1c</sans>
+        <tans>ta_bb</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.3</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/*Node 1: Checks for the correct answer*/</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Checks whether student forgot to round</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>ta1</tans>
+        <testoptions>0.005</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text>It looks like you forgot to round the number to two decimal places.</text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>855860675</deployedseed>
+    <deployedseed>778282390</deployedseed>
+    <deployedseed>1587427657</deployedseed>
+    <deployedseed>1339933718</deployedseed>
+    <deployedseed>1732325101</deployedseed>
+    <deployedseed>1115368496</deployedseed>
+    <deployedseed>6730394</deployedseed>
+    <deployedseed>2142197876</deployedseed>
+    <deployedseed>282489695</deployedseed>
+    <deployedseed>85928111</deployedseed>
+    <deployedseed>1312860597</deployedseed>
+    <deployedseed>1131946343</deployedseed>
+    <deployedseed>1338865048</deployedseed>
+    <deployedseed>1321990854</deployedseed>
+    <deployedseed>777664562</deployedseed>
+    <deployedseed>915824992</deployedseed>
+    <deployedseed>1918523000</deployedseed>
+    <deployedseed>903478238</deployedseed>
+    <deployedseed>1991656146</deployedseed>
+    <deployedseed>1955384885</deployedseed>
+    <deployedseed>1422557347</deployedseed>
+    <deployedseed>135070875</deployedseed>
+    <deployedseed>1627874258</deployedseed>
+    <deployedseed>1197244099</deployedseed>
+    <deployedseed>1558812858</deployedseed>
+    <deployedseed>1550899277</deployedseed>
+    <deployedseed>1608956196</deployedseed>
+    <deployedseed>563475961</deployedseed>
+    <deployedseed>1204606021</deployedseed>
+    <deployedseed>2021420088</deployedseed>
+    <deployedseed>229353320</deployedseed>
+    <deployedseed>1362583668</deployedseed>
+    <deployedseed>1624377282</deployedseed>
+    <deployedseed>1604939733</deployedseed>
+    <deployedseed>866789291</deployedseed>
+    <deployedseed>1951064613</deployedseed>
+    <deployedseed>1346137603</deployedseed>
+    <deployedseed>1871771503</deployedseed>
+    <deployedseed>208202375</deployedseed>
+    <deployedseed>356997254</deployedseed>
+    <deployedseed>1806373566</deployedseed>
+    <deployedseed>2065780154</deployedseed>
+    <deployedseed>1524208078</deployedseed>
+    <deployedseed>817682424</deployedseed>
+    <deployedseed>97268180</deployedseed>
+    <deployedseed>835756826</deployedseed>
+    <deployedseed>1283091791</deployedseed>
+    <deployedseed>128150072</deployedseed>
+    <deployedseed>2061747545</deployedseed>
+    <deployedseed>279934515</deployedseed>
+    <deployedseed>191809065</deployedseed>
+    <deployedseed>422939316</deployedseed>
+    <deployedseed>362906448</deployedseed>
+    <deployedseed>2137895675</deployedseed>
+    <deployedseed>38432578</deployedseed>
+    <deployedseed>1281028297</deployedseed>
+    <deployedseed>1155905223</deployedseed>
+    <deployedseed>1374690708</deployedseed>
+    <deployedseed>1773957478</deployedseed>
+    <deployedseed>97174502</deployedseed>
+    <deployedseed>1260511268</deployedseed>
+    <deployedseed>2079437097</deployedseed>
+    <deployedseed>328821052</deployedseed>
+    <deployedseed>1269121877</deployedseed>
+    <deployedseed>1067175218</deployedseed>
+    <deployedseed>1736397172</deployedseed>
+    <deployedseed>994309899</deployedseed>
+    <deployedseed>895918764</deployedseed>
+    <deployedseed>616328206</deployedseed>
+    <deployedseed>69069816</deployedseed>
+    <deployedseed>325697528</deployedseed>
+    <deployedseed>952511222</deployedseed>
+    <deployedseed>1489574579</deployedseed>
+    <deployedseed>1425162907</deployedseed>
+    <deployedseed>1201814622</deployedseed>
+    <deployedseed>769438673</deployedseed>
+    <deployedseed>1799871979</deployedseed>
+    <deployedseed>707432007</deployedseed>
+    <deployedseed>205738930</deployedseed>
+    <deployedseed>1196236596</deployedseed>
+    <deployedseed>314199778</deployedseed>
+    <deployedseed>870922233</deployedseed>
+    <deployedseed>1890901594</deployedseed>
+    <deployedseed>702693370</deployedseed>
+    <deployedseed>1256477076</deployedseed>
+    <deployedseed>17892282</deployedseed>
+    <deployedseed>669488316</deployedseed>
+    <deployedseed>1516609197</deployedseed>
+    <deployedseed>328198977</deployedseed>
+    <deployedseed>40548125</deployedseed>
+    <deployedseed>614557834</deployedseed>
+    <deployedseed>1159201974</deployedseed>
+    <deployedseed>481938362</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1a</name>
+        <value>ta_ab</value>
+      </testinput>
+      <testinput>
+        <name>ans1b</name>
+        <value>ta_aa</value>
+      </testinput>
+      <testinput>
+        <name>ans1c</name>
+        <value>ta_bb</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-5-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

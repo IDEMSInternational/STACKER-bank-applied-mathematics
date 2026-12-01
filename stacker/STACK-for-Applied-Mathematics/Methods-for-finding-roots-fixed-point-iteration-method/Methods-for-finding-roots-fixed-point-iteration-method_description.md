@@ -1,0 +1,9 @@
+GOAL: The student brackets the positive root of a quadratic between integers, rewrites the equation as x = phi(x) with a square root, tests |phi'| < 1 at both ends, and iterates seven times from x0 = 1.
+DESCRIPTION: Given f(x) = x^2 - (aa+bb)x + aa*bb = 0, the student enters (1) integers a < b around the positive root; (2) phi(x) = sqrt((aa+bb)x - aa*bb) (hinted to use a square root); its derivative phi'(x); |phi'(a)| and |phi'(b)| typed as an inequality against 1, such as (1/sqrt(2))<1; then x1 to x7 from x0 = 1 to 6 decimal places. Thirteen algebraic boxes.
+STRUCTURE: Twelve trees shown together: `prt1` (a and b, 0.5 each) and one tree for each other box. Every box is compared with a fixed model value; iterates are not marked from the student's earlier iterates.
+RANDOMIZATION: The positive root `aa` is 3, 4 or 5 and the negative root `bb` is -1, -2 or -3. When `aa` = 3 and `bb` = -3, phi(x) = sqrt(9) is constant and every iterate is 3.
+ANSWER TESTS: a = aa - 1 and b = aa + 1 exactly; phi(x) and phi'(x) any equivalent form; the convergence boxes `ta5`, `ta6` are the exact value of phi' at aa - 1 and aa + 1 followed by "< 1", AlgEquiv, decimals forbidden; iterates x1 to x7 are each rounded to 6 decimals from the previous rounded value, AlgEquiv with no tolerance.
+FEEDBACK: Only `prt5` and `prt6` give text, "The correct answer is ...". The worked solution shows the bracket with f(a)*f(b) < 0, the rearrangement, phi', the convergence check and each iterate. Penalty 0.1.
+KEYWORDS: fixed-point iteration; convergence condition abs(phi'(x)) < 1; rearranging an equation; derivative of a square root; rounding to 6 decimal places, fixed point iteration, root finding, convergence, numerical methods, iteration function, quadratic equation
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->

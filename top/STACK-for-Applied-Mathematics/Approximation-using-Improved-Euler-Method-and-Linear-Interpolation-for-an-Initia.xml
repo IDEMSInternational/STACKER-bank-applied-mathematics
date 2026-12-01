@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Approximation using Improved Euler Method and Linear Interpolation for an Initial-Value Problem</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Given the initial-value problem</p><p>\[\displaystyle y'={@fty@},~~ {@t0@}\leq t\leq {@tn@},~ y({@t0@})={@y0@} \] with exact solution \(~\displaystyle y(t)={@yex@}\).</p>
+
+<ol type="a">
+<li>Use Improved Euler method with \(h={@h@}\) to approximate the solution in the given interval..</li> 
+<li>Use the answers generated in part (a) and linear interpolation to approximate the following values of \(y\), and compare them to the actual values</li>
+<ol type="i">
+<li> \(y({@ipoints[1]@})\) </li><li> \(y({@ipoints[2]@})\) </li><li> \(y({@ipoints[3]@})\)</li>
+</ol>
+</ol>
+
+<p style="color:blue">(Note: in both cases keep {@dp@} places of decimal in your answers)</p>
+
+<p>The results are given per iteration as follows, the columns are for the:</p>
+<p>iteration \(i\), variable \(t_i\), approximation \(w_i\), \(f(t_i,w_{i})\),  \(\tilde w_i\) and \(f(t_{i+1},\tilde w_i)\); where \(\tilde w_i=w_i+hf(t_{i+1},w_i)\) in that order (\(i=0,1,2,\ldots,n\)):</p>
+
+<table>
+<tr>
+<td>[[input:ans1]]</td><td> [[validation:ans1]]</td>
+</tr>
+</table>
+[[feedback:prt1]]
+
+
+<p>The linear interpolated values with their errors are:</p>
+
+<table cellspacing="10", cellpadding="10">
+<tr>
+<td>\(\hat y({@ipoints[1]@})=~~\) [[input:ans2]]</td><td> \(|y({@ipoints[1]@})-\hat y({@ipoints[1]@})|=~~\) [[input:ans3]]</td>
+</tr>
+<tr>
+<td>[[validation:ans2]]</td><td>[[validation:ans3]]</td>
+</tr>
+</tr>
+<tr>
+<td>[[feedback:prt2]]</td><td></td>
+</tr>
+
+<tr>
+<td>\(\hat y({@ipoints[2]@})=~~\)[[input:ans4]]</td><td>  \(|y({@ipoints[2]@})-\hat y({@ipoints[2]@})|=~~\) [[input:ans5]]</td>
+</tr>
+<tr>
+<td>[[validation:ans4]]</td><td>[[validation:ans5]]</td>
+</tr>
+</tr>
+<tr>
+<td>[[feedback:prt3]]</td><td></td>
+</tr>
+
+<tr>
+<td>\(\hat y({@ipoints[3]@})=~~\) [[input:ans6]]</td><td>  \(|y({@ipoints[3]@})-\hat y({@ipoints[3]@})|=~~\) [[input:ans7]]</td>
+</tr>
+
+<tr>
+<td>[[validation:ans6]]</td><td>[[validation:ans7]]</td>
+</tr>
+</tr>
+<tr>
+<td>[[feedback:prt4]]</td><td></td>
+</tr>
+</table>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p style="color:blue">The best points to use for linear interpolation is the pair of points which enclose the point and is closest from both pair of points. The following table summarize the choice of interpolation points:
+</p>
+
+
+<table cellpadding="2", cellspacing="10", align="center", style="color:blue">
+
+<tr align="center">
+<td>Interpolation point </td><td>\(x\)</td><td>\(y\)</td>
+</tr>
+
+<tr align="center">
+<td>\(x={@ipoints[1]@}\)</td><td>{@expts[1][1][1]@}</td><td>{@expts[1][1][2]@}</td>
+</tr>
+
+<tr align="center">
+<td></td><td>{@expts[1][2][1]@}</td><td>{@expts[1][2][2]@}</td>
+</tr>
+
+<tr align="center">
+<td>\(x={@ipoints[2]@}\)</td><td>{@expts[2][1][1]@}</td><td>{@expts[2][1][2]@}</td>
+</tr>
+
+<tr align="center">
+<td></td><td>{@expts[2][2][1]@}</td><td>{@expts[2][2][2]@}</td>
+</tr>
+
+<tr align="center">
+<td>\(x={@ipoints[3]@}\)</td><td>{@expts[3][1][1]@}</td><td>{@expts[3][1][2]@}</td>
+</tr>
+
+<tr align="center">
+<td></td><td>{@expts[3][2][1]@}</td><td>{@expts[3][2][2]@}</td>
+</tr>
+</table>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2022071300</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Ten ivp from Burden and Fares */
+funchoice(n):= if is(n=1) then [2/t*y + t^2*exp(t), 1, 2, 0, t^2*(exp(t)-exp(1))] elseif is(n=2) then [1/t^2-y/t-y^2, 1, 2, -1, -1/t] elseif is(n=3) then [t*exp(3*t)-2*y, 0, 1, 0, 1/5*t*exp(3*t)-1/25*exp(3*t)+1/25*exp(-2*t)] elseif is(n=4) then [1+y/t, 1, 2, 2, t*log(t)+2*t] elseif is(n=5) then [1+(t-y)^2, 2, 3, 1, t+1/(1-t)] else if is(n=6) then [cos(2*t)+sin(3*t), 0, 1, 1,1/2*sin(2*t)-1/3*cos(3*t)+4/3] elseif is(n=7) then [exp(t-y), 0, 1, 1,log(exp(t)+exp(1)-1)] elseif is(n=8) then [-y+t*y^(1/2), 2, 3, 2, (t-2+sqrt(2)*exp(1)*exp(-t/2))^2] elseif is(n=9) then [t^(-2)*(sin(2*t)-2*t*y), 1, 2, 2, 1/2*t^(-2)*(4+cos(2)-cos(2*t))] else [y^2/(1+t), 1, 2, -log(2)^(-1), -1/log(t+1)];
+
+/* Number of decimal places */
+dp:rand([4,5,6]);
+
+/* choose number of slices */
+n:rand([5,6,7,8,9,10]);
+if is(n>=8) then tn:tn+1;
+
+/* integration steps */
+h:(tn-t0)/n;
+
+/* [y'=f(t,y), t0,  tn, y0, yexact] problem variants */
+[fty, t0, tn, y0, yex]:funchoice(1+rand(9));
+
+/* Improved Euler method loop */
+odesol:makelist([i,decimalplaces(t0+i*h,dp),false,false,false,false],i,0,n);
+odesol[1][3]:y0;
+for i:1 thru n do (odesol[i][4]:decimalplaces(float(ev(fty,t=odesol[i][2],y=odesol[i][3])),dp), odesol[i][5]:decimalplaces(float(odesol[i][3]+h*odesol[i][4]),dp), odesol[i][6]:decimalplaces(float(ev(fty,t=odesol[i+1][2],y=odesol[i][5])),dp), odesol[i+1][3]:decimalplaces(float(odesol[i][3]+h/2*(odesol[i][4]+odesol[i][6])),dp));
+
+/* write data as a matrix*/
+odesol:apply('matrix,odesol);
+
+/* Using Lagrange Polynomial of deg 1 interpolation */
+lp:(x0-x2)/(x1-x2)*y1 + (x0-x1)/(x2-x1)*y2;
+
+/* sample points to interpolate*/
+ipoints:[decimalplaces(t0 + h*rand(2.0),2), decimalplaces(tn - h*rand(2.0),2), decimalplaces(tn - h*rand(2.0),2)];
+
+tv:makelist(odesol[u][2],u,1,n+1);
+wv:makelist(odesol[u][3],u,1,n+1);
+/* Teacher's answers for interpolation values */
+interdata:makelist([[0,0],[0,0]],i,1,3);
+yhat:[];
+for i:1 thru length(ipoints) do (ti:ipoints[i], for u:1 thru n do (if (is(tv[u] < ti) and is(ti < tv[u+1])) then (interdata[i][1][1]:tv[u],interdata[i][1][2]:wv[u],interdata[i][2][1]:tv[u+1],interdata[i][2][2]:wv[u+1],intv:decimalplaces(ev(lp,x0=ti,x1=interdata[i][1][1],x2=interdata[i][2][1],y1=interdata[i][1][2],y2=interdata[i][2][2]),dp),yhat:append(yhat,[intv]))));
+
+/* Teacher answers for errors values at interpolation points */
+errorx1:decimalplaces(abs(decimalplaces(ev(yex,t=ipoints[1]),dp)-yhat[1]),dp)
+errorx2:decimalplaces(abs(decimalplaces(ev(yex,t=ipoints[2]),dp)-yhat[2]),dp)
+errorx3:decimalplaces(abs(decimalplaces(ev(yex,t=ipoints[3]),dp)-yhat[3]),dp)
+
+/* Give example points as feedback */
+expts: apply('matrix,interdata);
+
+/* choose 3 random points to be marked excluding the first and the last*/
+randmark:random_permutation(makelist(i,i,2,n));
+randmark:sort(makelist(randmark[u],u,1,3));]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>{@[fty,dp,n,tn,ipoints,odesol[n]]@}</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span><b style="color:#996515"> Well done</b>]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i>  </span><b style="color:#996515"> Partially correct</b>]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span><b style="color:#996515"> Incorrect</b>]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens></matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>matrix</type>
+      <tans>odesol</tans>
+      <boxsize>6</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>algebraic</type>
+      <tans>yhat[1]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>algebraic</type>
+      <tans>errorx1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans4</name>
+      <type>algebraic</type>
+      <tans>yhat[2]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>errorx2</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans6</name>
+      <type>algebraic</type>
+      <tans>yhat[3]</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <input>
+      <name>ans7</name>
+      <type>algebraic</type>
+      <tans>errorx3</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>2</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>7.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>/* Last iteration grade, ignore redundant entries */
+salast:makelist(ans1[n+1][u],u,1,3);
+talast:makelist(odesol[n+1][u],u,1,3);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1[1]</sans>
+        <tans>odesol[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@0@}\Rightarrow {@ans1[1]@}\] </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@0@}\Rightarrow {@ans1[1]@}\] </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1[randmark[1]]</sans>
+        <tans>odesol[randmark[1]]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@randmark[1]-1@}\Rightarrow {@ans1[randmark[1]]@}\] </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@randmark[1]-1@}\Rightarrow {@ans1[randmark[1]]@}\]  </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1[randmark[2]]</sans>
+        <tans>odesol[randmark[2]]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@randmark[2]-1@}\Rightarrow {@ans1[randmark[2]]@}\] </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@randmark[2]-1@}\Rightarrow {@ans1[randmark[2]]@}\]  </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1[randmark[3]]</sans>
+        <tans>odesol[randmark[3]]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>4</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@randmark[3]-1@}\Rightarrow {@ans1[randmark[3]]@}\] </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@randmark[3]-1@}\Rightarrow {@ans1[randmark[3]]@}\] </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>salast</sans>
+        <tans>talast</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.2</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@n@}\Rightarrow {@salast@}\] </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">\[i={@n@}\Rightarrow {@salast@}\] </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>yhat[1]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.6</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt12-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> {@ans2@} </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt12-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">{@ans2@} </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>errorx1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt12-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> {@ans3@} </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt12-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">{@ans3@} </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>yhat[2]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.6</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt13-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> {@ans4@} </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt13-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">{@ans4@} </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>errorx2</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt13-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> {@ans5@} </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt13-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">{@ans5@} </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans6</sans>
+        <tans>yhat[3]</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.6</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prt14-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> {@ans6@} </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt14-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">{@ans6@} </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans7</sans>
+        <tans>errorx3</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.4</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt14-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<i style="color:blue"> {@ans7@} </i> <span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span>]]></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt14-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<i style="color:blue">{@ans7@} </i> <span style="font-size: 1.5em; color:red;"> <i class="fa fa-close"></i></span>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>808378040</deployedseed>
+    <deployedseed>2021592138</deployedseed>
+    <deployedseed>1733087194</deployedseed>
+    <deployedseed>1847514610</deployedseed>
+    <deployedseed>449609563</deployedseed>
+    <deployedseed>1387251799</deployedseed>
+    <deployedseed>382127582</deployedseed>
+    <deployedseed>171779319</deployedseed>
+    <deployedseed>1650572064</deployedseed>
+    <deployedseed>232373742</deployedseed>
+    <deployedseed>1236204413</deployedseed>
+    <deployedseed>310319166</deployedseed>
+    <deployedseed>1580436231</deployedseed>
+    <deployedseed>1176240867</deployedseed>
+    <deployedseed>14417428</deployedseed>
+    <deployedseed>940641159</deployedseed>
+    <deployedseed>1667242167</deployedseed>
+    <deployedseed>1497111126</deployedseed>
+    <deployedseed>363218975</deployedseed>
+    <deployedseed>1801947079</deployedseed>
+    <deployedseed>49379796</deployedseed>
+    <deployedseed>694794678</deployedseed>
+    <deployedseed>1899175674</deployedseed>
+    <deployedseed>1527438908</deployedseed>
+    <deployedseed>75610774</deployedseed>
+    <deployedseed>1092200908</deployedseed>
+    <deployedseed>884483638</deployedseed>
+    <deployedseed>371211848</deployedseed>
+    <deployedseed>123568326</deployedseed>
+    <deployedseed>509371960</deployedseed>
+    <deployedseed>1790636851</deployedseed>
+    <deployedseed>668429035</deployedseed>
+    <deployedseed>1440642681</deployedseed>
+    <deployedseed>305167348</deployedseed>
+    <deployedseed>1083712353</deployedseed>
+    <deployedseed>1887176969</deployedseed>
+    <deployedseed>1078890661</deployedseed>
+    <deployedseed>615481967</deployedseed>
+    <deployedseed>1298323521</deployedseed>
+    <deployedseed>585587691</deployedseed>
+    <deployedseed>564078690</deployedseed>
+    <deployedseed>1375379680</deployedseed>
+    <deployedseed>1285764291</deployedseed>
+    <deployedseed>2679091</deployedseed>
+    <deployedseed>1552188399</deployedseed>
+    <deployedseed>1364020972</deployedseed>
+    <deployedseed>118036832</deployedseed>
+    <deployedseed>2144552503</deployedseed>
+    <deployedseed>510699344</deployedseed>
+    <deployedseed>1924077191</deployedseed>
+    <deployedseed>515617742</deployedseed>
+    <deployedseed>1520955012</deployedseed>
+    <deployedseed>961887993</deployedseed>
+    <deployedseed>1360761516</deployedseed>
+    <deployedseed>1708943569</deployedseed>
+    <deployedseed>1411334124</deployedseed>
+    <deployedseed>1752213742</deployedseed>
+    <deployedseed>1469420999</deployedseed>
+    <deployedseed>1325382299</deployedseed>
+    <deployedseed>125024030</deployedseed>
+    <deployedseed>1948023681</deployedseed>
+    <deployedseed>39937789</deployedseed>
+    <deployedseed>621417950</deployedseed>
+    <deployedseed>908935740</deployedseed>
+    <deployedseed>1980332901</deployedseed>
+    <deployedseed>2614696</deployedseed>
+    <deployedseed>1740422633</deployedseed>
+    <deployedseed>1854178324</deployedseed>
+    <deployedseed>581665315</deployedseed>
+    <deployedseed>1475240513</deployedseed>
+    <deployedseed>1860051324</deployedseed>
+    <deployedseed>1854913912</deployedseed>
+    <deployedseed>1393961981</deployedseed>
+    <deployedseed>930451573</deployedseed>
+    <deployedseed>1434987198</deployedseed>
+    <deployedseed>1564545342</deployedseed>
+    <deployedseed>1325849979</deployedseed>
+    <deployedseed>1379705410</deployedseed>
+    <deployedseed>765065414</deployedseed>
+    <deployedseed>399878108</deployedseed>
+    <deployedseed>1251868004</deployedseed>
+    <deployedseed>178873244</deployedseed>
+    <deployedseed>254762472</deployedseed>
+    <deployedseed>819817980</deployedseed>
+    <deployedseed>48866770</deployedseed>
+    <deployedseed>2087447350</deployedseed>
+    <deployedseed>136416084</deployedseed>
+    <deployedseed>1595275012</deployedseed>
+    <deployedseed>2078397890</deployedseed>
+    <deployedseed>929930058</deployedseed>
+    <deployedseed>1335894140</deployedseed>
+    <deployedseed>879154373</deployedseed>
+    <deployedseed>1951759277</deployedseed>
+    <deployedseed>686694767</deployedseed>
+    <deployedseed>566933386</deployedseed>
+    <deployedseed>656265593</deployedseed>
+    <deployedseed>66245496</deployedseed>
+    <deployedseed>783908421</deployedseed>
+    <deployedseed>1020074937</deployedseed>
+    <tags>
+      <tag><text>q11_opt</text>
+</tag>
+    </tags>
+  </question>
+</quiz>

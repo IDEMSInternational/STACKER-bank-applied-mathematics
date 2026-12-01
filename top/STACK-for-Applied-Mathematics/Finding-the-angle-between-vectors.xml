@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the angle between vectors</text>
+    </name>
+    <questiontext format="moodle_auto_format">
+      <text><![CDATA[<p>Use the vector product to find the angle between  \( \vec{a}={@var_i@}\textbf{i}+{@var_j@}\textbf{j}+{@var_k@}\textbf{k}\) and \(\vec{b}={@2*var_i@}\textbf{i}+{@-var_j@}\textbf{j}+{@(var_k/2)@}\textbf{k}\)
+</p>
+<p><b>Note 1: </b> Give your answer correctly to two decimal places.</p>
+<p><b>Note 2: </b>Your angle should be in degrees not radians.</p>
+<p>Angle \(=\) [[input:ans1]] \( ^{\circ}\) [[validation:ans1]][[feedback:prt1]] </p>]]></text>
+    </questiontext>
+    <generalfeedback format="moodle_auto_format">
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>\(|a|={@magnitude_a@}, |b|={@magnitude_b@}\) and \(a \times b ={@matrix_ab@}={@det_matrix_ab@}, \) So \(a \times b ={@magnitude_ab@}\)</p>
+<p>Thus we have</p>
+<p>\(\qquad \qquad \displaystyle \sin \theta =\frac{a \times b}{|a||b|}=\frac{{@magnitude_ab@}}{{@magnitude@}},\)</p>
+<p>\(\qquad \qquad \displaystyle \theta =\sin^{-1} \frac{{@magnitude_ab@}}{{@magnitude@}},\)</p>
+<p>and thus</p>
+<p>\(\qquad \qquad \displaystyle \theta={@ta1@} \approx {@decimalplaces(ta1,2)@}^{\circ}\)</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>var_i:rand(3)+1;
+var_j:rand_with_prohib(5,10,[0,var_i]);
+var_k:(rand_with_prohib(5,10,[0,var_i]))*-1;
+a:var_i*i+var_j*j+var_k*k;
+b:(2*var_i*i)+(-var_j*j)+((var_k/2)*k);
+magnitude_a:sqrt((var_i^2)+(var_j^2)+(var_k^2));
+magnitude_b:sqrt(((2*var_i)^2)+((-var_j)^2)+((var_k/2)^2));
+magnitude:magnitude_a*magnitude_b;
+matrix_ab:matrix([i,j,k],[var_i,var_j,var_k],[2*var_i,-var_j,var_k/2]);
+det_matrix_ab:determinant(matrix_ab);
+matrix_a:matrix([var_i],[var_j],[var_k]);
+matrix_b:matrix([2*var_i],[-var_j],[var_k/2]);
+cross_ab:crossproduct(matrix_a,matrix_b);
+magnitude_ab:sqrt(cross_ab.cross_ab);
+ta1:(magnitude_ab/magnitude)*(180/%pi);</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p>\(a={@a@}\) and  \(b={@b@}\)</p>
+<p>Angle: \({@ta1@} \approx {@decimalplaces(ta1,2)@}^{\circ}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="html">
+      <text></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta1</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Checks for correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description></description>
+        <answertest>NumDecPlaces</answertest>
+        <sans>ans1</sans>
+        <tans>ta1</tans>
+        <testoptions>2</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>-</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1062077995</deployedseed>
+    <deployedseed>924583401</deployedseed>
+    <deployedseed>589262852</deployedseed>
+    <deployedseed>425409223</deployedseed>
+    <deployedseed>814296296</deployedseed>
+    <deployedseed>597834050</deployedseed>
+    <deployedseed>1304102496</deployedseed>
+    <deployedseed>1423068521</deployedseed>
+    <deployedseed>2019350981</deployedseed>
+    <deployedseed>468037570</deployedseed>
+    <deployedseed>1005353063</deployedseed>
+    <deployedseed>433329996</deployedseed>
+    <deployedseed>747512217</deployedseed>
+    <deployedseed>1191854734</deployedseed>
+    <deployedseed>521746748</deployedseed>
+    <deployedseed>215677630</deployedseed>
+    <deployedseed>15780411</deployedseed>
+    <deployedseed>1512381559</deployedseed>
+    <deployedseed>633681929</deployedseed>
+    <deployedseed>2139131189</deployedseed>
+    <deployedseed>255620287</deployedseed>
+    <deployedseed>846847654</deployedseed>
+    <deployedseed>203467224</deployedseed>
+    <deployedseed>1833461053</deployedseed>
+    <deployedseed>1421807468</deployedseed>
+    <deployedseed>2107753475</deployedseed>
+    <deployedseed>1975426514</deployedseed>
+    <deployedseed>1380689058</deployedseed>
+    <deployedseed>493537932</deployedseed>
+    <deployedseed>1608961825</deployedseed>
+    <deployedseed>1050238259</deployedseed>
+    <deployedseed>311868648</deployedseed>
+    <deployedseed>1015324530</deployedseed>
+    <deployedseed>97137982</deployedseed>
+    <deployedseed>1899066862</deployedseed>
+    <deployedseed>567782214</deployedseed>
+    <deployedseed>1714124639</deployedseed>
+    <deployedseed>382322381</deployedseed>
+    <deployedseed>722375367</deployedseed>
+    <deployedseed>1251372195</deployedseed>
+    <deployedseed>813117609</deployedseed>
+    <deployedseed>845053390</deployedseed>
+    <deployedseed>2034620151</deployedseed>
+    <deployedseed>1792840763</deployedseed>
+    <deployedseed>1348752169</deployedseed>
+    <deployedseed>1673022382</deployedseed>
+    <deployedseed>786396016</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

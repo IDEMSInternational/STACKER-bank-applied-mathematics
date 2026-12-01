@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Integration of a Vector Field</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p> If \(\vec{E}(u)= {@ux@}\textbf{i}+{@uy@}\textbf{j}+{@uz@}\textbf{k}\). Find</p>
+<p>\( \displaystyle \int_{@lower@}^{@upper@} \vec{E}(u)\,du =\)[[input:ans1]][[validation:ans1]][[feedback:prt1]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><strong>Worked solution</strong></p>
+<p>Since\(\vec{E}(u)= {@ux@}\textbf{i}+{@uy@}\textbf{j}+{@uz@}\textbf{k}\), then</p>
+<p>\[ \int_{@lower@}^{@upper@} \vec{E}(u)\,du=\textbf{i}+ \cdot \int_{@lower@}^{@upper@} \left({@ux@}\right)\,du +\textbf{j}+\cdot \int_{@lower@}^{@upper@} \left({@uy@}\right)\,du + \textbf{k}+ \cdot \int_{@lower@}^{@upper@} \left({@uz@}\right)\,du \]</p>
+<p>\[ \int_{@lower@}^{@upper@} \vec{E}(u)\,du= \textbf{i}+ \cdot \left[ {@int_uxx@} \right]_{@lower@}^{@upper@} + \textbf{j}+\cdot \left[ {@int_uyy@} \right]_{@lower@}^{@upper@} + \textbf{k}+ \cdot \left[ {@int_uzz@} \right]_{@lower@}^{@upper@} \]</p>
+<p>Therefore</p>
+<p>\[ \int_{@lower@}^{@upper@} \vec{E}(u)\,du= {@ta@}&nbsp; \]</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>1.0000000</defaultgrade>
+    <penalty>0.1000000</penalty>
+    <hidden>0</hidden>
+    <idnumber></idnumber>
+    <stackversion>
+      <text>2023060500</text>
+    </stackversion>
+    <questionvariables>
+      <text>aa:rand_with_prohib(-10,10,[0]);
+bb:rand_with_prohib(-10,10,[0]);
+cc:rand_with_prohib(-10,10,[0]);
+dd:rand_with_prohib(-10,10,[0]);
+ux: aa*u-bb*u^2;
+uy: cc*u;
+uz: dd;
+e_vector: ux*i+uy*j+uz*k, simp:false;
+
+lower: ev(rand(4)-3),simp;
+upper: ev(lower+rand(5)+1),simp;
+
+int_uxx: int(ux,u);
+int_uyy: int(uy,u);
+int_uzz: int(uz,u);
+
+expr: int_uxx*i+int_uyy*j+int_uzz*k;
+
+int_ux: int(ux,u,lower,upper);
+int_uy: int(uy,u,lower,upper);
+int_uz: int(uz,u,lower,upper);
+
+ta: int_ux*i+int_uy*j+int_uz*k;</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text></text>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text><![CDATA[<p> If \(\vec{E}(u)={@e_vector@} \). Find</p>
+<p>\( \displaystyle \int_{@lower@}^{@upper@} \vec{E}(u)\,du ={@ta@}\)</p>]]></text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p id="author">Mary Sayuni</p>
+<p id="concept">N/A</p>
+<p id="reviewer">Godfrey Wabwire</p>
+<p id="reviewer">Juma  Zevick</p>
+<p id="description">This question requires the student to calculate the definite integral of a vector field \(\vec{E}(u)\) over a given interval. </p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <variantsselectionseed></variantsselectionseed>
+    <input>
+      <name>ans1</name>
+      <type>algebraic</type>
+      <tans>ta</tans>
+      <boxsize>15</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint></syntaxhint>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords></forbidwords>
+      <allowwords></allowwords>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options></options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>checks for the correct answer</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>ta</tans>
+        <testoptions></testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty></truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty></falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1180342276</deployedseed>
+    <deployedseed>770845723</deployedseed>
+    <deployedseed>898006901</deployedseed>
+    <deployedseed>1160812483</deployedseed>
+    <deployedseed>1943745650</deployedseed>
+    <deployedseed>1046218455</deployedseed>
+    <deployedseed>1040307108</deployedseed>
+    <deployedseed>1283211135</deployedseed>
+    <deployedseed>1470458848</deployedseed>
+    <deployedseed>369598359</deployedseed>
+    <deployedseed>2062747483</deployedseed>
+    <deployedseed>771275012</deployedseed>
+    <deployedseed>18461191</deployedseed>
+    <deployedseed>201027998</deployedseed>
+    <deployedseed>1594178714</deployedseed>
+    <deployedseed>251761945</deployedseed>
+    <deployedseed>1040629913</deployedseed>
+    <deployedseed>2086202169</deployedseed>
+    <deployedseed>380690056</deployedseed>
+    <deployedseed>30398309</deployedseed>
+    <deployedseed>1834625494</deployedseed>
+    <deployedseed>905922132</deployedseed>
+    <deployedseed>192453172</deployedseed>
+    <deployedseed>149560779</deployedseed>
+    <deployedseed>306639115</deployedseed>
+    <deployedseed>1185081767</deployedseed>
+    <deployedseed>3937663</deployedseed>
+    <deployedseed>757311999</deployedseed>
+    <deployedseed>1588091859</deployedseed>
+    <deployedseed>1115365302</deployedseed>
+    <deployedseed>789181258</deployedseed>
+    <deployedseed>729150411</deployedseed>
+    <deployedseed>982183765</deployedseed>
+    <deployedseed>1653948466</deployedseed>
+    <deployedseed>128038218</deployedseed>
+    <deployedseed>1100093765</deployedseed>
+    <deployedseed>1700166637</deployedseed>
+    <deployedseed>166579899</deployedseed>
+    <deployedseed>940410424</deployedseed>
+    <deployedseed>892318389</deployedseed>
+    <deployedseed>211863572</deployedseed>
+    <deployedseed>38397060</deployedseed>
+    <deployedseed>166590409</deployedseed>
+    <deployedseed>1273564223</deployedseed>
+    <deployedseed>264489238</deployedseed>
+    <deployedseed>1563321191</deployedseed>
+    <deployedseed>73911190</deployedseed>
+    <deployedseed>569910789</deployedseed>
+    <deployedseed>1261712346</deployedseed>
+    <deployedseed>1956138733</deployedseed>
+    <deployedseed>1091551990</deployedseed>
+    <deployedseed>492130950</deployedseed>
+    <deployedseed>872623458</deployedseed>
+    <deployedseed>777770012</deployedseed>
+    <deployedseed>1790088280</deployedseed>
+    <deployedseed>181017065</deployedseed>
+    <deployedseed>1553474807</deployedseed>
+    <deployedseed>1384536926</deployedseed>
+    <deployedseed>1966428050</deployedseed>
+    <deployedseed>2072877643</deployedseed>
+    <deployedseed>502406680</deployedseed>
+    <deployedseed>1983801619</deployedseed>
+    <deployedseed>1837269198</deployedseed>
+    <deployedseed>214773511</deployedseed>
+    <deployedseed>635543022</deployedseed>
+    <deployedseed>1318401496</deployedseed>
+    <deployedseed>866006466</deployedseed>
+    <deployedseed>1782603858</deployedseed>
+    <deployedseed>1219041777</deployedseed>
+    <deployedseed>259559140</deployedseed>
+    <deployedseed>1876150983</deployedseed>
+    <deployedseed>393675886</deployedseed>
+    <deployedseed>853308670</deployedseed>
+    <deployedseed>1127022565</deployedseed>
+    <deployedseed>987586975</deployedseed>
+    <deployedseed>183891237</deployedseed>
+    <deployedseed>1122337896</deployedseed>
+    <deployedseed>496313363</deployedseed>
+    <deployedseed>2054174008</deployedseed>
+    <deployedseed>1641391417</deployedseed>
+    <deployedseed>1909858278</deployedseed>
+    <deployedseed>403855047</deployedseed>
+    <deployedseed>999936196</deployedseed>
+    <deployedseed>1203924002</deployedseed>
+    <deployedseed>2075577730</deployedseed>
+    <deployedseed>580369353</deployedseed>
+    <deployedseed>513292210</deployedseed>
+    <deployedseed>510892077</deployedseed>
+    <deployedseed>997458051</deployedseed>
+    <deployedseed>2142375129</deployedseed>
+    <deployedseed>1177437580</deployedseed>
+    <deployedseed>1900419813</deployedseed>
+    <deployedseed>1416481102</deployedseed>
+    <deployedseed>1822993046</deployedseed>
+    <deployedseed>1262032341</deployedseed>
+    <deployedseed>406203688</deployedseed>
+    <deployedseed>204843937</deployedseed>
+    <deployedseed>529705387</deployedseed>
+    <deployedseed>483580923</deployedseed>
+    <deployedseed>1897096927</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description></description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

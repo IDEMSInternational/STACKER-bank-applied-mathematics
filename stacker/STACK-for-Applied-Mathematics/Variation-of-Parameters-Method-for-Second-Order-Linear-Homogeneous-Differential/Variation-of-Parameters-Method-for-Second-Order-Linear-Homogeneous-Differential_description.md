@@ -1,0 +1,9 @@
+GOAL: The student finds the general solution of x^2 y'' + x y' + (x^2 - 1/4) y = a x^p by variation of parameters, given the two homogeneous solutions.
+DESCRIPTION: The ODE is given with y1 = x^(-1/2) cos x and y2 = x^(-1/2) sin x. The student types: the two homogeneous solutions as y = ...; the Wronskian; v1(x) and v2(x); the particular integral as y_p = ...; and the general solution as y = .... Seven algebraic boxes.
+STRUCTURE: Everything is on one page, with three trees. `prt1` marks the homogeneous solutions in either order, plus W, with its sign checked against that order. `prt3` marks v1 and v2 in either order. `prt4` marks y_p and then the general solution.
+RANDOMIZATION: `a` is a ratio of two non-zero integers from -20 to 20. `pw` is 3/2, 5/2, 7/2 or 9/2, so the forcing is a x^pw.
+ANSWER TESTS: Homogeneous solutions: AlgEquiv in either order (0.3 each). W = 1/x, compared exactly, or -1/x if the solutions are swapped (0.4). v1 and v2: AlgEquiv in either order, 0.5 each, with no constant of integration. y_p: AlgEquiv (0.7). General solution: after subtracting y_p, SubstEquiv against k_1 y1 + k_2 y2 (0.3).
+FEEDBACK: Each box echoes the answer with a tick or a cross. A W with the wrong sign for the chosen order gets a message. If y_p is wrong, `prt4` stops with "marking ends here!", and the general solution is not marked. There is no worked solution.
+KEYWORDS: linear second-order ODEs with variable coefficients, standard form by dividing by x^2, Wronskian, variation of parameters formulas, integration of powers times trig, general solution, variation of parameters, Wronskian, Bessel equation of order one half, particular integral, general solution, second-order ODE, nonhomogeneous
+
+<!-- written from the question by Claude Opus, 2026-11-29; edit it and the build keeps your text -->
